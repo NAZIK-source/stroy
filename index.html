@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StroyPrice demo</title>
+<style>
+:root{--bg:#fff;--fg:#1c2330;--mut:#6b7686;--line:#e3e7ee;--acc:#0b6bcb;--accd:#084f96;--soft:#f4f7fb;--demo:#b36b00;--demobg:#fff4e0;--hero2:#083d73}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151d;--fg:#e8edf4;--mut:#93a0b3;--line:#273041;--acc:#4a9df0;--accd:#6db0f5;--soft:#171e2a;--demo:#f0b050;--demobg:#2b2210;--hero2:#0a2a4d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151d;--fg:#e8edf4;--mut:#93a0b3;--line:#273041;--acc:#4a9df0;--accd:#6db0f5;--soft:#171e2a;--demo:#f0b050;--demobg:#2b2210;--hero2:#0a2a4d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.demo{background:var(--demobg);color:var(--demo);font-size:.85rem;text-align:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.top{border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:11}
+.bar{display:flex;gap:16px;align-items:center;padding-block:10px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.3rem;color:var(--acc)}.logo small{display:block;font-size:.7rem;color:var(--mut);font-weight:400}
+.search{flex:1;min-width:200px}.search input{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--fg);font:inherit}
+.tel{font-weight:600}
+.hero{background:linear-gradient(135deg,var(--acc),var(--hero2));color:#fff;border-radius:16px;padding:40px 28px;margin:20px 0}
+.hero h1{font-size:1.9rem;margin:0 0 8px;text-wrap:balance}.hero p{max-width:640px;opacity:.92;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tile{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;text-align:left;font:inherit;color:var(--fg)}
+.tile:hover,.tile.on{border-color:var(--acc)}.tile b{display:block}.tile small{color:var(--mut)}
+.tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:22px 0 12px}
+.tools h2{margin:0;font-size:1.25rem}.tools select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);min-width:0}
+.ph{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:var(--soft);position:relative}
+.ph svg{width:46%;height:auto}
+.badge{position:absolute;top:8px;left:8px;background:var(--demobg);color:var(--demo);font-size:.7rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line)}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cat{font-size:.75rem;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.name{font-weight:600;text-wrap:balance}.meta{font-size:.85rem;color:var(--mut)}
+.price{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
+.price b{font-size:1.15rem}.price small{color:var(--mut)}
+.btn{display:block;text-align:center;background:var(--acc);color:#fff;padding:9px;border-radius:10px;font-weight:600;margin-top:8px}
+.empty{padding:40px 0;color:var(--mut)}
+footer{border-top:1px solid var(--line);margin-top:36px;padding-block:20px;color:var(--mut);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="demo">Демо-версия: товары и цены примерные, не для заказа</div>
+<header class="top"><div class="wrap bar">
+<a class="logo" href="#">StroyPrice<small>сухие смеси, краски, лаки</small></a>
+<label class="search"><input id="q" type="search" placeholder="Поиск: штукатурка, эмаль, лак…"></label>
+<span class="tel">+7 000 000 00 00</span>
+</div></header>
+<main class="wrap">
+<section class="hero"><h1>Сухие смеси, краски и лаки для ремонта</h1><p>Всё для отделки в одном каталоге: от штукатурки и клея до фасадной краски и паркетного лака. Названия и цены в демо примерные.</p></section>
+<div class="tiles" id="tiles"></div>
+<div class="tools"><h2 id="title">Все товары</h2>
+<select id="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="a">Сначала дешевле</option><option value="d">Сначала дороже</option></select></div>
+<div class="grid" id="grid"></div>
+</main>
+<footer><div class="wrap">StroyPrice, рабочее название демо-сайта. Каталог заполнен примерами, цены в тенге за указанную единицу.</div></footer>
+<script>
+var P=[
+["Сухие смеси","Штукатурка гипсовая","Старатели, 30 кг",3200,"мешок"],
+["Сухие смеси","Штукатурка цементная фасадная","Короед, 25 кг",2400,"мешок"],
+["Сухие смеси","Шпатлёвка финишная","Полимерная, 20 кг",4100,"мешок"],
+["Сухие смеси","Шпатлёвка стартовая","Гипсовая, 25 кг",2900,"мешок"],
+["Сухие смеси","Клей плиточный","Класс C1, 25 кг",1950,"мешок"],
+["Сухие смеси","Клей для керамогранита","Класс C2, 25 кг",2700,"мешок"],
+["Сухие смеси","Наливной пол","Ровнитель, 25 кг",3600,"мешок"],
+["Сухие смеси","Затирка для швов","Серая, 2 кг",1100,"упаковка"],
+["Краски","Краска водоэмульсионная для стен","Белая, матовая, 14 кг",11800,"ведро"],
+["Краски","Краска для потолков","Супербелая, 7 кг",6400,"ведро"],
+["Краски","Краска фасадная","Акриловая, 10 л",15900,"ведро"],
+["Краски","Эмаль алкидная ПФ-115","Белая, 2,7 кг",3900,"банка"],
+["Краски","Краска для радиаторов","Белая, 0,9 л",2800,"банка"],
+["Краски","Грунтовка глубокого проникновения","Акриловая, 10 л",5200,"канистра"],
+["Краски","Колер универсальный","Набор из 12 цветов",3500,"набор"],
+["Лаки","Лак паркетный","Полиуретановый, глянец, 2,5 л",9800,"банка"],
+["Лаки","Лак яхтенный","Алкидно-уретановый, 0,9 л",4600,"банка"],
+["Лаки","Лак для дерева","Акриловый, матовый, 2 л",5400,"банка"],
+["Лаки","Морилка для дерева","Дуб, на водной основе, 0,5 л",1900,"банка"],
+["Лаки","Масло для террас","Лиственница, 2,5 л",12500,"банка"]
+];
+var icons={"Сухие смеси":'<path d="M14 18h36l4 36H10z"/><path d="M22 18c0-6 4-10 10-10s10 4 10 10"/><path d="M20 34h24"/>',
+"Краски":'<path d="M12 22h40v26a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z"/><path d="M12 22c0-8 40-8 40 0"/><path d="M26 22v-8h12v8"/>',
+"Лаки":'<path d="M24 8h16v10H24z"/><path d="M20 18h24l4 10v24H16V28z"/><path d="M26 38h12"/>'};
+var cats=["Сухие смеси","Краски","Лаки"],cur="",q="";
+var fmt=function(n){return n.toLocaleString("ru-RU")};
+function counts(c){return P.filter(function(p){return p[0]===c}).length}
+function tiles(){document.getElementById("tiles").innerHTML=cats.map(function(c){return '<button class="tile'+(c===cur?' on':'')+'" data-c="'+c+'"><b>'+c+'</b><small>'+counts(c)+' товаров</small></button>'}).join("")}
+function render(){
+var s=document.getElementById("sort").value;
+var list=P.filter(function(p){return(!cur||p[0]===cur)&&(!q||(p[1]+" "+p[2]).toLowerCase().indexOf(q)>-1)});
+if(s)list=list.slice().sort(function(a,b){return s==="a"?a[3]-b[3]:b[3]-a[3]});
+document.getElementById("title").textContent=(cur||"Все товары")+" · "+list.length;
+document.getElementById("grid").innerHTML=list.length?list.map(function(p){
+return '<article class="card"><div class="ph"><span class="badge">демо</span><svg viewBox="0 0 64 64" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[p[0]]+'</svg></div><div class="body"><span class="cat">'+p[0]+'</span><span class="name">'+p[1]+'</span><span class="meta">'+p[2]+'</span><div class="price"><b>'+fmt(p[3])+' ₸</b><small>за '+p[4]+'</small></div><a class="btn" href="#">Заказать (демо)</a></div></article>'}).join(""):'<p class="empty">Ничего не найдено. Измените запрос.</p>'}
+document.getElementById("tiles").addEventListener("click",function(e){var b=e.target.closest(".tile");if(!b)return;cur=cur===b.dataset.c?"":b.dataset.c;tiles();render()});
+document.getElementById("q").addEventListener("input",function(e){q=e.target.value.trim().toLowerCase();render()});
+document.getElementById("sort").addEventListener("change",render);
+document.addEventListener("click",function(e){if(e.target.closest(".btn"))e.preventDefault()});
+tiles();render();
+</script>
+</body>
+</html>
