@@ -77,10 +77,10 @@ $("brand").addEventListener("change",function(){bsel=+this.value;render()});$("p
 document.getElementById("sort").addEventListener("change",function(){render()});
 document.getElementById("more").addEventListener("click",function(){shown+=PAGE;render(true)});
 function brandUI(){var b=$("brand");if(!brands.length)return;b.hidden=false;b.innerHTML='<option value="0">Все бренды</option>'+brands.map(function(n,i){return '<option value="'+(i+1)+'">'+esc(n)+'</option>'}).join("")}
-var bAll=false;
-function brandBoxes(){if(!brands.length)return;var cnt={};P.forEach(function(p){if(p[5])cnt[p[5]]=(cnt[p[5]]||0)+1});var ids=Object.keys(cnt).map(Number).sort(function(a,b){return cnt[b]-cnt[a]});var show=bAll?ids:ids.slice(0,12);
-$("bgrid").innerHTML=show.map(function(i){return '<button class="bbox" data-b="'+i+'"><b>'+esc(brands[i-1])+'</b><small>'+fmt(cnt[i])+' товаров</small></button>'}).join("");
-var bt=$("ball");bt.hidden=ids.length<=12;bt.textContent=bAll?"Свернуть":"Все бренды ("+ids.length+")"}
+var bAll=false,BL={"sika":"sika","dali":"dali","dali-decor":"dali","dali collection":"dali-collection","акватекс":"akvateks","decor":"decor","dulux":"dulux","eurotex":"eurotex","marshall":"marshall","plitonit":"plitonit","tytan":"tytan-professional","vetonit":"vetonit","mapei":"mapei","basf":"basf","tikkivala (tikkurila)":"tikkurila","tikkivala":"tikkivala"};
+function brandBoxes(){if(!brands.length)return;var cnt={};P.forEach(function(p){if(p[5])cnt[p[5]]=(cnt[p[5]]||0)+1});var has=function(i){return!!BL[brands[i-1].toLowerCase()]};var used={};var ids=Object.keys(cnt).map(Number).sort(function(a,b){return(has(b)-has(a))||cnt[b]-cnt[a]}).filter(function(i){var l=BL[brands[i-1].toLowerCase()];if(!l)return true;if(used[l])return false;used[l]=1;return true});var nl=ids.filter(has).length,show=bAll?ids:ids.slice(0,Math.max(nl,12));
+$("bgrid").innerHTML=show.map(function(i){var n=brands[i-1],l=BL[n.toLowerCase()];return '<button class="bbox'+(l?' logo':'')+'" data-b="'+i+'" aria-label="'+esc(n)+'">'+(l?'<span class="bimg"><img loading="lazy" src="img/b/'+l+'.webp" alt="'+esc(n)+'"></span>':'<b>'+esc(n)+'</b>')+'<small>'+fmt(cnt[i])+' товаров</small></button>'}).join("");
+var bt=$("ball");bt.hidden=ids.length<=show.length&&!bAll;bt.textContent=bAll?"Свернуть":"Все бренды ("+ids.length+")"}
 $("ball").addEventListener("click",function(){bAll=!bAll;brandBoxes()});
 $("bgrid").addEventListener("click",function(e){var b=e.target.closest(".bbox");if(!b)return;bsel=+b.dataset.b;cur=-1;kw="";q="";$("q").value="";$("brand").value=bsel;chips();tiles();render();$("title").scrollIntoView({behavior:"smooth"})});
 function chips(){document.getElementById("chips").innerHTML=KW.map(function(k){return '<button class="chip'+(kw===k[1]?" on":"")+'" data-k="'+k[1]+'">'+k[0]+'</button>'}).join("")}

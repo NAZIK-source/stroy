@@ -79,3 +79,4 @@ footer{background:var(--panel);border-top:1px solid var(--line);margin-top:36px;
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
 .bbox{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:12px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--fg);font:inherit;cursor:pointer;transition:border-color .15s,transform .15s}
 .bbox b{font-size:1.25rem;overflow-wrap:anywhere;text-wrap:balance}.bbox small{color:var(--mut)}.bbox:hover,.bbox:focus-visible{border-color:var(--acc);transform:translateY(-2px)}
+.bbox.logo{background:#fff;color:#44505f;justify-content:space-between;padding:10px 10px 12px}.bbox.logo small{color:#6b7686}.bimg{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}.bimg img{max-width:100%;max-height:100%;object-fit:contain}
