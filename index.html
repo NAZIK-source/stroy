@@ -48,12 +48,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .price{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
 .price b{font-size:1.15rem}.price small{color:var(--mut)}
 .btn{display:block;text-align:center;background:var(--acc);color:#fff;padding:9px;border-radius:10px;font-weight:600;margin-top:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.chip{border:1px solid var(--line);background:var(--soft);color:var(--fg);padding:6px 14px;border-radius:99px;font:inherit;cursor:pointer}.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}.more{display:inline-block;border:0;font:inherit;font-weight:600;padding:10px 28px;cursor:pointer;margin-top:18px}
 .empty{padding:40px 0;color:var(--mut)}
 footer{border-top:1px solid var(--line);margin-top:36px;padding-block:20px;color:var(--mut);font-size:.9rem}
 </style>
 </head>
 <body>
-<div class="demo">Демо-версия: товары и цены примерные, не для заказа</div>
+<div class="demo">Демо-версия: каталог для примера, цены и наличие не для заказа</div>
 <header class="top"><div class="wrap bar">
 <a class="logo" href="#">StroyPrice<small>сухие смеси, краски, лаки</small></a>
 <label class="search"><input id="q" type="search" placeholder="Поиск: штукатурка, эмаль, лак…"></label>
@@ -64,32 +65,13 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-block:20px;color
 <div class="tiles" id="tiles"></div>
 <div class="tools"><h2 id="title">Все товары</h2>
 <select id="sort" aria-label="Сортировка"><option value="">По умолчанию</option><option value="a">Сначала дешевле</option><option value="d">Сначала дороже</option></select></div>
+<div class="chips" id="chips"></div>
 <div class="grid" id="grid"></div>
+<p style="text-align:center"><button class="btn more" id="more" hidden></button></p>
 </main>
-<footer><div class="wrap">StroyPrice, рабочее название демо-сайта. Каталог заполнен примерами, цены в тенге за указанную единицу.</div></footer>
+<footer><div class="wrap">StroyPrice, рабочее название демо-сайта. Каталог загружен для демонстрации, цены в тенге.</div></footer>
 <script>
-var P=[
-["Сухие смеси","Штукатурка гипсовая","Старатели, 30 кг",3200,"мешок"],
-["Сухие смеси","Штукатурка цементная фасадная","Короед, 25 кг",2400,"мешок"],
-["Сухие смеси","Шпатлёвка финишная","Полимерная, 20 кг",4100,"мешок"],
-["Сухие смеси","Шпатлёвка стартовая","Гипсовая, 25 кг",2900,"мешок"],
-["Сухие смеси","Клей плиточный","Класс C1, 25 кг",1950,"мешок"],
-["Сухие смеси","Клей для керамогранита","Класс C2, 25 кг",2700,"мешок"],
-["Сухие смеси","Наливной пол","Ровнитель, 25 кг",3600,"мешок"],
-["Сухие смеси","Затирка для швов","Серая, 2 кг",1100,"упаковка"],
-["Краски","Краска водоэмульсионная для стен","Белая, матовая, 14 кг",11800,"ведро"],
-["Краски","Краска для потолков","Супербелая, 7 кг",6400,"ведро"],
-["Краски","Краска фасадная","Акриловая, 10 л",15900,"ведро"],
-["Краски","Эмаль алкидная ПФ-115","Белая, 2,7 кг",3900,"банка"],
-["Краски","Краска для радиаторов","Белая, 0,9 л",2800,"банка"],
-["Краски","Грунтовка глубокого проникновения","Акриловая, 10 л",5200,"канистра"],
-["Краски","Колер универсальный","Набор из 12 цветов",3500,"набор"],
-["Лаки","Лак паркетный","Полиуретановый, глянец, 2,5 л",9800,"банка"],
-["Лаки","Лак яхтенный","Алкидно-уретановый, 0,9 л",4600,"банка"],
-["Лаки","Лак для дерева","Акриловый, матовый, 2 л",5400,"банка"],
-["Лаки","Морилка для дерева","Дуб, на водной основе, 0,5 л",1900,"банка"],
-["Лаки","Масло для террас","Лиственница, 2,5 л",12500,"банка"]
-];
+var P=[],cats=[];
 var T=[["bag","#8a6d4b","Штукатурка|гипсовая"],["bag","#6f7f8f","Штукатурка|фасадная"],["bag","#2f8f83","Шпатлёвка|финишная"],["bag","#3b7dd8","Шпатлёвка|стартовая"],["bag","#d9822b","Клей|плиточный C1"],["bag","#c4472f","Клей|керамогранит"],["bag","#5a8f3c","Наливной|пол"],["small","#7a7f87","Затирка|для швов"],
 ["bucket","#0b6bcb","Краска|для стен"],["bucket","#4aa3c7","Краска|для потолков"],["bucket","#c9722a","Краска|фасадная"],["can","#b8322a","Эмаль|ПФ-115"],["can","#6a4fb0","Краска|радиаторы"],["jug","#2e8b57","Грунтовка|глубокая"],["set","#d4a017","Колер|12 цветов"],
 ["can","#8a5a2b","Лак|паркетный"],["can","#1f5f8b","Лак|яхтенный"],["can","#a0522d","Лак|для дерева"],["small","#6b3f1d","Морилка|дуб"],["can","#7d8a2e","Масло|для террас"]];
@@ -102,34 +84,50 @@ else if(k==="can")body='<rect x="58" y="42" width="84" height="94" rx="6" fill="
 else if(k==="jug")body='<path d="M56 56h72v80H56z" fill="'+c+'" rx="6"/><path d="M128 56l16 16v64h-16z" fill="#000" opacity=".15"/><rect x="62" y="44" width="30" height="14" rx="3" fill="#e9edf2"/><path d="M96 44h22v12H96z" fill="none" stroke="#9aa5b3" stroke-width="3"/>'+lab(94,98,62).replace(/font-size="11"/,'font-size="9.5"');
 else body='<rect x="40" y="70" width="120" height="66" rx="6" fill="'+c+'"/><g>'+["#d33","#e90","#fd0","#3a3","#39d","#93c"].map(function(f,j){return '<circle cx="'+(58+j*17)+'" cy="56" r="7" fill="'+f+'"/>'}).join("")+'</g>'+lab(100,104,100);
 return '<svg viewBox="0 0 200 150" role="img" aria-label="'+t[2].replace("|"," ")+'"><ellipse cx="100" cy="140" rx="64" ry="6" fill="#000" opacity=".12"/>'+body+'</svg>'}
-var cats=["Сухие смеси","Краски","Лаки"],cur="",q="";
+var cur=-1,q="",shown=40,list=[],PAGE=40,kw="";
 var fmt=function(n){return n.toLocaleString("ru-RU")};
+var KW=[["Клеи","клей|затирк"],["Сухие смеси","штукатур|шпатл|смесь|цемент|наливн|ровнител"],["Краски","краск|эмаль|грунт|колер"],["Лаки","лак |лак$|морилк|масло"]];
+function kind(n){n=n.toLowerCase();if(/краск|эмаль|грунт/.test(n))return"bucket";if(/лак|морилк|масло|герметик|пена|клей-гвозд/.test(n))return"can";if(/смес|клей|шпатл|штукатур|цемент|затирк|пол/.test(n))return"bag";return"box"}
+function hue(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%360;return h}
+function lines(n){n=n.replace(/\s+/g," ");var w=n.split(" "),a="",b="";w.forEach(function(x){if((a+" "+x).trim().length<=14&&!b)a=(a+" "+x).trim();else if((b+" "+x).trim().length<=16)b=(b+" "+x).trim()});var t=function(x){return x.length>15?x.slice(0,14)+"…":x};return[t(a||n),t(b)]}
+function gpack(n,ct){var k=(ct===0||ct===2)?kind(n):"box",c="hsl("+hue(n)+",45%,42%)",l=lines(n),e=function(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")};
+var lab=function(cx,cy,w){return '<rect x="'+(cx-w/2)+'" y="'+(cy-20)+'" width="'+w+'" height="40" rx="4" fill="#fff" opacity=".95"/><text x="'+cx+'" y="'+(cy-3)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1c2330">'+e(l[0])+'</text><text x="'+cx+'" y="'+(cy+12)+'" text-anchor="middle" font-size="9" fill="#44505f">'+e(l[1])+'</text>'};
+var b;if(k==="bag")b='<path d="M52 36h96l6 100H46z" fill="'+c+'"/><path d="M52 36h96l1 12H51z" fill="#000" opacity=".18"/>'+lab(100,88,86);
+else if(k==="bucket")b='<path d="M48 50h104l-8 86H56z" fill="'+c+'"/><ellipse cx="100" cy="50" rx="52" ry="9" fill="#fff" opacity=".55"/><path d="M48 50c10-34 94-34 104 0" fill="none" stroke="#6b7686" stroke-width="3"/>'+lab(100,96,86);
+else if(k==="can")b='<rect x="58" y="42" width="84" height="94" rx="6" fill="'+c+'"/><rect x="54" y="34" width="92" height="12" rx="5" fill="#9aa5b3"/>'+lab(100,90,74);
+else b='<rect x="40" y="46" width="120" height="90" rx="8" fill="'+c+'"/><rect x="40" y="46" width="120" height="14" rx="6" fill="#000" opacity=".18"/>'+lab(100,96,100);
+return '<svg viewBox="0 0 200 150" role="img" aria-label="'+e(n)+'"><ellipse cx="100" cy="140" rx="64" ry="6" fill="#000" opacity=".12"/>'+b+'</svg>'}
 function counts(c){return P.filter(function(p){return p[0]===c}).length}
-function tiles(){document.getElementById("tiles").innerHTML=cats.map(function(c){return '<button class="tile'+(c===cur?' on':'')+'" data-c="'+c+'"><b>'+c+'</b><small>'+counts(c)+' товаров</small></button>'}).join("")}
-function render(){
+function tiles(){document.getElementById("tiles").innerHTML=cats.map(function(c,i){return '<button class="tile'+(i===cur?' on':'')+'" data-c="'+i+'"><b>'+c+'</b><small>'+fmt(counts(i))+' товаров</small></button>'}).join("")}
+function card(p){return '<article class="card"><div class="ph"><span class="badge">демо</span>'+gpack(p[1],p[0])+'</div><div class="body"><span class="cat">'+cats[p[0]]+'</span><span class="name">'+p[1].replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span><div class="price">'+(p[2]?'<b>'+fmt(p[2])+' ₸</b><small>за шт.</small>':'<b>по запросу</b>')+'</div><a class="btn" href="#">Заказать (демо)</a></div></article>'}
+function render(more){
 var s=document.getElementById("sort").value;
-var list=P.filter(function(p){return(!cur||p[0]===cur)&&(!q||(p[1]+" "+p[2]).toLowerCase().indexOf(q)>-1)});
-if(s)list=list.slice().sort(function(a,b){return s==="a"?a[3]-b[3]:b[3]-a[3]});
-document.getElementById("title").textContent=(cur||"Все товары")+" · "+list.length;
-document.getElementById("grid").innerHTML=list.length?list.map(function(p){
-return '<article class="card"><div class="ph"><span class="badge">демо</span>'+pack(P.indexOf(p))+'</div><div class="body"><span class="cat">'+p[0]+'</span><span class="name">'+p[1]+'</span><span class="meta">'+p[2]+'</span><div class="price"><b>'+fmt(p[3])+' ₸</b><small>за '+p[4]+'</small></div><a class="btn" href="#">Заказать (демо)</a></div></article>'}).join(""):'<p class="empty">Ничего не найдено. Измените запрос.</p>'}
-document.getElementById("tiles").addEventListener("click",function(e){var b=e.target.closest(".tile");if(!b)return;cur=cur===b.dataset.c?"":b.dataset.c;tiles();render()});
+if(!more){shown=PAGE;var re=kw?new RegExp(kw,"i"):null;
+list=P.filter(function(p){return(cur<0||p[0]===cur)&&(!q||p[1].toLowerCase().indexOf(q)>-1)&&(!re||((p[0]===0||p[0]===2)&&re.test(p[1])))});
+if(s)list=list.slice().sort(function(a,b){return s==="a"?a[2]-b[2]:b[2]-a[2]})}
+document.getElementById("title").textContent=(cur<0?"Все товары":cats[cur])+" · "+fmt(list.length);
+document.getElementById("grid").innerHTML=list.length?list.slice(0,shown).map(card).join(""):'<p class="empty">Ничего не найдено. Измените запрос.</p>';
+document.getElementById("more").hidden=shown>=list.length;document.getElementById("more").textContent="Показать ещё ("+fmt(Math.min(PAGE,list.length-shown))+")"}
+document.getElementById("tiles").addEventListener("click",function(e){var b=e.target.closest(".tile");if(!b)return;var i=+b.dataset.c;cur=cur===i?-1:i;kw="";chips();tiles();render()});
 document.getElementById("q").addEventListener("input",function(e){q=e.target.value.trim().toLowerCase();render()});
-document.getElementById("sort").addEventListener("change",render);
+document.getElementById("sort").addEventListener("change",function(){render()});
+document.getElementById("more").addEventListener("click",function(){shown+=PAGE;render(true)});
+function chips(){document.getElementById("chips").innerHTML=KW.map(function(k){return '<button class="chip'+(kw===k[1]?" on":"")+'" data-k="'+k[1]+'">'+k[0]+'</button>'}).join("")}
+document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;kw=kw===b.dataset.k?"":b.dataset.k;chips();render()});
 document.addEventListener("click",function(e){if(e.target.closest(".btn"))e.preventDefault()});
-tiles();render();
+fetch("data/products.json").then(function(r){return r.json()}).then(function(d){cats=d.cats;P=d.items;chips();tiles();render()}).catch(function(){document.getElementById("grid").innerHTML='<p class="empty">Не удалось загрузить каталог.</p>'});
 var S=[["Сухие смеси","Штукатурка, шпатлёвка, наливной пол","Всё для ровных стен и пола: мешки 20–30 кг, примерные цены в демо.",[0,2,6],"linear-gradient(135deg,#0b6bcb,#083d73)"],
-["Сухие смеси","Клей и затирка для плитки","Классы C1 и C2 для кафеля и керамогранита.",[4,5,7],"linear-gradient(135deg,#d9822b,#8a4a10)"],
+["Клеи","Клей и затирка для плитки","Классы C1 и C2 для кафеля и керамогранита.",[4,5,7],"linear-gradient(135deg,#d9822b,#8a4a10)"],
 ["Краски","Краски для стен, потолков и фасадов","Белые и колерованные, ведра от 7 до 14 кг.",[8,9,10],"linear-gradient(135deg,#2e8b57,#145a36)"],
 ["Лаки","Лаки, морилки и масла для дерева","Паркет, террасы, мебель: глянец и мат.",[15,18,19],"linear-gradient(135deg,#8a5a2b,#4a2c10)"]];
 var si=0,timer;
-document.getElementById("slides").innerHTML=S.map(function(x){return '<div class="slide" style="background:'+x[4]+'"><div><h1>'+x[1]+'</h1><p>'+x[2]+'</p><button class="go" data-c="'+x[0]+'">Смотреть: '+x[0]+'</button></div><div class="art">'+x[3].map(pack).join("")+'</div></div>'}).join("");
+document.getElementById("slides").innerHTML=S.map(function(x){return '<div class="slide" style="background:'+x[4]+'"><div><h1>'+x[1]+'</h1><p>'+x[2]+'</p><button class="go" data-k="'+KW.filter(function(k){return k[0]===x[0]})[0][1]+'">Смотреть: '+x[0]+'</button></div><div class="art">'+x[3].map(pack).join("")+'</div></div>'}).join("");
 [].forEach.call(document.querySelectorAll(".slide"),function(el,i){var im=new Image(),u="img/slide"+(i+1)+".jpg";im.onload=function(){el.classList.add("photo");el.style.background="linear-gradient(90deg,rgba(8,20,40,.78),rgba(8,20,40,.15)),url("+u+")"};im.src=u});
 document.getElementById("dots").innerHTML=S.map(function(_,i){return '<button aria-label="Слайд '+(i+1)+'" data-i="'+i+'"></button>'}).join("");
 function go(i){si=(i+S.length)%S.length;document.getElementById("slides").style.transform="translateX(-"+si*100+"%)";[].forEach.call(document.querySelectorAll("#dots button"),function(b,j){b.className=j===si?"on":""})}
 function auto(){clearInterval(timer);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)timer=setInterval(function(){go(si+1)},5000)}
 var hero=document.getElementById("hero");
-hero.addEventListener("click",function(e){var t=e.target;if(t.matches(".prev"))go(si-1);else if(t.matches(".next"))go(si+1);else if(t.dataset.i)go(+t.dataset.i);else if(t.matches(".go")){cur=t.dataset.c;tiles();render();document.getElementById("title").scrollIntoView({behavior:"smooth"})}auto()});
+hero.addEventListener("click",function(e){var t=e.target;if(t.matches(".prev"))go(si-1);else if(t.matches(".next"))go(si+1);else if(t.dataset.i)go(+t.dataset.i);else if(t.matches(".go")){kw=t.dataset.k;cur=-1;chips();tiles();render();document.getElementById("title").scrollIntoView({behavior:"smooth"})}auto()});
 hero.addEventListener("mouseenter",function(){clearInterval(timer)});hero.addEventListener("mouseleave",auto);
 go(0);auto();
 </script>
