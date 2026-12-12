@@ -52,7 +52,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);min-width:0}
 .ph{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:var(--soft);position:relative}
-.ph svg{width:78%;height:auto}
+.ph svg{width:78%;height:auto}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8px;background:#fff}
 .badge{position:absolute;top:8px;left:8px;background:var(--demobg);color:var(--demo);font-size:.7rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line)}
 .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .cat{font-size:.75rem;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
@@ -111,9 +111,10 @@ else if(k==="bucket")b='<path d="M48 50h104l-8 86H56z" fill="'+c+'"/><ellipse cx
 else if(k==="can")b='<rect x="58" y="42" width="84" height="94" rx="6" fill="'+c+'"/><rect x="54" y="34" width="92" height="12" rx="5" fill="#9aa5b3"/>'+lab(100,90,74);
 else b='<rect x="40" y="46" width="120" height="90" rx="8" fill="'+c+'"/><rect x="40" y="46" width="120" height="14" rx="6" fill="#000" opacity=".18"/>'+lab(100,96,100);
 return '<svg viewBox="0 0 200 150" role="img" aria-label="'+e(n)+'"><ellipse cx="100" cy="140" rx="64" ry="6" fill="#000" opacity=".12"/>'+b+'</svg>'}
+function pic(p){return p[3]?'<img loading="lazy" decoding="async" src="img/p/'+p[3]+'" alt="'+esc(p[1])+'" onerror="this.outerHTML=gpack(decodeURIComponent(\''+encodeURIComponent(p[1])+'\'),'+p[0]+')">':gpack(p[1],p[0])}
 function counts(c){return P.filter(function(p){return p[0]===c}).length}
 function tiles(){document.getElementById("tiles").innerHTML=cats.map(function(c,i){return '<button class="tile'+(i===cur?' on':'')+'" data-c="'+i+'"><b>'+c+'</b><small>'+fmt(counts(i))+' товаров</small></button>'}).join("")}
-function card(p){return '<article class="card"><div class="ph" data-o="'+p[4]+'"><span class="badge">демо</span>'+gpack(p[1],p[0])+'</div><div class="body"><span class="cat">'+cats[p[0]]+'</span><span class="name" data-o="'+p[4]+'">'+p[1].replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span><div class="price">'+(p[2]?'<b>'+fmt(p[2])+' ₸</b><small>за шт.</small>':'<b>по запросу</b>')+'</div><button class="btn add" data-i="'+p[4]+'">В корзину</button></div></article>'}
+function card(p){return '<article class="card"><div class="ph" data-o="'+p[4]+'"><span class="badge">демо</span>'+pic(p)+'</div><div class="body"><span class="cat">'+cats[p[0]]+'</span><span class="name" data-o="'+p[4]+'">'+p[1].replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span><div class="price">'+(p[2]?'<b>'+fmt(p[2])+' ₸</b><small>за шт.</small>':'<b>по запросу</b>')+'</div><button class="btn add" data-i="'+p[4]+'">В корзину</button></div></article>'}
 function render(more){
 var s=document.getElementById("sort").value;
 if(!more){shown=PAGE;var re=kw?new RegExp(kw,"i"):null;
@@ -146,7 +147,7 @@ if(step==="form")h+='<form id="of"><input id="on" required placeholder="Ваше
 else h+='<button class="btn" data-a="form">Оформить заказ</button><button class="rm" data-a="clear" style="margin-top:8px;width:100%">Очистить корзину</button>';
 $("drawer").innerHTML=h}
 function showCart(){drawCart();openOv($("drawer"))}
-function showProd(i){var p=P[i];$("modal").innerHTML='<button class="x" data-a="close" aria-label="Закрыть">×</button><div class="ph"><span class="badge">демо</span>'+gpack(p[1],p[0])+'</div><div class="mb"><span class="cat">'+cats[p[0]]+'</span><h3>'+esc(p[1])+'</h3><div class="price">'+(p[2]?'<b>'+fmt(p[2])+' ₸</b><small>за шт.</small>':'<b>по запросу</b>')+'</div><p class="meta">Демонстрационная карточка. Описание, характеристики и фото появятся после подключения данных магазина.</p><button class="btn add" data-i="'+i+'" style="margin-top:auto">В корзину</button></div>';openOv($("modal"))}
+function showProd(i){var p=P[i];$("modal").innerHTML='<button class="x" data-a="close" aria-label="Закрыть">×</button><div class="ph"><span class="badge">демо</span>'+pic(p)+'</div><div class="mb"><span class="cat">'+cats[p[0]]+'</span><h3>'+esc(p[1])+'</h3><div class="price">'+(p[2]?'<b>'+fmt(p[2])+' ₸</b><small>за шт.</small>':'<b>по запросу</b>')+'</div><p class="meta">Демонстрационная карточка. Описание, характеристики и фото появятся после подключения данных магазина.</p><button class="btn add" data-i="'+i+'" style="margin-top:auto">В корзину</button></div>';openOv($("modal"))}
 document.addEventListener("click",function(e){var t=e.target,a=t.closest("[data-a]"),ad=t.closest(".add"),o=t.closest("[data-o]");
 if(ad){add(+ad.dataset.i);ad.textContent="Добавлено ✓";ad.classList.add("ok");setTimeout(function(){ad.textContent="В корзину";ad.classList.remove("ok")},1200);toast("Товар добавлен в корзину");return}
 if(a){var i=a.dataset.i,k=a.dataset.a;if(k==="close")closeAll();else if(k==="inc")add(i,1);else if(k==="dec")add(i,-1);else if(k==="rm"){delete cart[i];save()}else if(k==="clear"){cart={};save()}else if(k==="form")drawCart("form");return}
