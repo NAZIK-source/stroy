@@ -36,7 +36,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .slide{min-width:100%;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:16px;padding:40px 56px;min-height:340px}
 .slide h1{font-size:2.1rem;margin:0 0 10px;text-wrap:balance;line-height:1.15}.slide p{margin:0 0 18px;opacity:.92;max-width:460px}
 .slide .go{display:inline-block;background:#fff;color:#0b3a6e;font-weight:700;padding:10px 20px;border-radius:10px;border:0;font:inherit;font-weight:700;cursor:pointer}
-.art{display:flex;justify-content:center;align-items:flex-end;gap:0}.art svg{width:34%;height:auto;margin:0 -2%;filter:drop-shadow(0 8px 12px rgba(0,0,0,.25))}.art svg:nth-child(2){width:42%;z-index:1}
+.art{display:flex;justify-content:center;align-items:flex-end;gap:0}.art img{width:30%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:14px;padding:6px;margin:0 1.5%;box-shadow:0 10px 22px rgba(0,0,0,.3)}.art img:nth-child(2){width:36%;transform:translateY(-14px)}.art svg{width:34%;height:auto;margin:0 -2%;filter:drop-shadow(0 8px 12px rgba(0,0,0,.25))}.art svg:nth-child(2){width:42%;z-index:1}
 .slide.photo{grid-template-columns:1fr;min-height:420px;background-size:cover!important;background-position:center!important}.slide.photo .art{display:none}.slide.photo>div:first-child{max-width:560px}
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:1.3rem;cursor:pointer}
 .nav:hover{background:rgba(255,255,255,.4)}.prev{left:10px}.next{right:10px}
@@ -158,11 +158,14 @@ if(t.closest("#logo")){e.preventDefault();cur=-1;kw="";q="";$("q").value="";$("s
 document.addEventListener("submit",function(e){if(e.target.id==="of"){e.preventDefault();cart={};save();drawCart("done")}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});
 
-fetch("data/products.json").then(function(r){return r.json()}).then(function(d){cats=d.cats;P=d.items.map(function(x,i){return x.concat(i)});load();chips();tiles();render()}).catch(function(){document.getElementById("grid").innerHTML='<p class="empty">Не удалось загрузить каталог.</p>'});
-var S=[["Сухие смеси","Штукатурка, шпатлёвка, наливной пол","Всё для ровных стен и пола: мешки 20–30 кг, примерные цены в демо.",[0,2,6],"linear-gradient(135deg,#0b6bcb,#083d73)"],
-["Клеи","Клей и затирка для плитки","Классы C1 и C2 для кафеля и керамогранита.",[4,5,7],"linear-gradient(135deg,#d9822b,#8a4a10)"],
-["Краски","Краски для стен, потолков и фасадов","Белые и колерованные, ведра от 7 до 14 кг.",[8,9,10],"linear-gradient(135deg,#2e8b57,#145a36)"],
-["Лаки","Лаки, морилки и масла для дерева","Паркет, террасы, мебель: глянец и мат.",[15,18,19],"linear-gradient(135deg,#8a5a2b,#4a2c10)"]];
+fetch("data/products.json").then(function(r){return r.json()}).then(function(d){cats=d.cats;P=d.items.map(function(x,i){return x.concat(i)});load();chips();tiles();render();fillArt()}).catch(function(){document.getElementById("grid").innerHTML='<p class="empty">Не удалось загрузить каталог.</p>'});
+var S=[["Сухие смеси","Штукатурка, шпатлёвка, наливной пол","Всё для ровных стен и пола: мешки 20–30 кг, примерные цены в демо.",[0,2,6],"linear-gradient(135deg,#0b6bcb,#083d73)","штукатур|шпатл"],
+["Клеи","Клей и затирка для плитки","Классы C1 и C2 для кафеля и керамогранита.",[4,5,7],"linear-gradient(135deg,#d9822b,#8a4a10)","клей для плитки|затирк"],
+["Краски","Краски для стен, потолков и фасадов","Белые и колерованные, ведра от 7 до 14 кг.",[8,9,10],"linear-gradient(135deg,#2e8b57,#145a36)","краска"],
+["Лаки","Лаки, морилки и масла для дерева","Паркет, террасы, мебель: глянец и мат.",[15,18,19],"linear-gradient(135deg,#8a5a2b,#4a2c10)","лак |морилк|масло для"]];
+function fillArt(){[].forEach.call(document.querySelectorAll(".slide"),function(el,i){var re=new RegExp(S[i][5],"i"),seen={},r=[];
+for(var k=0;k<P.length&&r.length<3;k++){var p=P[k];if((p[0]===0||p[0]===2)&&p[3]&&re.test(p[1])&&!seen[p[3]]){seen[p[3]]=1;r.push(p)}}
+if(r.length===3)el.querySelector(".art").innerHTML=r.map(function(p){return '<img src="img/p/'+p[3]+'" alt="'+esc(p[1])+'">'}).join("")})}
 var si=0,timer;
 document.getElementById("slides").innerHTML=S.map(function(x){return '<div class="slide" style="background:'+x[4]+'"><div><h1>'+x[1]+'</h1><p>'+x[2]+'</p><button class="go" data-k="'+KW.filter(function(k){return k[0]===x[0]})[0][1]+'">Смотреть: '+x[0]+'</button></div><div class="art">'+x[3].map(pack).join("")+'</div></div>'}).join("");
 [].forEach.call(document.querySelectorAll(".slide"),function(el,i){var im=new Image(),u="img/slide"+(i+1)+".jpg";im.onload=function(){el.classList.add("photo");el.style.background="linear-gradient(90deg,rgba(8,20,40,.78),rgba(8,20,40,.15)),url("+u+")"};im.src=u});
