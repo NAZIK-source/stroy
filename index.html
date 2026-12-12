@@ -25,6 +25,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .slide h1{font-size:2.1rem;margin:0 0 10px;text-wrap:balance;line-height:1.15}.slide p{margin:0 0 18px;opacity:.92;max-width:460px}
 .slide .go{display:inline-block;background:#fff;color:#0b3a6e;font-weight:700;padding:10px 20px;border-radius:10px;border:0;font:inherit;font-weight:700;cursor:pointer}
 .art{display:flex;justify-content:center;align-items:flex-end;gap:0}.art svg{width:34%;height:auto;margin:0 -2%;filter:drop-shadow(0 8px 12px rgba(0,0,0,.25))}.art svg:nth-child(2){width:42%;z-index:1}
+.slide.photo{grid-template-columns:1fr;min-height:420px;background-size:cover!important;background-position:center!important}.slide.photo .art{display:none}.slide.photo>div:first-child{max-width:560px}
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:1.3rem;cursor:pointer}
 .nav:hover{background:rgba(255,255,255,.4)}.prev{left:10px}.next{right:10px}
 .dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px}
@@ -123,6 +124,7 @@ var S=[["Сухие смеси","Штукатурка, шпатлёвка, на�
 ["Лаки","Лаки, морилки и масла для дерева","Паркет, террасы, мебель: глянец и мат.",[15,18,19],"linear-gradient(135deg,#8a5a2b,#4a2c10)"]];
 var si=0,timer;
 document.getElementById("slides").innerHTML=S.map(function(x){return '<div class="slide" style="background:'+x[4]+'"><div><h1>'+x[1]+'</h1><p>'+x[2]+'</p><button class="go" data-c="'+x[0]+'">Смотреть: '+x[0]+'</button></div><div class="art">'+x[3].map(pack).join("")+'</div></div>'}).join("");
+[].forEach.call(document.querySelectorAll(".slide"),function(el,i){var im=new Image(),u="img/slide"+(i+1)+".jpg";im.onload=function(){el.classList.add("photo");el.style.background="linear-gradient(90deg,rgba(8,20,40,.78),rgba(8,20,40,.15)),url("+u+")"};im.src=u});
 document.getElementById("dots").innerHTML=S.map(function(_,i){return '<button aria-label="Слайд '+(i+1)+'" data-i="'+i+'"></button>'}).join("");
 function go(i){si=(i+S.length)%S.length;document.getElementById("slides").style.transform="translateX(-"+si*100+"%)";[].forEach.call(document.querySelectorAll("#dots button"),function(b,j){b.className=j===si?"on":""})}
 function auto(){clearInterval(timer);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)timer=setInterval(function(){go(si+1)},5000)}
