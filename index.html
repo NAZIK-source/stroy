@@ -29,7 +29,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);min-width:0}
 .ph{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:var(--soft);position:relative}
-.ph svg{width:46%;height:auto}
+.ph svg{width:78%;height:auto}
 .badge{position:absolute;top:8px;left:8px;background:var(--demobg);color:var(--demo);font-size:.7rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line)}
 .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .cat{font-size:.75rem;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
@@ -79,9 +79,18 @@ var P=[
 ["Лаки","Морилка для дерева","Дуб, на водной основе, 0,5 л",1900,"банка"],
 ["Лаки","Масло для террас","Лиственница, 2,5 л",12500,"банка"]
 ];
-var icons={"Сухие смеси":'<path d="M14 18h36l4 36H10z"/><path d="M22 18c0-6 4-10 10-10s10 4 10 10"/><path d="M20 34h24"/>',
-"Краски":'<path d="M12 22h40v26a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z"/><path d="M12 22c0-8 40-8 40 0"/><path d="M26 22v-8h12v8"/>',
-"Лаки":'<path d="M24 8h16v10H24z"/><path d="M20 18h24l4 10v24H16V28z"/><path d="M26 38h12"/>'};
+var T=[["bag","#8a6d4b","Штукатурка|гипсовая"],["bag","#6f7f8f","Штукатурка|фасадная"],["bag","#2f8f83","Шпатлёвка|финишная"],["bag","#3b7dd8","Шпатлёвка|стартовая"],["bag","#d9822b","Клей|плиточный C1"],["bag","#c4472f","Клей|керамогранит"],["bag","#5a8f3c","Наливной|пол"],["small","#7a7f87","Затирка|для швов"],
+["bucket","#0b6bcb","Краска|для стен"],["bucket","#4aa3c7","Краска|для потолков"],["bucket","#c9722a","Краска|фасадная"],["can","#b8322a","Эмаль|ПФ-115"],["can","#6a4fb0","Краска|радиаторы"],["jug","#2e8b57","Грунтовка|глубокая"],["set","#d4a017","Колер|12 цветов"],
+["can","#8a5a2b","Лак|паркетный"],["can","#1f5f8b","Лак|яхтенный"],["can","#a0522d","Лак|для дерева"],["small","#6b3f1d","Морилка|дуб"],["can","#7d8a2e","Масло|для террас"]];
+function pack(i){var t=T[i],c=t[1],l=t[2].split("|"),k=t[0],body,x=100,y,w;
+var lab=function(cx,cy,w){return '<rect x="'+(cx-w/2)+'" y="'+(cy-20)+'" width="'+w+'" height="40" rx="4" fill="#fff" opacity=".95"/><text x="'+cx+'" y="'+(cy-3)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#1c2330">'+l[0]+'</text><text x="'+cx+'" y="'+(cy+12)+'" text-anchor="middle" font-size="9.5" fill="#44505f">'+l[1]+'</text>'};
+if(k==="bag")body='<path d="M52 36h96l6 100H46z" fill="'+c+'"/><path d="M52 36h96l1 12H51z" fill="#000" opacity=".18"/><path d="M60 36c6-8 74-8 80 0" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="2"/>'+lab(100,88,84);
+else if(k==="small")body='<path d="M70 52h60l4 84H66z" fill="'+c+'"/><path d="M70 52h60l1 10H69z" fill="#000" opacity=".18"/>'+lab(100,100,56).replace(/font-size="11"/,'font-size="9"').replace(/font-size="9.5"/,'font-size="8"');
+else if(k==="bucket")body='<path d="M48 50h104l-8 86H56z" fill="'+c+'"/><ellipse cx="100" cy="50" rx="52" ry="9" fill="#fff" opacity=".55"/><path d="M48 50c10-34 94-34 104 0" fill="none" stroke="#6b7686" stroke-width="3"/><rect x="46" y="46" width="108" height="8" rx="4" fill="#000" opacity=".2"/>'+lab(100,96,84);
+else if(k==="can")body='<rect x="58" y="42" width="84" height="94" rx="6" fill="'+c+'"/><rect x="54" y="34" width="92" height="12" rx="5" fill="#9aa5b3"/><rect x="54" y="132" width="92" height="8" rx="4" fill="#000" opacity=".2"/>'+lab(100,90,72);
+else if(k==="jug")body='<path d="M56 56h72v80H56z" fill="'+c+'" rx="6"/><path d="M128 56l16 16v64h-16z" fill="#000" opacity=".15"/><rect x="62" y="44" width="30" height="14" rx="3" fill="#e9edf2"/><path d="M96 44h22v12H96z" fill="none" stroke="#9aa5b3" stroke-width="3"/>'+lab(94,98,62).replace(/font-size="11"/,'font-size="9.5"');
+else body='<rect x="40" y="70" width="120" height="66" rx="6" fill="'+c+'"/><g>'+["#d33","#e90","#fd0","#3a3","#39d","#93c"].map(function(f,j){return '<circle cx="'+(58+j*17)+'" cy="56" r="7" fill="'+f+'"/>'}).join("")+'</g>'+lab(100,104,100);
+return '<svg viewBox="0 0 200 150" role="img" aria-label="'+t[2].replace("|"," ")+'"><ellipse cx="100" cy="140" rx="64" ry="6" fill="#000" opacity=".12"/>'+body+'</svg>'}
 var cats=["Сухие смеси","Краски","Лаки"],cur="",q="";
 var fmt=function(n){return n.toLocaleString("ru-RU")};
 function counts(c){return P.filter(function(p){return p[0]===c}).length}
@@ -92,7 +101,7 @@ var list=P.filter(function(p){return(!cur||p[0]===cur)&&(!q||(p[1]+" "+p[2]).toL
 if(s)list=list.slice().sort(function(a,b){return s==="a"?a[3]-b[3]:b[3]-a[3]});
 document.getElementById("title").textContent=(cur||"Все товары")+" · "+list.length;
 document.getElementById("grid").innerHTML=list.length?list.map(function(p){
-return '<article class="card"><div class="ph"><span class="badge">демо</span><svg viewBox="0 0 64 64" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[p[0]]+'</svg></div><div class="body"><span class="cat">'+p[0]+'</span><span class="name">'+p[1]+'</span><span class="meta">'+p[2]+'</span><div class="price"><b>'+fmt(p[3])+' ₸</b><small>за '+p[4]+'</small></div><a class="btn" href="#">Заказать (демо)</a></div></article>'}).join(""):'<p class="empty">Ничего не найдено. Измените запрос.</p>'}
+return '<article class="card"><div class="ph"><span class="badge">демо</span>'+pack(P.indexOf(p))+'</div><div class="body"><span class="cat">'+p[0]+'</span><span class="name">'+p[1]+'</span><span class="meta">'+p[2]+'</span><div class="price"><b>'+fmt(p[3])+' ₸</b><small>за '+p[4]+'</small></div><a class="btn" href="#">Заказать (демо)</a></div></article>'}).join(""):'<p class="empty">Ничего не найдено. Измените запрос.</p>'}
 document.getElementById("tiles").addEventListener("click",function(e){var b=e.target.closest(".tile");if(!b)return;cur=cur===b.dataset.c?"":b.dataset.c;tiles();render()});
 document.getElementById("q").addEventListener("input",function(e){q=e.target.value.trim().toLowerCase();render()});
 document.getElementById("sort").addEventListener("change",render);
