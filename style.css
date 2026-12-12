@@ -74,3 +74,8 @@ footer{background:var(--panel);border-top:1px solid var(--line);margin-top:36px;
 .page{background:var(--panel);border-radius:16px;padding:24px max(16px,3vw);margin:20px auto;max-width:900px}.page h1,.page h2{margin-top:0}.page section{padding-block:8px 20px}.page p,.page li{max-width:70ch}.page a{color:var(--acc)}
 
 .logo{display:flex;align-items:center;gap:10px;color:var(--fg)}.logo em{font-style:normal;color:#c4472f}.logo .lt{line-height:1.15}
+
+.brands{background:var(--panel);border-radius:16px;padding:20px max(16px,2vw);margin-top:28px}.brands h2{margin:0 0 14px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.bbox{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:12px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--fg);font:inherit;cursor:pointer;transition:border-color .15s,transform .15s}
+.bbox b{font-size:1.25rem;overflow-wrap:anywhere;text-wrap:balance}.bbox small{color:var(--mut)}.bbox:hover,.bbox:focus-visible{border-color:var(--acc);transform:translateY(-2px)}

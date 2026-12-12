@@ -27,6 +27,7 @@
 <div class="flt"><select id="brand" aria-label="Бренд" hidden></select><input id="pmin" type="number" min="0" placeholder="Цена от" inputmode="numeric"><input id="pmax" type="number" min="0" placeholder="Цена до" inputmode="numeric"><button class="chip" id="freset" type="button">Сбросить</button></div>
 <div class="grid" id="grid"></div>
 <p style="text-align:center"><button class="btn more" id="more" hidden></button></p>
+<section class="brands" id="brands"><h2>Наши бренды</h2><div class="bgrid" id="bgrid"></div><p style="text-align:center"><button class="btn more" id="ball" type="button" hidden></button></p></section>
 </main>
 <div class="ov" id="ov"></div><aside class="drawer" id="drawer" aria-label="Корзина"></aside><div class="modal" id="modal" role="dialog" aria-modal="true"></div><div class="toast" id="toast"></div>
 <footer><div class="wrap foot"><div><b>StroyPrice</b><p>Строительные материалы с доставкой по Алматы и области. Цены в тенге, актуальны на 12.12.2026, наличие уточняйте у менеджера.</p></div><div><a href="info.html#about">О компании</a><a href="info.html#delivery">Оплата и доставка</a><a href="info.html#contacts">Контакты</a></div><div><a href="tel:+77751810595">+7 775 181 05 95</a><a href="https://wa.me/77751810595" target="_blank" rel="noopener">WhatsApp</a><span>Ежедневно 9:00–18:00</span></div></div></footer>
@@ -76,6 +77,12 @@ $("brand").addEventListener("change",function(){bsel=+this.value;render()});$("p
 document.getElementById("sort").addEventListener("change",function(){render()});
 document.getElementById("more").addEventListener("click",function(){shown+=PAGE;render(true)});
 function brandUI(){var b=$("brand");if(!brands.length)return;b.hidden=false;b.innerHTML='<option value="0">Все бренды</option>'+brands.map(function(n,i){return '<option value="'+(i+1)+'">'+esc(n)+'</option>'}).join("")}
+var bAll=false;
+function brandBoxes(){if(!brands.length)return;var cnt={};P.forEach(function(p){if(p[5])cnt[p[5]]=(cnt[p[5]]||0)+1});var ids=Object.keys(cnt).map(Number).sort(function(a,b){return cnt[b]-cnt[a]});var show=bAll?ids:ids.slice(0,12);
+$("bgrid").innerHTML=show.map(function(i){return '<button class="bbox" data-b="'+i+'"><b>'+esc(brands[i-1])+'</b><small>'+fmt(cnt[i])+' товаров</small></button>'}).join("");
+var bt=$("ball");bt.hidden=ids.length<=12;bt.textContent=bAll?"Свернуть":"Все бренды ("+ids.length+")"}
+$("ball").addEventListener("click",function(){bAll=!bAll;brandBoxes()});
+$("bgrid").addEventListener("click",function(e){var b=e.target.closest(".bbox");if(!b)return;bsel=+b.dataset.b;cur=-1;kw="";q="";$("q").value="";$("brand").value=bsel;chips();tiles();render();$("title").scrollIntoView({behavior:"smooth"})});
 function chips(){document.getElementById("chips").innerHTML=KW.map(function(k){return '<button class="chip'+(kw===k[1]?" on":"")+'" data-k="'+k[1]+'">'+k[0]+'</button>'}).join("")}
 document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;kw=kw===b.dataset.k?"":b.dataset.k;chips();render()});
 
@@ -116,7 +123,7 @@ document.addEventListener("submit",function(e){if(e.target.id==="of"){e.preventD
 fetch("send.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,phone:ph,comment:c,items:items,website:$("ow").value})}).then(function(r){return r.json()}).then(function(j){return!!(j&&j.ok)}).catch(function(){return false}).then(function(ok){if(ok){cart={};save()}drawCart("done",ok)})}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});
 
-fetch("data/products.json").then(function(r){return r.json()}).then(function(d){cats=d.cats;P=d.items.map(function(x,i){return x.slice(0,4).concat(i,x[4]||0)});brands=d.brands||[];load();chips();tiles();brandUI();render();fillArt();var m=/^#p(\d+)$/.exec(location.hash);if(m&&P[+m[1]])showProd(+m[1])}).catch(function(){document.getElementById("grid").innerHTML='<p class="empty">Не удалось загрузить каталог.</p>'});
+fetch("data/products.json").then(function(r){return r.json()}).then(function(d){cats=d.cats;P=d.items.map(function(x,i){return x.slice(0,4).concat(i,x[4]||0)});brands=d.brands||[];load();chips();tiles();brandUI();brandBoxes();render();fillArt();var m=/^#p(\d+)$/.exec(location.hash);if(m&&P[+m[1]])showProd(+m[1])}).catch(function(){document.getElementById("grid").innerHTML='<p class="empty">Не удалось загрузить каталог.</p>'});
 var S=[["Сухие смеси","Штукатурка, шпатлёвка, наливной пол","Всё для ровных стен и пола: мешки 20–30 кг.",[0,2,6],"linear-gradient(135deg,#c4472f,#5a1f12)","штукатур|шпатл"],
 ["Клеи","Клей и затирка для плитки","Классы C1 и C2 для кафеля и керамогранита.",[4,5,7],"linear-gradient(135deg,#d9822b,#8a4a10)","клей для плитки|затирк"],
 ["Краски","Краски для стен, потолков и фасадов","Белые и колерованные, ведра от 7 до 14 кг.",[8,9,10],"linear-gradient(135deg,#2e8b57,#145a36)","краска"],
