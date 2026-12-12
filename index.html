@@ -31,7 +31,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .card .ph,.card .name{cursor:pointer}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none}.toast.on{opacity:1}
 .btn{border:0;font:inherit;cursor:pointer;width:100%}.btn.ok{background:#2e8b57}
 @media(max-width:700px){.modal.open{grid-template-columns:1fr}}
-.bgfix{position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--veil),var(--veil)),url(img/hero.jpg) center/cover no-repeat #1c2330}
+.bgfix{position:fixed;inset:0;z-index:-1;display:flex;background:#1c2330}
+.bgfix i{flex:1;background-size:cover;background-position:center}
+.bgfix i:first-child{background-image:url(img/bg1.jpg);-webkit-mask-image:linear-gradient(to right,#000 72%,transparent);mask-image:linear-gradient(to right,#000 72%,transparent);position:relative;z-index:1;margin-right:-8%}
+.bgfix i:last-child{background-image:url(img/bg2.jpg)}
+.bgfix::after{content:"";position:absolute;inset:0;background:var(--veil)}
+@media(max-width:700px){.bgfix{flex-direction:column}.bgfix i:first-child{-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent);mask-image:linear-gradient(to bottom,#000 72%,transparent);margin:0 0 -8%}}
 .hero{position:relative;margin:0 0 20px;overflow:hidden;color:#fff;background:linear-gradient(90deg,rgba(8,20,40,.72),rgba(8,20,40,.15))}
 .tools{background:var(--panel);border-radius:12px;padding:10px 14px}
 .slides{display:flex;transition:transform .6s ease}
@@ -68,7 +73,7 @@ footer{background:var(--panel);border-top:1px solid var(--line);margin-top:36px;
 </style>
 </head>
 <body>
-<div class="bgfix" aria-hidden="true"></div>
+<div class="bgfix" aria-hidden="true"><i></i><i></i></div>
 <div class="demo">Демо-версия: каталог для примера, цены и наличие не для заказа</div>
 <header class="top"><div class="wrap bar">
 <a class="logo" href="#" id="logo">StroyPrice<small>сухие смеси, краски, лаки</small></a>
