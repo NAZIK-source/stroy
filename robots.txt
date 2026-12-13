@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /config.php
+Disallow: /send.php
+
+Sitemap: https://stroyprice.kz/sitemap.xml

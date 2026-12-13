@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Калькулятор расхода материалов — StroyPrice</title>
+<meta name="description" content="Рассчитайте, сколько клея, шпатлёвки, штукатурки, краски или грунтовки нужно на вашу площадь.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bgfix" aria-hidden="true"><i></i><i></i></div>
+<div class="demo"><div class="wrap sub"><span>Доставка по Алматы и области · ежедневно 9:00–18:00</span><nav><a href="info.html#about">О компании</a><a href="info.html#delivery">Оплата и доставка</a><a href="info.html#contacts">Контакты</a><a href="calc.html">Калькулятор</a></nav></div></div>
+<header class="top"><div class="wrap bar">
+<a class="logo" href="index.html"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#c4472f"/><g stroke="#fff" stroke-width="2" fill="none"><path d="M0 16h64M0 32h64M0 48h64M21 0v16M43 16v16M21 32v16M43 48v16"/></g><text x="32" y="42" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" stroke="#c4472f" stroke-width="5" paint-order="stroke" font-family="Inter,system-ui,sans-serif">SP</text></svg><span class="lt">Stroy<em>Price</em><small>сухие смеси, краски, лаки</small></span></a>
+<span style="flex:1"></span>
+<a class="tel" href="tel:+77751810595">+7 775 181 05 95</a>
+<a class="cartb" href="index.html">В каталог</a>
+</div></header>
+<main class="wrap"><div class="page">
+<h1>Калькулятор расхода материалов</h1>
+<p>Укажите материал, площадь и толщину слоя. Расход ориентировочный: точные значения написаны на упаковке производителя. Берите запас 10%.</p>
+<form id="cf" class="calc">
+<label>Материал<select id="cm"></select></label>
+<label>Площадь, м²<input id="ca" type="number" min="1" step="0.1" value="20" inputmode="decimal"></label>
+<label id="clt">Толщина слоя, мм<input id="cl" type="number" min="1" step="0.5" value="3" inputmode="decimal"></label>
+<label>Вес или объём упаковки<input id="cp" type="number" min="0.1" step="0.1" value="25" inputmode="decimal"></label>
+</form>
+<div class="cres" id="cr"></div>
+<p class="meta">Это расчёт-подсказка, а не проектная документация. Для сложных поверхностей посоветуйтесь с менеджером.</p>
+<p><a class="btn" style="display:inline-block;width:auto;padding:10px 22px" href="index.html">Перейти в каталог</a></p>
+</div></main>
+<footer><div class="wrap foot"><div><b>StroyPrice</b><p>Строительные материалы с доставкой по Алматы и области.</p></div><div><a href="index.html">Каталог</a><a href="info.html#delivery">Оплата и доставка</a><a href="calc.html">Калькулятор расхода</a><a href="privacy.html">Политика конфиденциальности</a></div><div><a href="tel:+77751810595">+7 775 181 05 95</a><a href="https://wa.me/77751810595" target="_blank" rel="noopener">WhatsApp</a><span>Ежедневно 9:00–18:00</span></div></div></footer>
+<div class="sticky"><a href="tel:+77751810595">Позвонить</a><a href="https://wa.me/77751810595" target="_blank" rel="noopener">WhatsApp</a></div>
+<script>
+// [название, расход на 1 м² на 1 мм слоя, нужна толщина, единица, типовая упаковка]
+var M=[["Клей для плитки",1.6,1,"кг",25],["Шпатлёвка",1,1,"кг",25],["Гипсовая штукатурка",0.9,1,"кг",30],["Цементная штукатурка",1.6,1,"кг",25],["Наливной пол",1.7,1,"кг",25],["Затирка для швов",0.4,0,"кг",2],["Водоэмульсионная краска (2 слоя)",0.25,0,"кг",14],["Грунтовка глубокого проникновения",0.15,0,"л",10]];
+var $=function(i){return document.getElementById(i)};
+$("cm").innerHTML=M.map(function(m,i){return '<option value="'+i+'">'+m[0]+'</option>'}).join("");
+function calc(){var m=M[+$("cm").value],a=+$("ca").value||0,t=m[2]?(+$("cl").value||0):1,pk=+$("cp").value||0;
+$("clt").style.display=m[2]?"":"none";
+var need=a*t*m[1],wr=need*1.1,packs=pk?Math.ceil(wr/pk):0;
+$("cr").innerHTML='<div><b>'+need.toFixed(1)+' '+m[3]+'</b><span>нужно по расчёту</span></div><div><b>'+wr.toFixed(1)+' '+m[3]+'</b><span>с запасом 10%</span></div><div><b>'+packs+' шт.</b><span>упаковок по '+pk+' '+m[3]+'</span></div>'}
+$("cm").addEventListener("change",function(){$("cp").value=M[+this.value][4];calc()});
+["ca","cl","cp"].forEach(function(i){$(i).addEventListener("input",calc)});
+$("cp").value=M[0][4];calc();
+</script>
+</body>
+</html>

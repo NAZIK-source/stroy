@@ -9,7 +9,7 @@ function out($ok, $code = 200) { http_response_code($code); echo json_encode(['o
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') out(false, 405);
 $cfg = __DIR__ . '/config.php';
 if (!is_file($cfg)) out(false, 500);
-require $cfg; // задаёт $TO и $FROM
+require $cfg; // задаёт $TO и $FROM, по желанию $TG_TOKEN и $TG_CHAT
 
 $raw = file_get_contents('php://input', false, null, 0, 20000);
 $d = json_decode($raw, true);
@@ -51,4 +51,14 @@ $body = "Новая заявка с сайта StroyPrice\n\nИмя: $name\nТе
 
 $headers = "From: StroyPrice <$FROM>\r\nContent-Type: text/plain; charset=UTF-8\r\n";
 $ok = mail($TO, '=?UTF-8?B?' . base64_encode("Заявка с сайта: $name, $phone") . '?=', $body, $headers);
-out((bool)$ok, $ok ? 200 : 500);
+// по желанию: дублируем заявку в Telegram (бот создаётся в @BotFather)
+$tg = false;
+if (!empty($TG_TOKEN) && !empty($TG_CHAT)) {
+    $ctx = stream_context_create(['http' => [
+        'method' => 'POST', 'timeout' => 6,
+        'header' => "Content-Type: application/x-www-form-urlencoded\r\n",
+        'content' => http_build_query(['chat_id' => $TG_CHAT, 'text' => $body]),
+    ]]);
+    $tg = @file_get_contents("https://api.telegram.org/bot{$TG_TOKEN}/sendMessage", false, $ctx) !== false;
+}
+out((bool)($ok || $tg), ($ok || $tg) ? 200 : 500);
