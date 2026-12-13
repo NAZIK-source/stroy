@@ -119,3 +119,7 @@ footer{background:var(--panel);border-top:1px solid var(--line);margin-top:36px;
 .tile b{color:var(--fg)}.tile small{color:var(--mut)}
 .tile:hover{background:var(--acc);transform:translateY(-2px)}.tile:hover b,.tile:hover small{color:#fff}
 .tile.on{background:var(--acc)}.tile.on b,.tile.on small{color:#fff}
+.tile{border-width:3px}
+.chip{border:3px solid var(--acc);background:var(--panel);color:var(--fg);font-weight:600;padding:5px 14px;transition:background .15s,color .15s}
+.chip:hover{background:var(--acc);color:#fff}.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.chip.on:hover{background:var(--accd)}
