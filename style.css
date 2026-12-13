@@ -115,3 +115,7 @@ footer{background:var(--panel);border-top:1px solid var(--line);margin-top:36px;
 .sub{justify-content:center!important}
 @media(max-width:700px){.menub span{display:none}.menub{padding:8px 10px}}
 .wform{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0;max-width:720px}.wform label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--mut)}.wform .wide{grid-column:1/-1}.wform input,.wform textarea{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--fg);font:inherit;width:100%}.wform .agree{flex-direction:row}.wform .agree input{width:auto}@media(max-width:700px){.wform{grid-template-columns:1fr}}
+.tile{border:2px solid var(--acc);background:var(--panel);transition:background .15s,color .15s,transform .15s}
+.tile b{color:var(--fg)}.tile small{color:var(--mut)}
+.tile:hover{background:var(--acc);transform:translateY(-2px)}.tile:hover b,.tile:hover small{color:#fff}
+.tile.on{background:var(--acc)}.tile.on b,.tile.on small{color:#fff}
