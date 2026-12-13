@@ -123,3 +123,5 @@ footer{background:var(--panel);border-top:1px solid var(--line);margin-top:36px;
 .chip{border:3px solid var(--acc);background:var(--panel);color:var(--fg);font-weight:600;padding:5px 14px;transition:background .15s,color .15s}
 .chip:hover{background:var(--acc);color:#fff}.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .chip.on:hover{background:var(--accd)}
+.tcol{display:flex;flex-direction:column;line-height:1.25;align-items:flex-start;min-width:0}.mail{font-size:.8rem;color:var(--mut);overflow-wrap:anywhere}.mail:hover{color:var(--acc)}
+.wm{font-weight:800;font-size:1.3rem;line-height:1.1;text-align:center;color:var(--c);overflow-wrap:anywhere;padding:10px 6px;border-top:4px solid var(--c);border-bottom:4px solid var(--c);width:100%}

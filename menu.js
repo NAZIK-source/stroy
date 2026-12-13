@@ -25,7 +25,7 @@
   if(bar){
     var b=document.createElement("button");b.className="menub";b.id="menub";b.setAttribute("aria-label","Открыть меню");b.setAttribute("aria-expanded","false");b.innerHTML='<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Меню</span>';
     bar.insertBefore(b,bar.firstChild);
-    var tel=bar.querySelector(".tel");
+    var tel=bar.querySelector(".tcol")||bar.querySelector(".tel");
     var w=document.createElement("a");w.className="wh";w.href=B+"wholesale.html";w.textContent="Оптовикам";
     bar.insertBefore(w,tel);
     b.addEventListener("click",open);

@@ -91,7 +91,7 @@ for i, it in enumerate(items):
 <header class="top"><div class="wrap bar">
 <a class="logo" href="../../index.html">{LOGO}<span class="lt">Stroy<em>Price</em><small>сухие смеси, краски, лаки</small></span></a>
 <span style="flex:1"></span>
-<a class="tel" href="tel:{PHONE_TEL}">{PHONE_TXT}</a>
+<span class="tcol"><a class="tel" href="tel:+77751810595">+7 775 181 05 95</a><a class="mail" href="mailto:alcitystroy@mail.ru">alcitystroy@mail.ru</a></span>
 <a class="cartb" href="../../index.html#cart">Корзина<i id="cc">0</i></a>
 </div></header>
 <main class="wrap"><div class="page">
@@ -110,7 +110,7 @@ for i, it in enumerate(items):
 {f'<section><h2>Характеристики</h2><table class="props">{rows}</table></section>' if rows else ''}
 {('<section><h2>Похожие товары</h2><ul class="sim2">' + ''.join(f'<li><a href="../{k}/">{e(items[k][1])}</a></li>' for k in sim) + '</ul></section>') if sim else ''}
 </div></main>
-<footer><div class="wrap foot"><div><b>StroyPrice</b><p>Строительные материалы с доставкой по Алматы и области.</p></div><div><a href="../../index.html">Каталог</a><a href="../../info.html#delivery">Оплата и доставка</a><a href="../../calc.html">Калькулятор расхода</a><a href="../../wholesale.html">Оптовикам</a><a href="../../privacy.html">Политика конфиденциальности</a></div><div><a href="tel:{PHONE_TEL}">{PHONE_TXT}</a><a href="https://wa.me/{PHONE_TEL[1:]}" target="_blank" rel="noopener">WhatsApp</a><span>Ежедневно 9:00–18:00</span></div></div></footer>
+<footer><div class="wrap foot"><div><b>StroyPrice</b><p>Строительные материалы с доставкой по Алматы и области.</p></div><div><a href="../../index.html">Каталог</a><a href="../../info.html#delivery">Оплата и доставка</a><a href="../../calc.html">Калькулятор расхода</a><a href="../../wholesale.html">Оптовикам</a><a href="../../privacy.html">Политика конфиденциальности</a></div><div><a href="tel:{PHONE_TEL}">{PHONE_TXT}</a><a href="mailto:alcitystroy@mail.ru">alcitystroy@mail.ru</a><a href="https://wa.me/{PHONE_TEL[1:]}" target="_blank" rel="noopener">WhatsApp</a><span>Ежедневно 9:00–18:00</span></div></div></footer>
 <div class="sticky"><a href="tel:{PHONE_TEL}">Позвонить</a><a href="https://wa.me/{PHONE_TEL[1:]}" target="_blank" rel="noopener">WhatsApp</a></div>
 <div class="toast" id="toast"></div>
 <script src="../../cart.js"></script>
