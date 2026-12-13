@@ -87,7 +87,7 @@ for i, it in enumerate(items):
 </head>
 <body>
 <div class="bgfix" aria-hidden="true"><i></i><i></i></div>
-<div class="demo"><div class="wrap sub"><span>Доставка по Алматы и области · ежедневно 9:00–18:00</span><nav><a href="../../info.html#about">О компании</a><a href="../../info.html#delivery">Оплата и доставка</a><a href="../../info.html#contacts">Контакты</a><a href="../../calc.html">Калькулятор</a></nav></div></div>
+<div class="demo"><div class="wrap sub"><span>Доставка по Алматы и области · ежедневно 9:00–18:00</span></div></div>
 <header class="top"><div class="wrap bar">
 <a class="logo" href="../../index.html">{LOGO}<span class="lt">Stroy<em>Price</em><small>сухие смеси, краски, лаки</small></span></a>
 <span style="flex:1"></span>
@@ -110,10 +110,11 @@ for i, it in enumerate(items):
 {f'<section><h2>Характеристики</h2><table class="props">{rows}</table></section>' if rows else ''}
 {('<section><h2>Похожие товары</h2><ul class="sim2">' + ''.join(f'<li><a href="../{k}/">{e(items[k][1])}</a></li>' for k in sim) + '</ul></section>') if sim else ''}
 </div></main>
-<footer><div class="wrap foot"><div><b>StroyPrice</b><p>Строительные материалы с доставкой по Алматы и области.</p></div><div><a href="../../index.html">Каталог</a><a href="../../info.html#delivery">Оплата и доставка</a><a href="../../calc.html">Калькулятор расхода</a><a href="../../privacy.html">Политика конфиденциальности</a></div><div><a href="tel:{PHONE_TEL}">{PHONE_TXT}</a><a href="https://wa.me/{PHONE_TEL[1:]}" target="_blank" rel="noopener">WhatsApp</a><span>Ежедневно 9:00–18:00</span></div></div></footer>
+<footer><div class="wrap foot"><div><b>StroyPrice</b><p>Строительные материалы с доставкой по Алматы и области.</p></div><div><a href="../../index.html">Каталог</a><a href="../../info.html#delivery">Оплата и доставка</a><a href="../../calc.html">Калькулятор расхода</a><a href="../../wholesale.html">Оптовикам</a><a href="../../privacy.html">Политика конфиденциальности</a></div><div><a href="tel:{PHONE_TEL}">{PHONE_TXT}</a><a href="https://wa.me/{PHONE_TEL[1:]}" target="_blank" rel="noopener">WhatsApp</a><span>Ежедневно 9:00–18:00</span></div></div></footer>
 <div class="sticky"><a href="tel:{PHONE_TEL}">Позвонить</a><a href="https://wa.me/{PHONE_TEL[1:]}" target="_blank" rel="noopener">WhatsApp</a></div>
 <div class="toast" id="toast"></div>
 <script src="../../cart.js"></script>
+<script src="../../menu.js"></script>
 <script src="../../analytics.js"></script>
 </body>
 </html>
@@ -123,7 +124,7 @@ for i, it in enumerate(items):
 
 # sitemap и robots
 today = datetime.date.today().isoformat()
-urls = ["", "info.html", "calc.html", "privacy.html"] + [f"p/{i}/" for i in range(len(items))]
+urls = ["", "info.html", "calc.html", "wholesale.html", "privacy.html"] + [f"p/{i}/" for i in range(len(items))]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 sm += "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
 sm += "</urlset>\n"

@@ -15,7 +15,7 @@
 </head>
 <body>
 <div class="bgfix" aria-hidden="true"><i></i><i></i></div>
-<div class="demo"><div class="wrap sub"><span>Доставка по Алматы и области · ежедневно 9:00–18:00</span><nav><a href="info.html#about">О компании</a><a href="info.html#delivery">Оплата и доставка</a><a href="info.html#contacts">Контакты</a><a href="calc.html">Калькулятор</a></nav></div></div>
+<div class="demo"><div class="wrap sub"><span>Доставка по Алматы и области · ежедневно 9:00–18:00</span></div></div>
 <header class="top"><div class="wrap bar">
 <a class="logo" href="#" id="logo"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#c4472f"/><g stroke="#fff" stroke-width="2" fill="none"><path d="M0 16h64M0 32h64M0 48h64M21 0v16M43 16v16M21 32v16M43 48v16"/></g><text x="32" y="42" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" stroke="#c4472f" stroke-width="5" paint-order="stroke" font-family="Inter,system-ui,sans-serif">SP</text></svg><span class="lt">Stroy<em>Price</em><small>сухие смеси, краски, лаки</small></span></a>
 <label class="search"><input id="q" type="search" placeholder="Поиск: штукатурка, эмаль, лак…"></label>
@@ -93,6 +93,8 @@ $("bgrid").innerHTML=show.map(function(i){var n=brands[i-1],l=BL[n.toLowerCase()
 var bt=$("ball");bt.hidden=ids.length<=show.length&&!bAll;bt.textContent=bAll?"Свернуть":"Все бренды ("+ids.length+")"}
 $("ball").addEventListener("click",function(){bAll=!bAll;brandBoxes()});
 $("bgrid").addEventListener("click",function(e){var b=e.target.closest(".bbox");if(!b)return;bsel=+b.dataset.b;cur=-1;kw="";q="";$("q").value="";$("brand").value=bsel;chips();tiles();render();$("title").scrollIntoView({behavior:"smooth"})});
+function applyHash(){var m=/^#cat=(\d+)(?:&k=(.+))?$/.exec(location.hash);if(!m||!cats.length)return false;cur=+m[1];kw="";kwc=[0,2];if(m[2]){var n=decodeURIComponent(m[2]);KW.forEach(function(k){if(k[0]===n){kw=k[1];kwc=k[2]}})}q="";$("q").value="";bsel=0;$("brand").value=0;chips();tiles();render();$("title").scrollIntoView({behavior:"smooth"});return true}
+window.addEventListener("hashchange",applyHash);
 function chips(){document.getElementById("chips").innerHTML=KW.map(function(k){return '<button class="chip'+(kw===k[1]?" on":"")+'" data-k="'+k[1]+'" data-c="'+k[2].join()+'">'+k[0]+'</button>'}).join("")}
 document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;kw=kw===b.dataset.k?"":b.dataset.k;kwc=b.dataset.c.split(",").map(Number);chips();render()});
 
@@ -133,7 +135,7 @@ document.addEventListener("submit",function(e){if(e.target.id==="of"){e.preventD
 fetch("send.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,phone:ph,comment:c,items:items,website:$("ow").value})}).then(function(r){return r.json()}).then(function(j){return!!(j&&j.ok)}).catch(function(){return false}).then(function(ok){if(ok){cart={};save()}drawCart("done",ok)})}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});
 
-fetch("data/products.json").then(function(r){return r.json()}).then(function(d){cats=d.cats;P=d.items.map(function(x,i){return x.slice(0,4).concat(i,x[4]||0)});brands=d.brands||[];load();chips();tiles();brandUI();brandBoxes();render();fillArt();var m=/^#p(\d+)$/.exec(location.hash);if(m&&P[+m[1]])location.replace("p/"+m[1]+"/");else if(location.hash==="#cart")showCart()}).catch(function(){document.getElementById("grid").innerHTML='<p class="empty">Не удалось загрузить каталог.</p>'});
+fetch("data/products.json").then(function(r){return r.json()}).then(function(d){cats=d.cats;P=d.items.map(function(x,i){return x.slice(0,4).concat(i,x[4]||0)});brands=d.brands||[];load();chips();tiles();brandUI();brandBoxes();render();fillArt();var m=/^#p(\d+)$/.exec(location.hash);if(m&&P[+m[1]])location.replace("p/"+m[1]+"/");else if(location.hash==="#cart")showCart();else applyHash()}).catch(function(){document.getElementById("grid").innerHTML='<p class="empty">Не удалось загрузить каталог.</p>'});
 var S=[["Сухие смеси","Штукатурка, шпатлёвка, наливной пол","Всё для ровных стен и пола: мешки 20–30 кг.",[0,2,6],"linear-gradient(135deg,#c4472f,#5a1f12)","штукатур|шпатл"],
 ["Клеи","Клей и затирка для плитки","Классы C1 и C2 для кафеля и керамогранита.",[4,5,7],"linear-gradient(135deg,#d9822b,#8a4a10)","клей для плитки|затирк"],
 ["Краски","Краски для стен, потолков и фасадов","Белые и колерованные, ведра от 7 до 14 кг.",[8,9,10],"linear-gradient(135deg,#2e8b57,#145a36)","краска"],
@@ -152,5 +154,6 @@ hero.addEventListener("mouseenter",function(){clearInterval(timer)});hero.addEve
 go(0);auto();
 </script>
 <script src="analytics.js"></script>
+<script src="menu.js"></script>
 </body>
 </html>
