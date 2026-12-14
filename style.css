@@ -159,3 +159,7 @@ html.v2:root:root{--bg:#e4e6e9;--fg:#23272d;--mut:#5d6672;--line:#c3c8cf;--acc:#
 .v2 .bgfix i{display:none}
 
 .credit{display:none;grid-column:1/-1;font-size:.75rem;color:var(--mut)}.credit a{text-decoration:underline}.v2 .credit{display:block}
+/* плитки разделов: компактные, в одну строку */
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.tile{padding:10px 12px;border-radius:12px}.tile b{font-size:.95rem;line-height:1.2}.tile small{font-size:.75rem}
+@media(max-width:900px){.tiles{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;-webkit-overflow-scrolling:touch}.tile{flex:0 0 auto;min-width:150px;scroll-snap-align:start}}
