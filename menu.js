@@ -1,6 +1,7 @@
 // Боковое меню: добавляет кнопку «Меню» и ссылку «Оптовикам» в шапку и выезжающую слева панель.
 (function(){
   var src=document.currentScript.getAttribute("src"),B=src.replace(/menu\.js.*$/,""),L=document.documentElement.getAttribute("data-var")==="2"?B+"v2/":B;
+  var CF=["catalog-interer.html","catalog-instrumenty.html","catalog-stroymaterialy.html","catalog-krepezh.html","catalog-dom-i-sad.html","catalog-inzhenernye.html"];
   var SEC=[
     ["Интерьер и отделка",0,2700,["Клеи","Сухие смеси","Шпатлёвки","Краски","Грунтовки","Лаки","Герметики","Монтажная пена","Обои"]],
     ["Инструменты",1,610,["Кисти и валики","Герметики","Монтажная пена"]],
@@ -14,9 +15,9 @@
   var h='<div class="mhead"><b>Разделы</b><button class="x" data-m="close" aria-label="Закрыть меню">×</button></div><div class="mbody">'
    +'<a class="mtop" href="'+L+'wholesale.html">Оптовикам</a>'
    +SEC.map(function(s,i){
-      var u=L+"index.html#cat="+s[1];
+      var u=L+CF[s[1]];
       return '<div class="msec"><button class="mrow" data-m="tog" data-i="'+i+'" aria-expanded="false"><span>'+esc(s[0])+'</span><small>'+s[2]+'</small><i aria-hidden="true">›</i></button>'
-       +'<div class="msub" hidden><a href="'+u+'">Все товары раздела</a>'+s[3].map(function(k){return '<a href="'+u+'&k='+encodeURIComponent(k)+'">'+esc(k)+'</a>'}).join("")+'</div></div>'}).join("")
+       +'<div class="msub" hidden><a href="'+u+'">Все товары раздела</a>'+s[3].map(function(k){return '<a href="'+u+'#k='+encodeURIComponent(k)+'">'+esc(k)+'</a>'}).join("")+'</div></div>'}).join("")
    
    +'<div class="mlinks">'+LINKS.map(function(l){return '<a href="'+L+l[1]+'">'+l[0]+'</a>'}).join("")+'</div></div>';
   var ov=document.createElement("div");ov.className="mov";ov.id="mov";

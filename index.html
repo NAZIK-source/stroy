@@ -66,7 +66,8 @@ else if(k==="can")body='<rect x="58" y="42" width="84" height="94" rx="6" fill="
 else if(k==="jug")body='<path d="M56 56h72v80H56z" fill="'+c+'" rx="6"/><path d="M128 56l16 16v64h-16z" fill="#000" opacity=".15"/><rect x="62" y="44" width="30" height="14" rx="3" fill="#e9edf2"/><path d="M96 44h22v12H96z" fill="none" stroke="#9aa5b3" stroke-width="3"/>'+lab(94,98,62).replace(/font-size="11"/,'font-size="9.5"');
 else body='<rect x="40" y="70" width="120" height="66" rx="6" fill="'+c+'"/><g>'+["#d33","#e90","#fd0","#3a3","#39d","#93c"].map(function(f,j){return '<circle cx="'+(58+j*17)+'" cy="56" r="7" fill="'+f+'"/>'}).join("")+'</g>'+lab(100,104,100);
 return '<svg viewBox="0 0 200 150" role="img" aria-label="'+t[2].replace("|"," ")+'"><ellipse cx="100" cy="140" rx="64" ry="6" fill="#000" opacity=".12"/>'+body+'</svg>'}
-var cur=-1,q="",shown=40,list=[],PAGE=40,kw="";
+var CATPAGE=document.documentElement.getAttribute("data-cat"),CF=["catalog-interer.html","catalog-instrumenty.html","catalog-stroymaterialy.html","catalog-krepezh.html","catalog-dom-i-sad.html","catalog-inzhenernye.html"];
+var cur=CATPAGE!==null?+CATPAGE:-1,q="",shown=40,list=[],PAGE=40,kw="";
 var fmt=function(n){return n.toLocaleString("ru-RU")};
 var KW=[["Клеи","клей|затирк",[0,2]],["Сухие смеси","штукатур|шпатл|смесь|цемент|наливн|ровнител",[0,2]],["Краски","краск|эмаль|грунт|колер",[0,2]],["Лаки","лак |лак$|морилк|масло",[0,2]],["Шпатлёвки","шпатл",[0,2]],["Грунтовки","грунт",[0,2]],["Герметики","герметик",[0,1,2,4]],["Монтажная пена","пена|пены",[0,1,2,4]],["Кисти и валики","кист|валик|валик",[1]],["Обои","обои|флизелин|стеклохолст",[0,2]]];
 var kwc=[0,2];
@@ -82,7 +83,7 @@ else b='<rect x="40" y="46" width="120" height="90" rx="8" fill="'+c+'"/><rect x
 return '<svg viewBox="0 0 200 150" role="img" aria-label="'+e(n)+'"><ellipse cx="100" cy="140" rx="64" ry="6" fill="#000" opacity=".12"/>'+b+'</svg>'}
 function pic(p){return p[3]?'<img loading="lazy" decoding="async" src="'+PB+'img/p/'+p[3]+'" alt="'+esc(p[1])+'" onerror="this.outerHTML=gpack(decodeURIComponent(\''+encodeURIComponent(p[1])+'\'),'+p[0]+')">':gpack(p[1],p[0])}
 function counts(c){return P.filter(function(p){return p[0]===c}).length}
-function tiles(){document.getElementById("tiles").innerHTML=cats.map(function(c,i){return '<button class="tile'+(i===cur?' on':'')+'" data-c="'+i+'"><b>'+c+'</b><small>'+fmt(counts(i))+' товаров</small></button>'}).join("")}
+function tiles(){document.getElementById("tiles").innerHTML=cats.map(function(c,i){return '<a class="tile'+(i===cur?' on':'')+'" href="'+CF[i]+'"><b>'+c+'</b><small>'+fmt(counts(i))+' товаров</small></a>'}).join("")}
 function card(p){var u="p/"+p[4]+"/",e=esc(p[1]);return '<article class="card"><a class="ph" href="'+u+'" aria-label="'+e+'">'+pic(p)+'</a><div class="body"><span class="cat">'+cats[p[0]]+'</span><a class="name" href="'+u+'">'+e+'</a><div class="price">'+(p[2]?'<b>'+fmt(p[2])+' ₸</b><small>за шт.</small>':'<b>уточнить цену</b>')+'</div><button class="btn add" data-i="'+p[4]+'">В корзину</button><a class="wa" target="_blank" rel="noopener" href="https://wa.me/77751810595?text='+encodeURIComponent("Здравствуйте! Интересует: "+p[1])+'">Спросить в WhatsApp</a></div></article>'}
 function render(more){
 var s=document.getElementById("sort").value;
@@ -92,9 +93,8 @@ if(s)list=list.slice().sort(function(a,b){return s==="a"?a[2]-b[2]:b[2]-a[2]})}
 document.getElementById("title").textContent=(cur<0?"Все товары":cats[cur])+" · "+fmt(list.length);
 document.getElementById("grid").innerHTML=list.length?list.slice(0,shown).map(card).join(""):'<p class="empty">Ничего не найдено. Измените запрос.</p>';
 document.getElementById("more").hidden=shown>=list.length;document.getElementById("more").textContent="Показать ещё ("+fmt(Math.min(PAGE,list.length-shown))+")"}
-document.getElementById("tiles").addEventListener("click",function(e){var b=e.target.closest(".tile");if(!b)return;var i=+b.dataset.c;cur=cur===i?-1:i;kw="";chips();tiles();render()});
 document.getElementById("q").addEventListener("input",function(e){q=e.target.value.trim().toLowerCase();render()});
-$("brand").addEventListener("change",function(){bsel=+this.value;render()});$("pmin").addEventListener("input",function(){pmin=+this.value||0;render()});$("pmax").addEventListener("input",function(){pmax=+this.value||0;render()});$("freset").addEventListener("click",function(){bsel=pmin=pmax=0;$("brand").value=0;$("pmin").value=$("pmax").value="";cur=-1;kw="";q="";$("q").value="";chips();tiles();render()});
+$("brand").addEventListener("change",function(){bsel=+this.value;render()});$("pmin").addEventListener("input",function(){pmin=+this.value||0;render()});$("pmax").addEventListener("input",function(){pmax=+this.value||0;render()});$("freset").addEventListener("click",function(){bsel=pmin=pmax=0;$("brand").value=0;$("pmin").value=$("pmax").value="";cur=CATPAGE!==null?+CATPAGE:-1;kw="";q="";$("q").value="";chips();tiles();render()});
 document.getElementById("sort").addEventListener("change",function(){render()});
 document.getElementById("more").addEventListener("click",function(){shown+=PAGE;render(true)});
 function brandUI(){var b=$("brand");if(!brands.length)return;b.hidden=false;b.innerHTML='<option value="0">Все бренды</option>'+brands.map(function(n,i){return '<option value="'+(i+1)+'">'+esc(n)+'</option>'}).join("")}
@@ -104,7 +104,7 @@ $("bgrid").innerHTML=show.map(function(i){var n=brands[i-1],l=BL[n.toLowerCase()
 var bt=$("ball");bt.hidden=ids.length<=show.length&&!bAll;bt.textContent=bAll?"Свернуть":"Все бренды ("+ids.length+")"}
 $("ball").addEventListener("click",function(){bAll=!bAll;brandBoxes()});
 $("bgrid").addEventListener("click",function(e){var b=e.target.closest(".bbox");if(!b)return;bsel=+b.dataset.b;cur=-1;kw="";q="";$("q").value="";$("brand").value=bsel;chips();tiles();render();$("title").scrollIntoView({behavior:"smooth"})});
-function applyHash(){var m=/^#cat=(\d+)(?:&k=(.+))?$/.exec(location.hash);if(!m||!cats.length)return false;cur=+m[1];kw="";kwc=[0,2];if(m[2]){var n=decodeURIComponent(m[2]);KW.forEach(function(k){if(k[0]===n){kw=k[1];kwc=k[2]}})}q="";$("q").value="";bsel=0;$("brand").value=0;chips();tiles();render();$("title").scrollIntoView({behavior:"smooth"});return true}
+function applyHash(){var m=/^#k=(.+)$/.exec(location.hash);if(!m||!cats.length)return false;var n=decodeURIComponent(m[1]);kw="";KW.forEach(function(k){if(k[0]===n){kw=k[1];kwc=k[2]}});q="";$("q").value="";bsel=0;$("brand").value=0;chips();render();$("title").scrollIntoView({behavior:"smooth"});return true}
 window.addEventListener("hashchange",applyHash);
 function chips(){document.getElementById("chips").innerHTML=KW.map(function(k){return '<button class="chip'+(kw===k[1]?" on":"")+'" data-k="'+k[1]+'" data-c="'+k[2].join()+'">'+k[0]+'</button>'}).join("")}
 document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;kw=kw===b.dataset.k?"":b.dataset.k;kwc=b.dataset.c.split(",").map(Number);chips();render()});
@@ -141,7 +141,7 @@ if(a){var i=a.dataset.i,k=a.dataset.a;if(k==="close")closeAll();else if(k==="inc
 if(t.closest("#cartb"))return showCart();
 if(t.id==="ov")return closeAll();
 if(o&&!t.closest(".modal"))return showProd(+o.dataset.o);
-if(t.closest("#logo")){e.preventDefault();cur=-1;kw="";q="";$("q").value="";$("sort").value="";chips();tiles();render();window.scrollTo({top:0,behavior:"smooth"})}});
+if(t.closest("#logo")&&CATPAGE===null){e.preventDefault();cur=CATPAGE!==null?+CATPAGE:-1;kw="";q="";$("q").value="";$("sort").value="";chips();tiles();render();window.scrollTo({top:0,behavior:"smooth"})}});
 document.addEventListener("submit",function(e){if(e.target.id==="of"){e.preventDefault();var n=$("on").value.trim(),ph=$("op").value.trim(),c=$("oc").value.trim();lastWa=waText(n,ph,c);var items=Object.keys(cart).map(function(k){var p=P[k];return{n:p[1],q:cart[k],p:p[2]}});var btn=e.target.querySelector("button");btn.disabled=true;btn.textContent="Отправляем…";
 fetch(PB+"send.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,phone:ph,comment:c,items:items,website:$("ow").value})}).then(function(r){return r.json()}).then(function(j){return!!(j&&j.ok)}).catch(function(){return false}).then(function(ok){if(ok){cart={};save()}drawCart("done",ok)})}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});

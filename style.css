@@ -208,3 +208,6 @@ html.v2:root:root{--bg:#1d2126;--fg:#eceef1;--mut:#a3abb6;--line:#3a414a;--acc:#
 @media(max-width:700px){.callb{padding:7px 10px;font-size:.9rem}}
 .agree,.wform .agree{display:block}.agree input,.wform .agree input{display:inline-block;width:auto;margin:0 8px 0 0;vertical-align:-2px}
 .mvar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px dashed var(--line);border-radius:12px;padding:10px;margin-top:10px;font-size:.85rem;color:var(--mut)}.mvar a{border:2px solid var(--acc);border-radius:8px;padding:4px 10px;font-weight:700;color:var(--acc)}.mvar a:hover{background:var(--acc);color:#fff}
+a.tile{display:block;color:var(--fg);text-decoration:none}
+.cath{margin:6px 0 14px;font-size:2rem;color:var(--fg);background:var(--panel);display:inline-block;padding:6px 16px;border-radius:12px}
+.catpage .hero,.catpage .why{display:none}
