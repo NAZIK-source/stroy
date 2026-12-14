@@ -83,6 +83,7 @@ for i, it in enumerate(items):
 {f'<meta property="og:image" content="{imgabs}">' if img else ''}
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../style.css">
+<script src="../../theme.js"></script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>

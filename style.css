@@ -125,3 +125,33 @@ footer{background:var(--panel);border-top:1px solid var(--line);margin-top:36px;
 .chip.on:hover{background:var(--accd)}
 .tcol{display:flex;flex-direction:column;line-height:1.25;align-items:flex-start;min-width:0}.mail{font-size:.8rem;color:var(--mut);overflow-wrap:anywhere}.mail:hover{color:var(--acc)}
 .wm{font-weight:800;font-size:1.3rem;line-height:1.1;text-align:center;color:var(--c);overflow-wrap:anywhere;padding:10px 6px;border-top:4px solid var(--c);border-bottom:4px solid var(--c);width:100%}
+
+/* ===== Вариант 2: серый однотонный, без фото, главный баннер в рамке (?v=2) ===== */
+html.v2:root:root{--bg:#e4e6e9;--fg:#23272d;--mut:#5d6672;--line:#c3c8cf;--acc:#3b4149;--accd:#23272d;--soft:#f1f2f4;--hero2:#2b3036;--veil:rgba(0,0,0,0);--panel:#f1f2f4;color-scheme:light}
+.v2 body{background:var(--bg);color:var(--fg)}
+.v2 .bgfix{display:none}
+.v2 .demo{background:#d3d6db;color:#3b4149;border-bottom:1px solid var(--line)}
+.v2 .top,.v2 .top .bar{background:#f1f2f4}.v2 .top{border-bottom:1px solid var(--line)}
+.v2 body::before{background:#f1f2f4}
+.v2 footer{background:#d3d6db}
+.v2 .hero{max-width:1168px;width:calc(100% - 2 * max(16px, env(safe-area-inset-left,0px)));margin:20px auto;border:3px solid #23272d;border-radius:18px;background:linear-gradient(135deg,#4a5059,#2b3036)}
+.v2 .slide{min-height:330px;padding:28px 64px}
+.v2 .slide h2{font-size:clamp(1.6rem,3vw,2.4rem)}
+.v2 .slide p{font-size:1.05rem}
+.v2 .go{background:#fff;color:#23272d}
+.v2 .art img{box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.v2 .tiles .tile,.v2 .chip,.v2 .bbox,.v2 .steps li,.v2 .pts div,.v2 .cres div{background:#fff}
+.v2 .tile{border-color:#3b4149}.v2 .tile:hover,.v2 .tile.on{background:#3b4149;border-color:#3b4149}
+.v2 .chip{border-color:#3b4149}.v2 .chip:hover,.v2 .chip.on{background:#3b4149;color:#fff;border-color:#3b4149}
+.v2 .tools,.v2 .why,.v2 .brands,.v2 .page{background:#f1f2f4;border:1px solid var(--line)}
+.v2 .card{background:#fff;border-color:var(--line)}
+.v2 .btn,.v2 .mtop,.v2 .sticky a:first-child{background:#3b4149;color:#fff}.v2 .btn:hover{background:#23272d}
+.v2 .btn.ok{background:#2e8b57}.v2 .btn.ghost{background:#fff;color:#23272d;border:1px solid var(--line)}
+.v2 .cartb i,.v2 .steps li::before{background:#3b4149}
+.v2 .logo em,.v2 .wh{color:#c4472f}
+.v2 .mail:hover,.v2 a.wa,.v2 .crumbs a,.v2 .page a,.v2 .props a{color:#3b4149}
+.v2 .bbox:hover,.v2 .bbox:focus-visible{border-color:#3b4149}
+.v2 .mrow.on{border-color:#3b4149}.v2 .msub a:hover,.v2 .msub a:first-child{color:#3b4149}
+.v2 .prod-img{border:1px solid var(--line)}
+.v2 .wm{color:#3b4149!important;border-color:#8b929c}
+.mpanel:not(.open){box-shadow:none;visibility:hidden}
