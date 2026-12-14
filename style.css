@@ -155,3 +155,5 @@ html.v2:root:root{--bg:#e4e6e9;--fg:#23272d;--mut:#5d6672;--line:#c3c8cf;--acc:#
 .v2 .prod-img{border:1px solid var(--line)}
 .v2 .wm{color:#3b4149!important;border-color:#8b929c}
 .mpanel:not(.open){box-shadow:none;visibility:hidden}
+.v2 .bgfix{display:block;background:url(img/bg-building.svg) center bottom/cover no-repeat #e4e6e9}
+.v2 .bgfix i{display:none}
