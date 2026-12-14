@@ -52,6 +52,7 @@
 <footer><div class="wrap foot"><div><b>StroyPrice</b><p>Строительные материалы с доставкой по Алматы и области. Цены в тенге, актуальны на 12.12.2026, наличие уточняйте у менеджера.</p></div><div><a href="info.html#about">О компании</a><a href="info.html#delivery">Оплата и доставка</a><a href="info.html#contacts">Контакты</a></div><div><a href="tel:+77751810595">+7 775 181 05 95</a><a href="mailto:alcitystroy@mail.ru">alcitystroy@mail.ru</a><a href="https://wa.me/77751810595" target="_blank" rel="noopener">WhatsApp</a><span>Ежедневно 9:00–18:00</span></div></div></footer>
 <script>
 var $=function(i){return document.getElementById(i)};
+var PB=document.documentElement.getAttribute("data-pb")||"";
 var P=[],cats=[],brands=[],bsel=0,pmin=0,pmax=0;
 var T=[["bag","#8a6d4b","Штукатурка|гипсовая"],["bag","#6f7f8f","Штукатурка|фасадная"],["bag","#2f8f83","Шпатлёвка|финишная"],["bag","#3b7dd8","Шпатлёвка|стартовая"],["bag","#d9822b","Клей|плиточный C1"],["bag","#c4472f","Клей|керамогранит"],["bag","#5a8f3c","Наливной|пол"],["small","#7a7f87","Затирка|для швов"],
 ["bucket","#c4472f","Краска|для стен"],["bucket","#4aa3c7","Краска|для потолков"],["bucket","#c9722a","Краска|фасадная"],["can","#b8322a","Эмаль|ПФ-115"],["can","#6a4fb0","Краска|радиаторы"],["jug","#2e8b57","Грунтовка|глубокая"],["set","#d4a017","Колер|12 цветов"],
@@ -79,7 +80,7 @@ else if(k==="bucket")b='<path d="M48 50h104l-8 86H56z" fill="'+c+'"/><ellipse cx
 else if(k==="can")b='<rect x="58" y="42" width="84" height="94" rx="6" fill="'+c+'"/><rect x="54" y="34" width="92" height="12" rx="5" fill="#9aa5b3"/>'+lab(100,90,74);
 else b='<rect x="40" y="46" width="120" height="90" rx="8" fill="'+c+'"/><rect x="40" y="46" width="120" height="14" rx="6" fill="#000" opacity=".18"/>'+lab(100,96,100);
 return '<svg viewBox="0 0 200 150" role="img" aria-label="'+e(n)+'"><ellipse cx="100" cy="140" rx="64" ry="6" fill="#000" opacity=".12"/>'+b+'</svg>'}
-function pic(p){return p[3]?'<img loading="lazy" decoding="async" src="img/p/'+p[3]+'" alt="'+esc(p[1])+'" onerror="this.outerHTML=gpack(decodeURIComponent(\''+encodeURIComponent(p[1])+'\'),'+p[0]+')">':gpack(p[1],p[0])}
+function pic(p){return p[3]?'<img loading="lazy" decoding="async" src="'+PB+'img/p/'+p[3]+'" alt="'+esc(p[1])+'" onerror="this.outerHTML=gpack(decodeURIComponent(\''+encodeURIComponent(p[1])+'\'),'+p[0]+')">':gpack(p[1],p[0])}
 function counts(c){return P.filter(function(p){return p[0]===c}).length}
 function tiles(){document.getElementById("tiles").innerHTML=cats.map(function(c,i){return '<button class="tile'+(i===cur?' on':'')+'" data-c="'+i+'"><b>'+c+'</b><small>'+fmt(counts(i))+' товаров</small></button>'}).join("")}
 function card(p){var u="p/"+p[4]+"/",e=esc(p[1]);return '<article class="card"><a class="ph" href="'+u+'" aria-label="'+e+'">'+pic(p)+'</a><div class="body"><span class="cat">'+cats[p[0]]+'</span><a class="name" href="'+u+'">'+e+'</a><div class="price">'+(p[2]?'<b>'+fmt(p[2])+' ₸</b><small>за шт.</small>':'<b>уточнить цену</b>')+'</div><button class="btn add" data-i="'+p[4]+'">В корзину</button><a class="wa" target="_blank" rel="noopener" href="https://wa.me/77751810595?text='+encodeURIComponent("Здравствуйте! Интересует: "+p[1])+'">Спросить в WhatsApp</a></div></article>'}
@@ -99,7 +100,7 @@ document.getElementById("more").addEventListener("click",function(){shown+=PAGE;
 function brandUI(){var b=$("brand");if(!brands.length)return;b.hidden=false;b.innerHTML='<option value="0">Все бренды</option>'+brands.map(function(n,i){return '<option value="'+(i+1)+'">'+esc(n)+'</option>'}).join("")}
 var bAll=false,BL={"sika":"sika","dali":"dali","dali-decor":"dali","dali collection":"dali-collection","акватекс":"akvateks","decor":"decor","dulux":"dulux","eurotex":"eurotex","marshall":"marshall","plitonit":"plitonit","tytan":"tytan-professional","vetonit":"vetonit","mapei":"mapei","basf":"basf","tikkivala (tikkurila)":"tikkurila","tikkivala":"tikkurila","akfix":"akfix","orac decor":"orac","изоспан":"izospan","laserliner":"laserliner","bergauf":"bergauf"};
 function brandBoxes(){if(!brands.length)return;var cnt={};P.forEach(function(p){if(p[5])cnt[p[5]]=(cnt[p[5]]||0)+1});var has=function(i){return!!BL[brands[i-1].toLowerCase()]};var used={};var ids=Object.keys(cnt).map(Number).sort(function(a,b){return(has(b)-has(a))||cnt[b]-cnt[a]}).filter(function(i){var l=BL[brands[i-1].toLowerCase()];if(!l)return true;if(used[l])return false;used[l]=1;return true});var nl=ids.filter(has).length,show=bAll?ids:ids.slice(0,Math.max(nl,12));
-$("bgrid").innerHTML=show.map(function(i){var n=brands[i-1],l=BL[n.toLowerCase()];return '<button class="bbox logo" data-b="'+i+'" aria-label="'+esc(n)+'">'+(l?'<span class="bimg"><img loading="lazy" src="img/b/'+l+'.webp" alt="'+esc(n)+'"></span>':'<span class="bimg"><span class="wm" style="--c:hsl('+hue(n)+',55%,36%)">'+esc(n)+'</span></span>')+'<small>'+fmt(cnt[i])+' товаров</small></button>'}).join("");
+$("bgrid").innerHTML=show.map(function(i){var n=brands[i-1],l=BL[n.toLowerCase()];return '<button class="bbox logo" data-b="'+i+'" aria-label="'+esc(n)+'">'+(l?'<span class="bimg"><img loading="lazy" src="'+PB+'img/b/'+l+'.webp" alt="'+esc(n)+'"></span>':'<span class="bimg"><span class="wm" style="--c:hsl('+hue(n)+',55%,36%)">'+esc(n)+'</span></span>')+'<small>'+fmt(cnt[i])+' товаров</small></button>'}).join("");
 var bt=$("ball");bt.hidden=ids.length<=show.length&&!bAll;bt.textContent=bAll?"Свернуть":"Все бренды ("+ids.length+")"}
 $("ball").addEventListener("click",function(){bAll=!bAll;brandBoxes()});
 $("bgrid").addEventListener("click",function(e){var b=e.target.closest(".bbox");if(!b)return;bsel=+b.dataset.b;cur=-1;kw="";q="";$("q").value="";$("brand").value=bsel;chips();tiles();render();$("title").scrollIntoView({behavior:"smooth"})});
@@ -128,7 +129,7 @@ else h+='<button class="btn" data-a="form">Оформить заказ</button><
 $("drawer").innerHTML=h}
 function showCart(){drawCart();openOv($("drawer"))}
 var DC={};
-function getDesc(i){var k=Math.floor(i/200);if(!DC[k])DC[k]=fetch("data/d/"+k+".json").then(function(r){return r.json()}).catch(function(){return{}});return DC[k].then(function(d){return d[i]})}
+function getDesc(i){var k=Math.floor(i/200);if(!DC[k])DC[k]=fetch(PB+"data/d/"+k+".json").then(function(r){return r.json()}).catch(function(){return{}});return DC[k].then(function(d){return d[i]})}
 function similar(i){var p=P[i],w=p[1].toLowerCase().split(/\s+/).slice(0,2).join(" "),r=[];for(var k=0;k<P.length&&r.length<4;k++){if(k!==i&&P[k][0]===p[0]&&P[k][1].toLowerCase().indexOf(w)===0)r.push(k)}return r}
 function showProd(i){var p=P[i];try{history.replaceState(null,"","#p"+i)}catch(e){}
 var sim=similar(i);
@@ -142,26 +143,26 @@ if(t.id==="ov")return closeAll();
 if(o&&!t.closest(".modal"))return showProd(+o.dataset.o);
 if(t.closest("#logo")){e.preventDefault();cur=-1;kw="";q="";$("q").value="";$("sort").value="";chips();tiles();render();window.scrollTo({top:0,behavior:"smooth"})}});
 document.addEventListener("submit",function(e){if(e.target.id==="of"){e.preventDefault();var n=$("on").value.trim(),ph=$("op").value.trim(),c=$("oc").value.trim();lastWa=waText(n,ph,c);var items=Object.keys(cart).map(function(k){var p=P[k];return{n:p[1],q:cart[k],p:p[2]}});var btn=e.target.querySelector("button");btn.disabled=true;btn.textContent="Отправляем…";
-fetch("send.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,phone:ph,comment:c,items:items,website:$("ow").value})}).then(function(r){return r.json()}).then(function(j){return!!(j&&j.ok)}).catch(function(){return false}).then(function(ok){if(ok){cart={};save()}drawCart("done",ok)})}});
+fetch(PB+"send.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,phone:ph,comment:c,items:items,website:$("ow").value})}).then(function(r){return r.json()}).then(function(j){return!!(j&&j.ok)}).catch(function(){return false}).then(function(ok){if(ok){cart={};save()}drawCart("done",ok)})}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});
 
 document.getElementById("rf").addEventListener("submit",function(e){e.preventDefault();
 var n=$("rn").value.trim(),ph=$("rp").value.trim(),t=$("rt").value.trim();
 var wa="Заявка с сайта StroyPrice\nИмя: "+n+"\nТелефон: "+ph+(t?"\nВопрос: "+t:"");
 var b=e.target.querySelector("button[type=submit]");b.disabled=true;b.textContent="Отправляем…";
-fetch("send.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"request",name:n,phone:ph,comment:t,website:$("rw").value})}).then(function(r){return r.json()}).then(function(j){return!!(j&&j.ok)}).catch(function(){return false}).then(function(ok){
+fetch(PB+"send.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"request",name:n,phone:ph,comment:t,website:$("rw").value})}).then(function(r){return r.json()}).then(function(j){return!!(j&&j.ok)}).catch(function(){return false}).then(function(ok){
 b.disabled=false;b.textContent="Отправить заявку";
 $("rr").innerHTML=ok?"<b>Заявка отправлена.</b> Менеджер свяжется с вами.":'<b>Не удалось отправить на почту.</b> Отправьте заявку в WhatsApp, текст уже готов: <a class="btn" style="display:inline-block;width:auto;padding:8px 18px" target="_blank" rel="noopener" href="https://wa.me/77751810595?text='+encodeURIComponent(wa)+'">Открыть WhatsApp</a>';
 if(ok)e.target.reset()})});
 
-fetch("data/products.json").then(function(r){return r.json()}).then(function(d){cats=d.cats;P=d.items.map(function(x,i){return x.slice(0,4).concat(i,x[4]||0)});brands=d.brands||[];load();chips();tiles();brandUI();brandBoxes();render();fillArt();var m=/^#p(\d+)$/.exec(location.hash);if(m&&P[+m[1]])location.replace("p/"+m[1]+"/");else if(location.hash==="#cart")showCart();else applyHash()}).catch(function(){document.getElementById("grid").innerHTML='<p class="empty">Не удалось загрузить каталог.</p>'});
+fetch(PB+"data/products.json").then(function(r){return r.json()}).then(function(d){cats=d.cats;P=d.items.map(function(x,i){return x.slice(0,4).concat(i,x[4]||0)});brands=d.brands||[];load();chips();tiles();brandUI();brandBoxes();render();fillArt();var m=/^#p(\d+)$/.exec(location.hash);if(m&&P[+m[1]])location.replace("p/"+m[1]+"/");else if(location.hash==="#cart")showCart();else applyHash()}).catch(function(){document.getElementById("grid").innerHTML='<p class="empty">Не удалось загрузить каталог.</p>'});
 var S=[["Сухие смеси","Штукатурка, шпатлёвка, наливной пол","Всё для ровных стен и пола: мешки 20–30 кг.",[0,2,6],"linear-gradient(135deg,#c4472f,#5a1f12)","штукатур|шпатл"],
 ["Клеи","Клей и затирка для плитки","Классы C1 и C2 для кафеля и керамогранита.",[4,5,7],"linear-gradient(135deg,#d9822b,#8a4a10)","клей для плитки|затирк"],
 ["Краски","Краски для стен, потолков и фасадов","Белые и колерованные, ведра от 7 до 14 кг.",[8,9,10],"linear-gradient(135deg,#2e8b57,#145a36)","краска"],
 ["Лаки","Лаки, морилки и масла для дерева","Паркет, террасы, мебель: глянец и мат.",[15,18,19],"linear-gradient(135deg,#8a5a2b,#4a2c10)","лак |морилк|масло для"]];
 function fillArt(){[].forEach.call(document.querySelectorAll(".slide"),function(el,i){var re=new RegExp(S[i][5],"i"),seen={},r=[];
 for(var k=0;k<P.length&&r.length<3;k++){var p=P[k];if((p[0]===0||p[0]===2)&&p[3]&&re.test(p[1])&&!seen[p[3]]){seen[p[3]]=1;r.push(p)}}
-if(r.length===3)el.querySelector(".art").innerHTML=r.map(function(p){return '<img src="img/p/'+p[3]+'" alt="'+esc(p[1])+'">'}).join("")})}
+if(r.length===3)el.querySelector(".art").innerHTML=r.map(function(p){return '<img src="'+PB+'img/p/'+p[3]+'" alt="'+esc(p[1])+'">'}).join("")})}
 var si=0,timer;
 document.getElementById("slides").innerHTML=S.map(function(x){return '<div class="slide"><div><h2>'+x[1]+'</h2><p>'+x[2]+'</p><button class="go" data-k="'+KW.filter(function(k){return k[0]===x[0]})[0][1]+'">Смотреть: '+x[0]+'</button></div><div class="art">'+x[3].map(pack).join("")+'</div></div>'}).join("");
 document.getElementById("dots").innerHTML=S.map(function(_,i){return '<button aria-label="Слайд '+(i+1)+'" data-i="'+i+'"></button>'}).join("");

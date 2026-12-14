@@ -1,6 +1,6 @@
 // Боковое меню: добавляет кнопку «Меню» и ссылку «Оптовикам» в шапку и выезжающую слева панель.
 (function(){
-  var src=document.currentScript.getAttribute("src"),B=src.replace(/menu\.js.*$/,"");
+  var src=document.currentScript.getAttribute("src"),B=src.replace(/menu\.js.*$/,""),L=document.documentElement.getAttribute("data-var")==="2"?B+"v2/":B;
   var SEC=[
     ["Интерьер и отделка",0,2700,["Клеи","Сухие смеси","Шпатлёвки","Краски","Грунтовки","Лаки","Герметики","Монтажная пена","Обои"]],
     ["Инструменты",1,610,["Кисти и валики","Герметики","Монтажная пена"]],
@@ -12,13 +12,13 @@
   var LINKS=[["Оставить заявку","index.html#request"],["Калькулятор расхода","calc.html"],["Оплата и доставка","info.html#delivery"],["О компании","info.html#about"],["Контакты","info.html#contacts"],["Политика конфиденциальности","privacy.html"]];
   function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
   var h='<div class="mhead"><b>Разделы</b><button class="x" data-m="close" aria-label="Закрыть меню">×</button></div><div class="mbody">'
-   +'<a class="mtop" href="'+B+'wholesale.html">Оптовикам</a>'
+   +'<a class="mtop" href="'+L+'wholesale.html">Оптовикам</a>'
    +SEC.map(function(s,i){
-      var u=B+"index.html#cat="+s[1];
+      var u=L+"index.html#cat="+s[1];
       return '<div class="msec"><button class="mrow" data-m="tog" data-i="'+i+'" aria-expanded="false"><span>'+esc(s[0])+'</span><small>'+s[2]+'</small><i aria-hidden="true">›</i></button>'
        +'<div class="msub" hidden><a href="'+u+'">Все товары раздела</a>'+s[3].map(function(k){return '<a href="'+u+'&k='+encodeURIComponent(k)+'">'+esc(k)+'</a>'}).join("")+'</div></div>'}).join("")
-   +'<div class="mvar"><span>Оформление для просмотра:</span><a href="?v=1">Вариант 1</a><a href="?v=2">Вариант 2</a></div>'
-   +'<div class="mlinks">'+LINKS.map(function(l){return '<a href="'+B+l[1]+'">'+l[0]+'</a>'}).join("")+'</div></div>';
+   
+   +'<div class="mlinks">'+LINKS.map(function(l){return '<a href="'+L+l[1]+'">'+l[0]+'</a>'}).join("")+'</div></div>';
   var ov=document.createElement("div");ov.className="mov";ov.id="mov";
   var pn=document.createElement("aside");pn.className="mpanel";pn.id="mpanel";pn.setAttribute("aria-label","Меню");pn.innerHTML=h;
   document.body.appendChild(ov);document.body.appendChild(pn);
@@ -27,7 +27,7 @@
     var b=document.createElement("button");b.className="menub";b.id="menub";b.setAttribute("aria-label","Открыть меню");b.setAttribute("aria-expanded","false");b.innerHTML='<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Меню</span>';
     bar.insertBefore(b,bar.firstChild);
     var tel=bar.querySelector(".tcol")||bar.querySelector(".tel");
-    var w=document.createElement("a");w.className="wh";w.href=B+"wholesale.html";w.textContent="Оптовикам";
+    var w=document.createElement("a");w.className="wh";w.href=L+"wholesale.html";w.textContent="Оптовикам";
     bar.insertBefore(w,tel);
     b.addEventListener("click",open);
   }
@@ -41,7 +41,7 @@
   });
   // «Заказать звонок»
   var cb=document.createElement("div");cb.className="cbov";cb.id="cbov";cb.hidden=true;
-  cb.innerHTML='<div class="cbox" role="dialog" aria-modal="true" aria-labelledby="cbt"><button class="x" id="cbx" aria-label="Закрыть">×</button><h3 id="cbt">Заказать звонок</h3><p class="meta">Оставьте номер, и менеджер перезвонит вам.</p><form id="cbf"><input id="cbn" required maxlength="80" placeholder="Ваше имя" autocomplete="name"><input id="cbp" required type="tel" maxlength="30" placeholder="Телефон" autocomplete="tel"><input id="cbw" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><label class="agree"><input id="cba" type="checkbox" required> Согласен на обработку персональных данных (<a href="'+B+'privacy.html" target="_blank">политика</a>)</label><button class="btn" type="submit">Жду звонка</button></form><div id="cbr" class="meta"></div></div>';
+  cb.innerHTML='<div class="cbox" role="dialog" aria-modal="true" aria-labelledby="cbt"><button class="x" id="cbx" aria-label="Закрыть">×</button><h3 id="cbt">Заказать звонок</h3><p class="meta">Оставьте номер, и менеджер перезвонит вам.</p><form id="cbf"><input id="cbn" required maxlength="80" placeholder="Ваше имя" autocomplete="name"><input id="cbp" required type="tel" maxlength="30" placeholder="Телефон" autocomplete="tel"><input id="cbw" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><label class="agree"><input id="cba" type="checkbox" required> Согласен на обработку персональных данных (<a href="'+L+'privacy.html" target="_blank">политика</a>)</label><button class="btn" type="submit">Жду звонка</button></form><div id="cbr" class="meta"></div></div>';
   document.body.appendChild(cb);
   function cbOpen(){cb.hidden=false;document.body.style.overflow="hidden";setTimeout(function(){document.getElementById("cbn").focus()},50)}
   function cbClose(){cb.hidden=true;document.body.style.overflow=""}

@@ -44,11 +44,12 @@
 <div class="sticky"><a href="tel:+77751810595">Позвонить</a><a href="https://wa.me/77751810595" target="_blank" rel="noopener">WhatsApp</a></div>
 <script>
 var $=function(i){return document.getElementById(i)};
+var PB=document.documentElement.getAttribute("data-pb")||"";
 $("wf").addEventListener("submit",function(e){e.preventDefault();
 var n=$("wn").value.trim(),c=$("wc").value.trim(),p=$("wp").value.trim(),t=$("wt").value.trim();
 var wa="Запрос оптового предложения (StroyPrice)\nИмя: "+n+"\nОрганизация: "+c+"\nТелефон: "+p+"\nЧто нужно: "+t;
 var b=e.target.querySelector("button[type=submit]");b.disabled=true;b.textContent="Отправляем…";
-fetch("send.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"wholesale",name:n,company:c,phone:p,comment:t,website:$("ww").value})}).then(function(r){return r.json()}).then(function(j){return!!(j&&j.ok)}).catch(function(){return false}).then(function(ok){
+fetch(PB+"send.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"wholesale",name:n,company:c,phone:p,comment:t,website:$("ww").value})}).then(function(r){return r.json()}).then(function(j){return!!(j&&j.ok)}).catch(function(){return false}).then(function(ok){
 b.disabled=false;b.textContent="Отправить запрос";
 $("wr").innerHTML=ok?"<b>Запрос отправлен.</b> Менеджер свяжется с вами.":'<b>Не удалось отправить на почту.</b> Отправьте запрос в WhatsApp, текст уже готов: <a class="btn" style="display:inline-block;width:auto;padding:8px 18px" target="_blank" rel="noopener" href="https://wa.me/77751810595?text='+encodeURIComponent(wa)+'">Открыть WhatsApp</a>';
 if(ok)e.target.reset()})});

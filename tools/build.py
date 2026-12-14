@@ -45,83 +45,88 @@ def similar(i):
     return out
 
 shutil.rmtree("p", ignore_errors=True)
-for i, it in enumerate(items):
-    cat, name, price, img, br = it[:5]
-    d = desc.get(str(i), {})
-    props = d.get("p", [])
-    text = d.get("d", "")
-    brand = brands[br - 1] if br else ""
-    title = f"{name} — купить в Алматы | StroyPrice"
-    if len(title) > 90:
-        title = f"{name[:70]}… — StroyPrice"
-    meta = (text[:150] + "…") if len(text) > 150 else text
-    if not meta:
-        meta = f"{name}. Цена {fmt(price) + ' ₸' if price else 'по запросу'}. Доставка по Алматы и области, заказ по телефону {PHONE_TXT}."
-    url = f"{SITE}/p/{i}/"
-    imgsrc = f"../../img/p/{img}" if img else ""
-    imgabs = f"{SITE}/img/p/{img}" if img else ""
-    ld = {"@context": "https://schema.org", "@type": "Product", "name": name,
-          "description": text or name, "category": cats[cat]}
-    if img: ld["image"] = imgabs
-    if brand: ld["brand"] = {"@type": "Brand", "name": brand}
-    if price: ld["offers"] = {"@type": "Offer", "price": price, "priceCurrency": "KZT", "url": url}
-    sim = similar(i)
-    rows = "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in props)
-    wa = f"https://wa.me/{PHONE_TEL[1:]}?text=" + __import__("urllib.parse").parse.quote(f"Здравствуйте! Интересует: {name}")
-    page = f'''<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title>
-<meta name="description" content="{e(meta)}">
-<link rel="canonical" href="{url}">
-<meta property="og:type" content="product">
-<meta property="og:title" content="{e(name)}">
-<meta property="og:description" content="{e(meta)}">
-<meta property="og:url" content="{url}">
-{f'<meta property="og:image" content="{imgabs}">' if img else ''}
-<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../style.css">
-<script src="../../theme.js"></script>
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-</head>
-<body>
-<div class="bgfix" aria-hidden="true"><i></i><i></i></div>
-<div class="demo"><div class="wrap sub"><span>Доставка по Алматы и области · ежедневно 9:00–18:00</span></div></div>
-<header class="top"><div class="wrap bar">
-<a class="logo" href="../../index.html">{LOGO}<span class="lt">Stroy<em>Price</em><small>сухие смеси, краски, лаки</small></span></a>
-<span style="flex:1"></span>
-<span class="tcol"><a class="tel" href="tel:+77751810595">+7 775 181 05 95</a><a class="mail" href="mailto:alcitystroy@mail.ru">alcitystroy@mail.ru</a></span>
-<a class="cartb" href="../../index.html#cart">Корзина<i id="cc">0</i></a>
-</div></header>
-<main class="wrap"><div class="page">
-<nav class="crumbs"><a href="../../index.html">Каталог</a> / <span>{e(cats[cat])}</span></nav>
-<article class="prod">
-<div class="prod-img">{f'<img src="{imgsrc}" alt="{e(name)}">' if img else ''}</div>
-<div class="prod-info">
-<h1>{e(name)}</h1>
-<div class="price big">{f'<b>{fmt(price)} ₸</b><small>за шт.</small>' if price else '<b>Уточнить цену</b>'}</div>
-<dl class="mini">{f'<dt>Бренд</dt><dd>{e(brand)}</dd>' if brand else ''}{f'<dt>Артикул</dt><dd>{e(d["a"])}</dd>' if d.get("a") else ''}<dt>Раздел</dt><dd>{e(cats[cat])}</dd></dl>
-<div class="mact"><button class="btn add" id="add" data-i="{i}" data-n="{e(name)}">В корзину</button><a class="btn ghost" target="_blank" rel="noopener" href="{wa}">Спросить в WhatsApp</a></div>
-<p class="meta">Цена и наличие уточняются при подтверждении заказа.</p>
-</div>
-</article>
-{f'<section><h2>Описание</h2><p>{e(text)}</p></section>' if text else ''}
-{f'<section><h2>Характеристики</h2><table class="props">{rows}</table></section>' if rows else ''}
-{('<section><h2>Похожие товары</h2><ul class="sim2">' + ''.join(f'<li><a href="../{k}/">{e(items[k][1])}</a></li>' for k in sim) + '</ul></section>') if sim else ''}
-</div></main>
-<footer><div class="wrap foot"><div><b>StroyPrice</b><p>Строительные материалы с доставкой по Алматы и области.</p></div><div><a href="../../index.html">Каталог</a><a href="../../info.html#delivery">Оплата и доставка</a><a href="../../calc.html">Калькулятор расхода</a><a href="../../wholesale.html">Оптовикам</a><a href="../../privacy.html">Политика конфиденциальности</a></div><div><a href="tel:{PHONE_TEL}">{PHONE_TXT}</a><a href="mailto:alcitystroy@mail.ru">alcitystroy@mail.ru</a><a href="https://wa.me/{PHONE_TEL[1:]}" target="_blank" rel="noopener">WhatsApp</a><span>Ежедневно 9:00–18:00</span></div></div></footer>
-<div class="sticky"><a href="tel:{PHONE_TEL}">Позвонить</a><a href="https://wa.me/{PHONE_TEL[1:]}" target="_blank" rel="noopener">WhatsApp</a></div>
-<div class="toast" id="toast"></div>
-<script src="../../cart.js"></script>
-<script src="../../menu.js"></script>
-<script src="../../analytics.js"></script>
-</body>
-</html>
-'''
-    os.makedirs(f"p/{i}", exist_ok=True)
-    open(f"p/{i}/index.html", "w", encoding="utf-8").write(page)
+shutil.rmtree("v2/p", ignore_errors=True)
+for VAR in (1, 2):
+  PDIR = "p" if VAR == 1 else "v2/p"
+  A = "../../" if VAR == 1 else "../../../"   # путь до общих файлов (стили, картинки)
+  HTML_ATTR = "" if VAR == 1 else ' data-var="2"'
+  for i, it in enumerate(items):
+      cat, name, price, img, br = it[:5]
+      d = desc.get(str(i), {})
+      props = d.get("p", [])
+      text = d.get("d", "")
+      brand = brands[br - 1] if br else ""
+      title = f"{name} — купить в Алматы | StroyPrice"
+      if len(title) > 90:
+          title = f"{name[:70]}… — StroyPrice"
+      meta = (text[:150] + "…") if len(text) > 150 else text
+      if not meta:
+          meta = f"{name}. Цена {fmt(price) + ' ₸' if price else 'по запросу'}. Доставка по Алматы и области, заказ по телефону {PHONE_TXT}."
+      url = f"{SITE}/p/{i}/"
+      imgsrc = f"{A}img/p/{img}" if img else ""
+      imgabs = f"{SITE}/img/p/{img}" if img else ""
+      ld = {"@context": "https://schema.org", "@type": "Product", "name": name,
+            "description": text or name, "category": cats[cat]}
+      if img: ld["image"] = imgabs
+      if brand: ld["brand"] = {"@type": "Brand", "name": brand}
+      if price: ld["offers"] = {"@type": "Offer", "price": price, "priceCurrency": "KZT", "url": url}
+      sim = similar(i)
+      rows = "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in props)
+      wa = f"https://wa.me/{PHONE_TEL[1:]}?text=" + __import__("urllib.parse").parse.quote(f"Здравствуйте! Интересует: {name}")
+      page = f'''<!doctype html>
+  <html lang="ru"{HTML_ATTR}>
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{e(title)}</title>
+  <meta name="description" content="{e(meta)}">
+  {'<link rel="canonical" href="' + url + '">' if VAR == 1 else '<meta name="robots" content="noindex">'}
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="{e(name)}">
+  <meta property="og:description" content="{e(meta)}">
+  <meta property="og:url" content="{url}">
+  {f'<meta property="og:image" content="{imgabs}">' if img else ''}
+  <link rel="icon" href="{A}favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{A}style.css">
+  <script src="{A}theme.js"></script>
+  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+  </head>
+  <body>
+  <div class="bgfix" aria-hidden="true"><i></i><i></i></div>
+  <div class="demo"><div class="wrap sub"><span>Доставка по Алматы и области · ежедневно 9:00–18:00</span></div></div>
+  <header class="top"><div class="wrap bar">
+  <a class="logo" href="../../index.html">{LOGO}<span class="lt">Stroy<em>Price</em><small>сухие смеси, краски, лаки</small></span></a>
+  <span style="flex:1"></span>
+  <span class="tcol"><a class="tel" href="tel:+77751810595">+7 775 181 05 95</a><a class="mail" href="mailto:alcitystroy@mail.ru">alcitystroy@mail.ru</a></span>
+  <a class="cartb" href="../../index.html#cart">Корзина<i id="cc">0</i></a>
+  </div></header>
+  <main class="wrap"><div class="page">
+  <nav class="crumbs"><a href="../../index.html">Каталог</a> / <span>{e(cats[cat])}</span></nav>
+  <article class="prod">
+  <div class="prod-img">{f'<img src="{imgsrc}" alt="{e(name)}">' if img else ''}</div>
+  <div class="prod-info">
+  <h1>{e(name)}</h1>
+  <div class="price big">{f'<b>{fmt(price)} ₸</b><small>за шт.</small>' if price else '<b>Уточнить цену</b>'}</div>
+  <dl class="mini">{f'<dt>Бренд</dt><dd>{e(brand)}</dd>' if brand else ''}{f'<dt>Артикул</dt><dd>{e(d["a"])}</dd>' if d.get("a") else ''}<dt>Раздел</dt><dd>{e(cats[cat])}</dd></dl>
+  <div class="mact"><button class="btn add" id="add" data-i="{i}" data-n="{e(name)}">В корзину</button><a class="btn ghost" target="_blank" rel="noopener" href="{wa}">Спросить в WhatsApp</a></div>
+  <p class="meta">Цена и наличие уточняются при подтверждении заказа.</p>
+  </div>
+  </article>
+  {f'<section><h2>Описание</h2><p>{e(text)}</p></section>' if text else ''}
+  {f'<section><h2>Характеристики</h2><table class="props">{rows}</table></section>' if rows else ''}
+  {('<section><h2>Похожие товары</h2><ul class="sim2">' + ''.join(f'<li><a href="../{k}/">{e(items[k][1])}</a></li>' for k in sim) + '</ul></section>') if sim else ''}
+  </div></main>
+  <footer><div class="wrap foot"><div><b>StroyPrice</b><p>Строительные материалы с доставкой по Алматы и области.</p></div><div><a href="../../index.html">Каталог</a><a href="../../info.html#delivery">Оплата и доставка</a><a href="../../calc.html">Калькулятор расхода</a><a href="../../wholesale.html">Оптовикам</a><a href="../../privacy.html">Политика конфиденциальности</a></div><div><a href="tel:{PHONE_TEL}">{PHONE_TXT}</a><a href="mailto:alcitystroy@mail.ru">alcitystroy@mail.ru</a><a href="https://wa.me/{PHONE_TEL[1:]}" target="_blank" rel="noopener">WhatsApp</a><span>Ежедневно 9:00–18:00</span></div></div></footer>
+  <div class="sticky"><a href="tel:{PHONE_TEL}">Позвонить</a><a href="https://wa.me/{PHONE_TEL[1:]}" target="_blank" rel="noopener">WhatsApp</a></div>
+  <div class="toast" id="toast"></div>
+  <script src="{A}cart.js"></script>
+  <script src="{A}menu.js"></script>
+  <script src="{A}analytics.js"></script>
+  </body>
+  </html>
+  '''
+      os.makedirs(f"{PDIR}/{i}", exist_ok=True)
+      open(f"{PDIR}/{i}/index.html", "w", encoding="utf-8").write(page)
 
 # sitemap и robots
 today = datetime.date.today().isoformat()
