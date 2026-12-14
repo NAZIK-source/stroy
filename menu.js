@@ -17,6 +17,7 @@
       var u=B+"index.html#cat="+s[1];
       return '<div class="msec"><button class="mrow" data-m="tog" data-i="'+i+'" aria-expanded="false"><span>'+esc(s[0])+'</span><small>'+s[2]+'</small><i aria-hidden="true">›</i></button>'
        +'<div class="msub" hidden><a href="'+u+'">Все товары раздела</a>'+s[3].map(function(k){return '<a href="'+u+'&k='+encodeURIComponent(k)+'">'+esc(k)+'</a>'}).join("")+'</div></div>'}).join("")
+   +'<div class="mvar"><span>Оформление для просмотра:</span><a href="?v=1">Вариант 1</a><a href="?v=2">Вариант 2</a></div>'
    +'<div class="mlinks">'+LINKS.map(function(l){return '<a href="'+B+l[1]+'">'+l[0]+'</a>'}).join("")+'</div></div>';
   var ov=document.createElement("div");ov.className="mov";ov.id="mov";
   var pn=document.createElement("aside");pn.className="mpanel";pn.id="mpanel";pn.setAttribute("aria-label","Меню");pn.innerHTML=h;
