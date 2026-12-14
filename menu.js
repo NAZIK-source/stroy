@@ -39,4 +39,5 @@
     if(e.target.closest("a"))close();
   });
   document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+  if(document.documentElement.classList.contains("v2")){var f=document.querySelector("footer .wrap");if(f)f.insertAdjacentHTML("beforeend",'<small class="credit">Фон: фото Benh Lieu Song, лицензия <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Hong_Kong_Harbour_Night_2019-06-11.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small>')}
 })();
