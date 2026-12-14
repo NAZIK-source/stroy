@@ -130,7 +130,7 @@ for VAR in (1, 2):
 
 # sitemap и robots
 today = datetime.date.today().isoformat()
-urls = ["", "info.html", "calc.html", "wholesale.html", "privacy.html", "catalog-interer.html", "catalog-instrumenty.html", "catalog-stroymaterialy.html", "catalog-krepezh.html", "catalog-dom-i-sad.html", "catalog-inzhenernye.html"] + [f"p/{i}/" for i in range(len(items))]
+urls = ["", "info.html", "calc.html", "wholesale.html", "privacy.html", "catalog.html", "catalog-interer.html", "catalog-instrumenty.html", "catalog-stroymaterialy.html", "catalog-krepezh.html", "catalog-dom-i-sad.html", "catalog-inzhenernye.html"] + [f"p/{i}/" for i in range(len(items))]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 sm += "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
 sm += "</urlset>\n"

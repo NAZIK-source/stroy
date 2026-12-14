@@ -211,3 +211,6 @@ html.v2:root:root{--bg:#1d2126;--fg:#eceef1;--mut:#a3abb6;--line:#3a414a;--acc:#
 a.tile{display:block;color:var(--fg);text-decoration:none}
 .cath{margin:6px 0 14px;font-size:2rem;color:var(--fg);background:var(--panel);display:inline-block;padding:6px 16px;border-radius:12px}
 .catpage .hero,.catpage .why{display:none}
+
+.allbtn{display:none;text-align:center;margin:18px 0 0}.allbtn .btn{display:inline-block;width:auto;padding:12px 32px;font-size:1.05rem}
+.home .allbtn{display:block}.home #chips,.home .flt,.home #more{display:none!important}

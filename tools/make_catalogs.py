@@ -12,14 +12,16 @@ CATS = [
  ("catalog-inzhenernye.html", 5, "Инженерные системы", "Материалы для водоснабжения и водоотведения."),
 ]
 src = open("index.html", encoding="utf-8").read()
+# страница «Весь каталог»
+CATS.append(("catalog.html", None, "Каталог товаров", "Весь каталог StroyPrice: сухие смеси, краски, лаки, инструмент, крепёж."))
 for fn, n, name, desc in CATS:
-    s = src.replace('<html lang="ru">', f'<html lang="ru" data-cat="{n}">', 1)
+    s = re.sub(r'<html lang="ru"[^>]*>', '<html lang="ru"' + (f' data-cat="{n}"' if n is not None else '') + '>', src, count=1)
     s = re.sub(r"<title>.*?</title>", f"<title>{name} — каталог StroyPrice, Алматы</title>", s, 1, flags=re.S)
     s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc} Цены в тенге, доставка по Алматы и области.">', s, 1)
     s = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="https://stroyprice.kz/{fn}">', s, 1)
     s = s.replace('content="https://stroyprice.kz/">', f'content="https://stroyprice.kz/{fn}">')
     s = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{name} — StroyPrice">', s, 1)
-    s = re.sub(r'<h1 class="vh">.*?</h1>', f'<h1 class="cath">{name}</h1>', s, 1)
+    s = re.sub(r'<h1 class="vh">.*?</h1>', f'<h1 class="cath">{name if n is not None else "Весь каталог"}</h1>', s, 1)
     s = s.replace('href="#" id="logo"', 'href="index.html" id="logo"', 1)
     s = s.replace("<body>", '<body class="catpage">', 1)
     open(fn, "w", encoding="utf-8").write(s)
