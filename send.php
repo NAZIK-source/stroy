@@ -31,7 +31,9 @@ $name = $clean($d['name'] ?? '', 80);
 $phone = $clean($d['phone'] ?? '', 30);
 $comment = $clean($d['comment'] ?? '', 600);
 if ($name === '' || !preg_match('/^[0-9+()\s-]{6,30}$/', $phone)) out(false, 400);
-$wholesale = (($d['type'] ?? '') === 'wholesale');
+$type = $d['type'] ?? '';
+$wholesale = ($type === 'wholesale');
+$request = ($type === 'request');
 $company = $clean($d['company'] ?? '', 120);
 
 $lines = [];
@@ -44,9 +46,12 @@ foreach (array_slice((array)($d['items'] ?? []), 0, 100) as $it) {
     $sum += $p * $q;
     $lines[] = "• $n — $q шт." . ($p ? " × " . number_format($p, 0, '', ' ') . " ₸" : '');
 }
-if (!$lines && !$wholesale) out(false, 400);
+if (!$lines && !$wholesale && !$request) out(false, 400);
 
-if ($wholesale) {
+if ($request) {
+    $body = "Заявка с сайта StroyPrice (вопрос или обратный звонок)\n\nИмя: $name\nТелефон: $phone\n"
+          . ($comment !== '' ? "Вопрос: $comment\n" : '');
+} elseif ($wholesale) {
     $body = "Запрос оптового предложения (StroyPrice)\n\nИмя: $name\nОрганизация: $company\nТелефон: $phone\n"
           . ($comment !== '' ? "Что нужно: $comment\n" : '');
 } else {
@@ -57,7 +62,7 @@ if ($wholesale) {
 }
 
 $headers = "From: StroyPrice <$FROM>\r\nContent-Type: text/plain; charset=UTF-8\r\n";
-$ok = mail($TO, '=?UTF-8?B?' . base64_encode(($wholesale ? "Оптовый запрос: " : "Заявка с сайта: ") . "$name, $phone") . '?=', $body, $headers);
+$ok = mail($TO, '=?UTF-8?B?' . base64_encode(($wholesale ? "Оптовый запрос: " : ($request ? "Обратный звонок: " : "Заявка с сайта: ")) . "$name, $phone") . '?=', $body, $headers);
 // по желанию: дублируем заявку в Telegram (бот создаётся в @BotFather)
 $tg = false;
 if (!empty($TG_TOKEN) && !empty($TG_CHAT)) {

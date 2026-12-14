@@ -9,7 +9,7 @@
     ["Всё для дома и сада",4,93,[]],
     ["Инженерные системы",5,68,[]]
   ];
-  var LINKS=[["Калькулятор расхода","calc.html"],["Оплата и доставка","info.html#delivery"],["О компании","info.html#about"],["Контакты","info.html#contacts"],["Политика конфиденциальности","privacy.html"]];
+  var LINKS=[["Оставить заявку","index.html#request"],["Калькулятор расхода","calc.html"],["Оплата и доставка","info.html#delivery"],["О компании","info.html#about"],["Контакты","info.html#contacts"],["Политика конфиденциальности","privacy.html"]];
   function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
   var h='<div class="mhead"><b>Разделы</b><button class="x" data-m="close" aria-label="Закрыть меню">×</button></div><div class="mbody">'
    +'<a class="mtop" href="'+B+'wholesale.html">Оптовикам</a>'
@@ -38,6 +38,7 @@
     if(t){var a=t.dataset.m;if(a==="close")close();else if(a==="tog"){var sub=t.parentNode.querySelector(".msub"),on=sub.hidden;sub.hidden=!on;t.setAttribute("aria-expanded",on?"true":"false");t.classList.toggle("on",on)}return}
     if(e.target.closest("a"))close();
   });
+  var fab=document.createElement("a");fab.className="wafab";fab.href="https://wa.me/77751810595";fab.target="_blank";fab.rel="noopener";fab.setAttribute("aria-label","Написать в WhatsApp");fab.innerHTML='<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.800 1.500 5.600 1.500 6.900 0 12.600-5.600 12.600-12.500S22.900 3 16 3zm6.500 17.800c-.3.800-1.600 1.500-2.200 1.600-.6.100-1.300.100-2.100-.1-.5-.2-1.100-.4-1.900-.8-3.300-1.400-5.400-4.700-5.600-4.900-.2-.2-1.300-1.700-1.300-3.200s.8-2.300 1.100-2.600c.3-.3.600-.4.800-.4h.6c.2 0 .5-.1.700.5.300.600.900 2.100 1 2.300.1.100.1.300 0 .5-.1.200-.2.300-.3.500l-.5.600c-.2.200-.3.300-.1.700.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.500 1.500.3.100.5.100.7-.1.200-.3.800-.9 1-1.200.2-.3.400-.2.700-.1.300.1 1.700.8 2 1 .3.100.5.200.6.300.1.200.1.800-.2 1.600z"/></svg>';document.body.appendChild(fab);
   document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
   if(document.documentElement.classList.contains("v2")){var f=document.querySelector("footer .wrap");if(f)f.insertAdjacentHTML("beforeend",'<small class="credit">Фон: фото Benh Lieu Song, лицензия <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Hong_Kong_Harbour_Night_2019-06-11.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small>')}
 })();

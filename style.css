@@ -196,3 +196,7 @@ html.v2:root:root{--bg:#1d2126;--fg:#eceef1;--mut:#a3abb6;--line:#3a414a;--acc:#
 .v2 .prod-img{border:1px solid var(--line)}
 .v2 .props th{color:var(--mut)}.v2 .props th,.v2 .props td{border-color:var(--line)}
 .v2 .toast{background:#e9ecef;color:#1d2126}
+
+.wafab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:45;transition:transform .15s}.wafab:hover{transform:scale(1.08)}
+@media(max-width:700px){.wafab{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+.reqs .wform{max-width:720px}

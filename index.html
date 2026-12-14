@@ -34,6 +34,15 @@
 <div class="flt"><select id="brand" aria-label="Бренд" hidden></select><input id="pmin" type="number" min="0" placeholder="Цена от" inputmode="numeric"><input id="pmax" type="number" min="0" placeholder="Цена до" inputmode="numeric"><button class="chip" id="freset" type="button">Сбросить</button></div>
 <div class="grid" id="grid"></div>
 <p style="text-align:center"><button class="btn more" id="more" hidden></button></p>
+<section class="why reqs" id="request"><h2>Оставить заявку</h2><p class="meta">Напишите, что вам нужно, или попросите перезвонить. Менеджер свяжется с вами.</p>
+<form id="rf" class="wform">
+<label>Ваше имя<input id="rn" required maxlength="80" autocomplete="name"></label>
+<label>Телефон<input id="rp" required type="tel" maxlength="30" autocomplete="tel"></label>
+<label class="wide">Что нужно (необязательно)<textarea id="rt" rows="3" maxlength="600" placeholder="Например: нужен клей для плитки на 40 м², доставка на Ауэзова"></textarea></label>
+<input id="rw" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<label class="agree wide"><input id="ra" type="checkbox" required> Согласен на обработку персональных данных (<a href="privacy.html" target="_blank">политика</a>)</label>
+<button class="btn wide" type="submit">Отправить заявку</button>
+</form><div id="rr" class="meta"></div></section>
 <section class="why"><h2>Как сделать заказ</h2><ol class="steps"><li><b>Выберите товары</b><span>Добавьте их в корзину или спросите менеджера в WhatsApp.</span></li><li><b>Оставьте заявку</b><span>Имя и телефон, остальное уточним по звонку.</span></li><li><b>Подтвердим заказ</b><span>Назовём итоговую цену, наличие и срок доставки.</span></li><li><b>Получите материалы</b><span>Самовывоз или доставка по Алматы и области.</span></li></ol>
 <h2>Почему StroyPrice</h2><div class="pts"><div><b>Большой выбор</b><span>Более 4000 позиций: смеси, краски, лаки, инструмент, крепёж.</span></div><div><b>Известные бренды</b><span>Sika, Mapei, Tytan, Dulux, Tikkurila и другие.</span></div><div><b>Помощь в подборе</b><span>Подскажем материал и посчитаем расход в <a href="calc.html">калькуляторе</a>.</span></div><div><b>Удобная оплата</b><span>Картой, наличными или по счёту для организаций.</span></div></div></section>
 <section class="brands" id="brands"><h2>Наши бренды</h2><div class="bgrid" id="bgrid"></div><p style="text-align:center"><button class="btn more" id="ball" type="button" hidden></button></p></section>
@@ -135,6 +144,15 @@ if(t.closest("#logo")){e.preventDefault();cur=-1;kw="";q="";$("q").value="";$("s
 document.addEventListener("submit",function(e){if(e.target.id==="of"){e.preventDefault();var n=$("on").value.trim(),ph=$("op").value.trim(),c=$("oc").value.trim();lastWa=waText(n,ph,c);var items=Object.keys(cart).map(function(k){var p=P[k];return{n:p[1],q:cart[k],p:p[2]}});var btn=e.target.querySelector("button");btn.disabled=true;btn.textContent="Отправляем…";
 fetch("send.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,phone:ph,comment:c,items:items,website:$("ow").value})}).then(function(r){return r.json()}).then(function(j){return!!(j&&j.ok)}).catch(function(){return false}).then(function(ok){if(ok){cart={};save()}drawCart("done",ok)})}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});
+
+document.getElementById("rf").addEventListener("submit",function(e){e.preventDefault();
+var n=$("rn").value.trim(),ph=$("rp").value.trim(),t=$("rt").value.trim();
+var wa="Заявка с сайта StroyPrice\nИмя: "+n+"\nТелефон: "+ph+(t?"\nВопрос: "+t:"");
+var b=e.target.querySelector("button[type=submit]");b.disabled=true;b.textContent="Отправляем…";
+fetch("send.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"request",name:n,phone:ph,comment:t,website:$("rw").value})}).then(function(r){return r.json()}).then(function(j){return!!(j&&j.ok)}).catch(function(){return false}).then(function(ok){
+b.disabled=false;b.textContent="Отправить заявку";
+$("rr").innerHTML=ok?"<b>Заявка отправлена.</b> Менеджер свяжется с вами.":'<b>Не удалось отправить на почту.</b> Отправьте заявку в WhatsApp, текст уже готов: <a class="btn" style="display:inline-block;width:auto;padding:8px 18px" target="_blank" rel="noopener" href="https://wa.me/77751810595?text='+encodeURIComponent(wa)+'">Открыть WhatsApp</a>';
+if(ok)e.target.reset()})});
 
 fetch("data/products.json").then(function(r){return r.json()}).then(function(d){cats=d.cats;P=d.items.map(function(x,i){return x.slice(0,4).concat(i,x[4]||0)});brands=d.brands||[];load();chips();tiles();brandUI();brandBoxes();render();fillArt();var m=/^#p(\d+)$/.exec(location.hash);if(m&&P[+m[1]])location.replace("p/"+m[1]+"/");else if(location.hash==="#cart")showCart();else applyHash()}).catch(function(){document.getElementById("grid").innerHTML='<p class="empty">Не удалось загрузить каталог.</p>'});
 var S=[["Сухие смеси","Штукатурка, шпатлёвка, наливной пол","Всё для ровных стен и пола: мешки 20–30 кг.",[0,2,6],"linear-gradient(135deg,#c4472f,#5a1f12)","штукатур|шпатл"],
