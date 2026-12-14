@@ -38,6 +38,28 @@
     if(t){var a=t.dataset.m;if(a==="close")close();else if(a==="tog"){var sub=t.parentNode.querySelector(".msub"),on=sub.hidden;sub.hidden=!on;t.setAttribute("aria-expanded",on?"true":"false");t.classList.toggle("on",on)}return}
     if(e.target.closest("a"))close();
   });
+  // «Заказать звонок»
+  var cb=document.createElement("div");cb.className="cbov";cb.id="cbov";cb.hidden=true;
+  cb.innerHTML='<div class="cbox" role="dialog" aria-modal="true" aria-labelledby="cbt"><button class="x" id="cbx" aria-label="Закрыть">×</button><h3 id="cbt">Заказать звонок</h3><p class="meta">Оставьте номер, и менеджер перезвонит вам.</p><form id="cbf"><input id="cbn" required maxlength="80" placeholder="Ваше имя" autocomplete="name"><input id="cbp" required type="tel" maxlength="30" placeholder="Телефон" autocomplete="tel"><input id="cbw" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><label class="agree"><input id="cba" type="checkbox" required> Согласен на обработку персональных данных (<a href="'+B+'privacy.html" target="_blank">политика</a>)</label><button class="btn" type="submit">Жду звонка</button></form><div id="cbr" class="meta"></div></div>';
+  document.body.appendChild(cb);
+  function cbOpen(){cb.hidden=false;document.body.style.overflow="hidden";setTimeout(function(){document.getElementById("cbn").focus()},50)}
+  function cbClose(){cb.hidden=true;document.body.style.overflow=""}
+  if(bar){
+    var cbtn=document.createElement("button");cbtn.className="callb";cbtn.type="button";cbtn.textContent="Заказать звонок";
+    var cart=bar.querySelector(".cartb");bar.insertBefore(cbtn,cart);cbtn.addEventListener("click",cbOpen);
+  }
+  document.getElementById("cbx").addEventListener("click",cbClose);
+  cb.addEventListener("click",function(e){if(e.target===cb)cbClose()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!cb.hidden)cbClose()});
+  document.getElementById("cbf").addEventListener("submit",function(e){e.preventDefault();
+    var n=document.getElementById("cbn").value.trim(),p=document.getElementById("cbp").value.trim(),r=document.getElementById("cbr");
+    var wa="Прошу перезвонить (заявка с сайта StroyPrice)\nИмя: "+n+"\nТелефон: "+p;
+    var b=e.target.querySelector("button[type=submit]");b.disabled=true;b.textContent="Отправляем…";
+    fetch(B+"send.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"request",name:n,phone:p,comment:"Просьба перезвонить",website:document.getElementById("cbw").value})}).then(function(x){return x.json()}).then(function(j){return!!(j&&j.ok)}).catch(function(){return false}).then(function(ok){
+      b.disabled=false;b.textContent="Жду звонка";
+      r.innerHTML=ok?"<b>Заявка отправлена.</b> Мы перезвоним вам.":'<b>Не удалось отправить на почту.</b> Отправьте заявку в WhatsApp: <a class="btn" style="display:inline-block;width:auto;padding:8px 18px" target="_blank" rel="noopener" href="https://wa.me/77751810595?text='+encodeURIComponent(wa)+'">Открыть WhatsApp</a>';
+      if(ok)e.target.reset()});
+  });
   var fab=document.createElement("a");fab.className="wafab";fab.href="https://wa.me/77751810595";fab.target="_blank";fab.rel="noopener";fab.setAttribute("aria-label","Написать в WhatsApp");fab.innerHTML='<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.800 1.500 5.600 1.500 6.900 0 12.600-5.600 12.600-12.500S22.900 3 16 3zm6.500 17.800c-.3.800-1.600 1.500-2.200 1.600-.6.100-1.300.100-2.100-.1-.5-.2-1.100-.4-1.900-.8-3.300-1.400-5.400-4.700-5.600-4.900-.2-.2-1.300-1.700-1.300-3.200s.8-2.300 1.100-2.600c.3-.3.600-.4.800-.4h.6c.2 0 .5-.1.700.5.300.600.900 2.100 1 2.300.1.100.1.300 0 .5-.1.200-.2.300-.3.500l-.5.600c-.2.200-.3.300-.1.700.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.500 1.500.3.100.5.100.7-.1.200-.3.800-.9 1-1.200.2-.3.400-.2.700-.1.300.1 1.700.8 2 1 .3.100.5.200.6.300.1.200.1.800-.2 1.600z"/></svg>';document.body.appendChild(fab);
   document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
   if(document.documentElement.classList.contains("v2")){var f=document.querySelector("footer .wrap");if(f)f.insertAdjacentHTML("beforeend",'<small class="credit">Фон: фото Benh Lieu Song, лицензия <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Hong_Kong_Harbour_Night_2019-06-11.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small>')}
