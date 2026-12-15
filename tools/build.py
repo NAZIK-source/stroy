@@ -46,7 +46,7 @@ def similar(i):
 
 shutil.rmtree("p", ignore_errors=True)
 shutil.rmtree("v2/p", ignore_errors=True)
-for VAR in (1, 2):
+for VAR in (1,):
   PDIR = "p" if VAR == 1 else "v2/p"
   A = "../../" if VAR == 1 else "../../../"   # путь до общих файлов (стили, картинки)
   HTML_ATTR = "" if VAR == 1 else ' data-var="2"'

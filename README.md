@@ -6,4 +6,7 @@
 
 Каталог товаров: data/products.json, фото: img/p.
 
-Два оформления сайта: основное (корень) и вариант 2 (папка `v2/`). После правок страниц запускайте `python3 tools/make_v2.py` и `python3 tools/build.py`.
+Сайт: https://stroyprice.kz (сервер), зеркало: GitHub Pages.
+Второй вариант оформления (тёмный серый, фото города) лежит в ветке `variant-2`, первый вариант с фото комнаты и дома в ветке `variant-1-photo`.
+
+После правок страниц запускайте `python3 tools/make_catalogs.py` и `python3 tools/build.py`. Обновить сервер: `stroyprice-update` (на сервере).
