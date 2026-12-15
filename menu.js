@@ -10,7 +10,7 @@
     ["Всё для дома и сада",4,93,[]],
     ["Инженерные системы",5,68,[]]
   ];
-  var LINKS=[["Весь каталог","catalog.html"],["Написать в Telegram","https://t.me/stroyprice_kz_bot"],["Оставить заявку","index.html#request"],["Калькулятор расхода","calc.html"],["Оплата и доставка","info.html#delivery"],["О компании","info.html#about"],["Контакты","info.html#contacts"],["Политика конфиденциальности","privacy.html"]];
+  var LINKS=[["Весь каталог","catalog.html"],["Подборки товаров","podbor/"],["Полезные статьи","stati/"],["Написать в Telegram","https://t.me/stroyprice_kz_bot"],["Оставить заявку","index.html#request"],["Калькулятор расхода","calc.html"],["Оплата и доставка","info.html#delivery"],["О компании","info.html#about"],["Контакты","info.html#contacts"],["Политика конфиденциальности","privacy.html"]];
   function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
   var h='<div class="mhead"><b>Разделы</b><button class="x" data-m="close" aria-label="Закрыть меню">×</button></div><div class="mbody">'
    +'<a class="mtop" href="'+L+'wholesale.html">Оптовикам</a>'

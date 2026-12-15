@@ -120,7 +120,7 @@ for VAR in (1,):
   {f'<section><h2>Характеристики</h2><table class="props">{rows}</table></section>' if rows else ''}
   {('<section><h2>Похожие товары</h2><ul class="sim2">' + ''.join(f'<li><a href="../{k}/">{e(items[k][1])}</a></li>' for k in sim) + '</ul></section>') if sim else ''}
   </div></main>
-  <footer><div class="wrap foot"><div><b>StroyPrice</b><p>Строительные материалы с доставкой по Алматы и области.</p></div><div><a href="../../index.html">Каталог</a><a href="../../info.html#delivery">Оплата и доставка</a><a href="../../calc.html">Калькулятор расхода</a><a href="../../katalog/">Каталог списком</a><a href="../../wholesale.html">Оптовикам</a><a href="../../privacy.html">Политика конфиденциальности</a></div><div><a href="tel:{PHONE_TEL}">{PHONE_TXT}</a><a href="mailto:bekalgroup@mail.ru">bekalgroup@mail.ru</a><a href="https://wa.me/{PHONE_TEL[1:]}" target="_blank" rel="noopener">WhatsApp</a><span>Ежедневно 9:00–18:00</span></div></div></footer>
+  <footer><div class="wrap foot"><div><b>StroyPrice</b><p>Строительные материалы с доставкой по Алматы и области.</p></div><div><a href="../../index.html">Каталог</a><a href="../../info.html#delivery">Оплата и доставка</a><a href="../../calc.html">Калькулятор расхода</a><a href="../../katalog/">Каталог списком</a><a href="../../podbor/">Подборки</a><a href="../../stati/">Статьи</a><a href="../../wholesale.html">Оптовикам</a><a href="../../privacy.html">Политика конфиденциальности</a></div><div><a href="tel:{PHONE_TEL}">{PHONE_TXT}</a><a href="mailto:bekalgroup@mail.ru">bekalgroup@mail.ru</a><a href="https://wa.me/{PHONE_TEL[1:]}" target="_blank" rel="noopener">WhatsApp</a><span>Ежедневно 9:00–18:00</span></div></div></footer>
   <div class="sticky"><a href="tel:{PHONE_TEL}">Позвонить</a><a href="https://wa.me/{PHONE_TEL[1:]}" target="_blank" rel="noopener">WhatsApp</a></div>
   <div class="toast" id="toast"></div>
   <script src="{A}cart.js"></script>
@@ -164,7 +164,7 @@ def page_shell(title, desc, canonical, A, body, extra_head=""):
 <main class="wrap"><div class="page">
 {body}
 </div></main>
-<footer><div class="wrap foot"><div><b>StroyPrice</b><p>Строительные материалы с доставкой по Алматы и области.</p></div><div><a href="{A}index.html">Главная</a><a href="{A}catalog.html">Каталог с фильтрами</a><a href="{A}katalog/">Каталог списком</a><a href="{A}wholesale.html">Оптовикам</a><a href="{A}privacy.html">Политика конфиденциальности</a></div><div><a href="tel:{PHONE_TEL}">{PHONE_TXT}</a><a href="mailto:bekalgroup@mail.ru">bekalgroup@mail.ru</a><a href="https://wa.me/{PHONE_TEL[1:]}" target="_blank" rel="noopener">WhatsApp</a></div></div></footer>
+<footer><div class="wrap foot"><div><b>StroyPrice</b><p>Строительные материалы с доставкой по Алматы и области.</p></div><div><a href="{A}index.html">Главная</a><a href="{A}catalog.html">Каталог с фильтрами</a><a href="{A}katalog/">Каталог списком</a><a href="{A}podbor/">Подборки</a><a href="{A}stati/">Статьи</a><a href="{A}wholesale.html">Оптовикам</a><a href="{A}privacy.html">Политика конфиденциальности</a></div><div><a href="tel:{PHONE_TEL}">{PHONE_TXT}</a><a href="mailto:bekalgroup@mail.ru">bekalgroup@mail.ru</a><a href="https://wa.me/{PHONE_TEL[1:]}" target="_blank" rel="noopener">WhatsApp</a></div></div></footer>
 <script src="{A}menu.js"></script>
 </body>
 </html>
@@ -232,9 +232,84 @@ os.makedirs("katalog", exist_ok=True)
 open("katalog/index.html", "w", encoding="utf-8").write(page_shell("Каталог по разделам — StroyPrice, Алматы", "Все разделы каталога StroyPrice: смеси, краски, лаки, инструмент, крепёж.", f"{SITE}/katalog/", "../", body))
 LIST_URLS = ["katalog/"] + [f"katalog/{slug}/" + ("" if n == 1 else f"{n}/") for ci, slug, cnt, tp in sections for n in range(1, tp + 1)]
 
+
+# ---------- Подборки товаров (SEO) и статьи ----------
+import sys as _sys
+_sys.path.insert(0, os.path.join(ROOT, "tools"))
+import content as _c
+shutil.rmtree("podbor", ignore_errors=True)
+shutil.rmtree("stati", ignore_errors=True)
+TOPIC_LIMIT = 48
+
+def match_items(pattern, exclude, only_priced=True, limit=TOPIC_LIMIT):
+    rx = re.compile(pattern, re.I)
+    ex = re.compile(exclude, re.I) if exclude else None
+    r = [i for i, it in enumerate(items) if it[3] and (it[2] or not only_priced) and rx.search(it[1]) and not (ex and ex.search(it[1]))]
+    r.sort(key=lambda i: items[i][2])
+    return r[:limit], len(r)
+
+def faq_html(faq):
+    return "".join(f"<details class=\"faq\"><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faq)
+
+topic_links = [(t[0], t[2]) for t in _c.TOPICS]
+for slug, h1, short, pat, excl, paras, faq in _c.TOPICS:
+    ids, total = match_items(pat, excl)
+    A2 = "../../"
+    url = f"{SITE}/podbor/{slug}/"
+    ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+        {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": k + 1, "url": f"{SITE}/p/{i}/"} for k, i in enumerate(ids)]}]
+    others = "".join(f'<a href="{A2}podbor/{s}/">{e(n)}</a>' for s, n in topic_links if s != slug)
+    body = (f'<nav class="crumbs"><a href="{A2}index.html">Главная</a> / <a href="{A2}podbor/">Подборки</a> / <span>{e(short)}</span></nav>'
+            f'<h1>{e(h1)}</h1>' + "".join(f"<p>{e(p)}</p>" for p in paras) +
+            f'<p><a class="btn" style="display:inline-block;width:auto;padding:10px 22px" href="{A2}calc.html">Рассчитать расход</a> '
+            f'<a class="btn ghost" style="display:inline-block;width:auto;padding:10px 22px" href="{A2}catalog.html">Весь каталог</a></p>'
+            f'<h2>Товары: {e(short.lower())}</h2><p class="meta">Показаны {len(ids)} из {total} позиций от дешёвых к дорогим. Цены в тенге, доставка по Алматы и области.</p>'
+            f'<div class="grid">{"".join(card_html(i, A2) for i in ids)}</div>'
+            f'<h2>Частые вопросы</h2>{faq_html(faq)}'
+            f'<h2>Другие подборки</h2><div class="chips">{others}</div>')
+    head = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
+    title = f"{h1}: цены, купить с доставкой — StroyPrice"
+    desc = f"{h1}. {paras[0][:110]} Цены в тенге, доставка по Алматы и области."
+    os.makedirs(f"podbor/{slug}", exist_ok=True)
+    open(f"podbor/{slug}/index.html", "w", encoding="utf-8").write(page_shell(title, desc, url, A2, body, head))
+
+rows = "".join(f'<li><a href="{s}/">{e(n)}</a></li>' for s, n in topic_links)
+body = ('<nav class="crumbs"><a href="../index.html">Главная</a> / <span>Подборки</span></nav><h1>Подборки товаров</h1>'
+        '<p>Товары по назначению: штукатурки, шпатлёвки, клей, грунтовки, краски, герметики и другое. Для выбора по бренду и цене откройте <a href="../catalog.html">каталог с фильтрами</a>.</p>'
+        f'<ul class="sim2">{rows}</ul>')
+os.makedirs("podbor", exist_ok=True)
+open("podbor/index.html", "w", encoding="utf-8").write(page_shell("Подборки товаров — StroyPrice, Алматы", "Подборки строительных материалов по назначению: штукатурки, шпатлёвки, клей, грунтовки, краски, герметики.", f"{SITE}/podbor/", "../", body))
+
+ART_DATE = "2026-12-15"
+for slug, title, desc, sections_, pat, excl, topic in _c.ARTICLES:
+    A2 = "../../"
+    ids, total = match_items(pat, excl, limit=6)
+    url = f"{SITE}/stati/{slug}/"
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
+          "datePublished": ART_DATE, "dateModified": ART_DATE, "inLanguage": "ru",
+          "author": {"@type": "Organization", "name": "StroyPrice"}, "publisher": {"@type": "Organization", "name": "StroyPrice"},
+          "mainEntityOfPage": url}
+    secs = "".join(f"<h2>{e(h)}</h2>" + "".join(f"<p>{e(p)}</p>" for p in ps) for h, ps in sections_)
+    body = (f'<nav class="crumbs"><a href="{A2}index.html">Главная</a> / <a href="{A2}stati/">Статьи</a> / <span>{e(title)}</span></nav>'
+            f'<article><h1>{e(title)}</h1><p class="meta">Обновлено {ART_DATE}. Значения расхода ориентировочные, точные данные смотрите на упаковке.</p>{secs}</article>'
+            f'<p><a class="btn" style="display:inline-block;width:auto;padding:10px 22px" href="{A2}calc.html">Рассчитать в калькуляторе</a> '
+            f'<a class="btn ghost" style="display:inline-block;width:auto;padding:10px 22px" href="{A2}podbor/{topic}/">Смотреть все товары</a></p>'
+            f'<h2>Подходящие товары</h2><div class="grid">{"".join(card_html(i, A2) for i in ids)}</div>')
+    head = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+    os.makedirs(f"stati/{slug}", exist_ok=True)
+    open(f"stati/{slug}/index.html", "w", encoding="utf-8").write(page_shell(f"{title} — StroyPrice", desc, url, A2, body, head))
+rows = "".join(f'<li><a href="{a[0]}/">{e(a[1])}</a><br><span class="meta">{e(a[2])}</span></li>' for a in _c.ARTICLES)
+body = ('<nav class="crumbs"><a href="../index.html">Главная</a> / <span>Статьи</span></nav><h1>Полезные статьи</h1>'
+        '<p>Как выбрать материалы и посчитать расход.</p>' f'<ul class="sim2">{rows}</ul>')
+os.makedirs("stati", exist_ok=True)
+open("stati/index.html", "w", encoding="utf-8").write(page_shell("Полезные статьи — StroyPrice, Алматы", "Статьи о выборе строительных материалов и расчёте расхода.", f"{SITE}/stati/", "../", body))
+EXTRA_URLS = ["podbor/"] + [f"podbor/{t[0]}/" for t in _c.TOPICS] + ["stati/"] + [f"stati/{a[0]}/" for a in _c.ARTICLES]
+
 # sitemap и robots
 today = datetime.date.today().isoformat()
-urls = LIST_URLS + ["", "info.html", "calc.html", "wholesale.html", "privacy.html", "catalog.html", "catalog-interer.html", "catalog-instrumenty.html", "catalog-stroymaterialy.html", "catalog-krepezh.html", "catalog-dom-i-sad.html", "catalog-inzhenernye.html"] + [f"p/{i}/" for i in range(len(items))]
+urls = LIST_URLS + EXTRA_URLS + ["", "info.html", "calc.html", "wholesale.html", "privacy.html", "catalog.html", "catalog-interer.html", "catalog-instrumenty.html", "catalog-stroymaterialy.html", "catalog-krepezh.html", "catalog-dom-i-sad.html", "catalog-inzhenernye.html"] + [f"p/{i}/" for i in range(len(items))]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 sm += "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
 sm += "</urlset>\n"

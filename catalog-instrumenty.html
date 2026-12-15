@@ -31,6 +31,7 @@
 <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Акции"><div class="slides" id="slides"></div><button class="nav prev" aria-label="Назад">‹</button><button class="nav next" aria-label="Вперёд">›</button><div class="dots" id="dots"></div></section>
 <main class="wrap">
 
+<section class="facts" aria-label="Преимущества"><div><b>4 000+ товаров</b><span>смеси, краски, лаки, инструмент</span></div><div><b>Доставка</b><span>по Алматы и области</span></div><div><b>Оплата</b><span>картой, наличными, по счёту</span></div><div><b>Поможем с подбором</b><span>калькулятор и менеджер</span></div></section>
 <h1 class="cath">Инструменты</h1>
 <div class="tiles" id="tiles"></div>
 <div class="tools"><h2 id="title">Все товары</h2>
@@ -40,6 +41,7 @@
 <div class="grid" id="grid"></div>
 <p style="text-align:center"><button class="btn more" id="more" hidden></button></p>
 <p class="allbtn"><a class="btn" href="catalog.html">Весь каталог — 4 216 товаров</a></p>
+<section class="why topics"><h2>Что ищут чаще всего</h2><div class="chips"><a href="podbor/shtukaturki/">Штукатурки</a><a href="podbor/shpatlevki/">Шпатлёвки</a><a href="podbor/kley-dlya-plitki/">Клей для плитки</a><a href="podbor/gruntovki/">Грунтовки</a><a href="podbor/kraski-dlya-sten/">Краски для стен</a><a href="podbor/fasadnye-kraski/">Фасадные краски</a><a href="podbor/laki/">Лаки и масла</a><a href="podbor/germetiki/">Герметики</a><a href="podbor/montazhnaya-pena/">Монтажная пена</a><a href="podbor/gidroizolyatsiya/">Гидроизоляция</a><a href="podbor/zatirki/">Затирки</a><a href="podbor/nalivnye-poly/">Наливные полы</a></div><h2 style="margin-top:22px">Полезные статьи</h2><ul class="sim2"><li><a href="stati/skolko-shtukaturki-na-100-m2/">Сколько штукатурки нужно на 100 м² стен</a></li><li><a href="stati/kak-vybrat-gruntovku/">Как выбрать грунтовку для стен и пола</a></li><li><a href="stati/klei-dlya-plitki-klassy-i-raskhod/">Клей для плитки: классы C1 и C2 и расход</a></li><li><a href="stati/kak-vybrat-fasadnuyu-krasku/">Как выбрать фасадную краску</a></li><li><a href="stati/kak-vybrat-gidroizolyatsiyu/">Как выбрать гидроизоляцию</a></li></ul></section>
 <section class="why reqs" id="request"><h2>Оставить заявку</h2><p class="meta">Напишите, что вам нужно, или попросите перезвонить. Менеджер свяжется с вами.</p>
 <form id="rf" class="wform">
 <label>Ваше имя<input id="rn" required maxlength="80" autocomplete="name"></label>
@@ -55,7 +57,7 @@
 </main>
 <div class="sticky" id="sticky"><a href="tel:+77717210090">Позвонить</a><a href="https://wa.me/77717210090" target="_blank" rel="noopener">WhatsApp</a></div>
 <div class="ov" id="ov"></div><aside class="drawer" id="drawer" aria-label="Корзина"></aside><div class="modal" id="modal" role="dialog" aria-modal="true"></div><div class="toast" id="toast"></div>
-<footer><div class="wrap foot"><div><b>StroyPrice</b><p>Строительные материалы с доставкой по Алматы и области. Цены в тенге, актуальны на 12.12.2026, наличие уточняйте у менеджера.</p></div><div><a href="info.html#about">О компании</a><a href="info.html#delivery">Оплата и доставка</a><a href="info.html#contacts">Контакты</a><a href="catalog.html">Весь каталог</a><a href="katalog/">Каталог списком</a><a href="calc.html">Калькулятор расхода</a><a href="wholesale.html">Оптовикам</a><a href="privacy.html">Политика конфиденциальности</a></div><div><a href="tel:+77717210090">+7 771 721 00 90</a><a href="mailto:bekalgroup@mail.ru">bekalgroup@mail.ru</a><a href="https://wa.me/77717210090" target="_blank" rel="noopener">WhatsApp</a><span>Ежедневно 9:00–18:00</span></div></div></footer>
+<footer><div class="wrap foot"><div><b>StroyPrice</b><p>Строительные материалы с доставкой по Алматы и области. Цены в тенге, актуальны на 12.12.2026, наличие уточняйте у менеджера.</p></div><div><a href="info.html#about">О компании</a><a href="info.html#delivery">Оплата и доставка</a><a href="info.html#contacts">Контакты</a><a href="catalog.html">Весь каталог</a><a href="katalog/">Каталог списком</a><a href="podbor/">Подборки</a><a href="stati/">Статьи</a><a href="calc.html">Калькулятор расхода</a><a href="wholesale.html">Оптовикам</a><a href="privacy.html">Политика конфиденциальности</a></div><div><a href="tel:+77717210090">+7 771 721 00 90</a><a href="mailto:bekalgroup@mail.ru">bekalgroup@mail.ru</a><a href="https://wa.me/77717210090" target="_blank" rel="noopener">WhatsApp</a><span>Ежедневно 9:00–18:00</span></div></div></footer>
 <script>
 var $=function(i){return document.getElementById(i)};
 var PB=document.documentElement.getAttribute("data-pb")||"";
@@ -177,7 +179,7 @@ function fillArt(){[].forEach.call(document.querySelectorAll(".slide"),function(
 for(var k=0;k<P.length&&r.length<3;k++){var p=P[k];if((p[0]===0||p[0]===2)&&p[3]&&re.test(p[1])&&!seen[p[3]]){seen[p[3]]=1;r.push(p)}}
 if(r.length===3)el.querySelector(".art").innerHTML=r.map(function(p){return '<img src="'+PB+'img/p/'+p[3]+'" alt="'+esc(p[1])+'">'}).join("")})}
 var si=0,timer;
-document.getElementById("slides").innerHTML=S.map(function(x){return '<div class="slide"><div><h2>'+x[1]+'</h2><p>'+x[2]+'</p><button class="go" data-k="'+KW.filter(function(k){return k[0]===x[0]})[0][1]+'" data-n="'+x[0]+'">Смотреть: '+x[0]+'</button></div><div class="art">'+x[3].map(pack).join("")+'</div></div>'}).join("");
+document.getElementById("slides").innerHTML=S.map(function(x){return '<div class="slide"><div><h2>'+x[1]+'</h2><p>'+x[2]+'</p><button class="go" data-k="'+KW.filter(function(k){return k[0]===x[0]})[0][1]+'" data-n="'+x[0]+'">Смотреть: '+x[0]+'</button> <a class="go go2" href="wholesale.html">Оптовый заказ</a></div><div class="art">'+x[3].map(pack).join("")+'</div></div>'}).join("");
 document.getElementById("dots").innerHTML=S.map(function(_,i){return '<button aria-label="Слайд '+(i+1)+'" data-i="'+i+'"></button>'}).join("");
 function go(i){si=(i+S.length)%S.length;document.getElementById("slides").style.transform="translateX(-"+si*100+"%)";[].forEach.call(document.querySelectorAll("#dots button"),function(b,j){b.className=j===si?"on":""})}
 function auto(){clearInterval(timer);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)timer=setInterval(function(){go(si+1)},5000)}
