@@ -108,7 +108,7 @@ for VAR in (1,):
   <h1>{e(name)}</h1>
   <div class="price big">{f'<b>{fmt(price)} ₸</b><small>за шт.</small>' if price else '<b>Уточнить цену</b>'}</div>
   <dl class="mini">{f'<dt>Бренд</dt><dd>{e(brand)}</dd>' if brand else ''}{f'<dt>Артикул</dt><dd>{e(d["a"])}</dd>' if d.get("a") else ''}<dt>Раздел</dt><dd>{e(cats[cat])}</dd></dl>
-  <div class="mact"><button class="btn add" id="add" data-i="{i}" data-n="{e(name)}">В корзину</button><a class="btn ghost" target="_blank" rel="noopener" href="{wa}">Спросить в WhatsApp</a></div>
+  <div class="mact"><button class="btn add" id="add" data-i="{i}" data-n="{e(name)}">В корзину</button><a class="btn ghost" target="_blank" rel="noopener" href="{wa}">Спросить в WhatsApp</a><a class="btn ghost" target="_blank" rel="noopener" href="https://t.me/stroyprice_kz_bot">Написать в Telegram</a></div>
   <p class="meta">Цена и наличие уточняются при подтверждении заказа.</p>
   </div>
   </article>

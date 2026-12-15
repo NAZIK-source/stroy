@@ -214,3 +214,8 @@ a.tile{display:block;color:var(--fg);text-decoration:none}
 
 .allbtn{display:none;text-align:center;margin:18px 0 0}.allbtn .btn{display:inline-block;width:auto;padding:12px 32px;font-size:1.05rem}
 .home .allbtn{display:block}.home #chips,.home .flt,.home #more{display:none!important}
+
+.tgfab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(max(18px,env(safe-area-inset-bottom,0px)) + 70px);width:58px;height:58px;border-radius:50%;background:#229ed9;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:45;transition:transform .15s}.tgfab:hover{transform:scale(1.08)}
+.sticky a+a+a{background:#229ed9}
+@media(max-width:700px){.tgfab{bottom:calc(146px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:700px){.tgfab,.wafab{display:none}}

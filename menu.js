@@ -10,7 +10,7 @@
     ["Всё для дома и сада",4,93,[]],
     ["Инженерные системы",5,68,[]]
   ];
-  var LINKS=[["Весь каталог","catalog.html"],["Оставить заявку","index.html#request"],["Калькулятор расхода","calc.html"],["Оплата и доставка","info.html#delivery"],["О компании","info.html#about"],["Контакты","info.html#contacts"],["Политика конфиденциальности","privacy.html"]];
+  var LINKS=[["Весь каталог","catalog.html"],["Написать в Telegram","https://t.me/stroyprice_kz_bot"],["Оставить заявку","index.html#request"],["Калькулятор расхода","calc.html"],["Оплата и доставка","info.html#delivery"],["О компании","info.html#about"],["Контакты","info.html#contacts"],["Политика конфиденциальности","privacy.html"]];
   function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
   var h='<div class="mhead"><b>Разделы</b><button class="x" data-m="close" aria-label="Закрыть меню">×</button></div><div class="mbody">'
    +'<a class="mtop" href="'+L+'wholesale.html">Оптовикам</a>'
@@ -19,7 +19,7 @@
       return '<div class="msec"><button class="mrow" data-m="tog" data-i="'+i+'" aria-expanded="false"><span>'+esc(s[0])+'</span><small>'+s[2]+'</small><i aria-hidden="true">›</i></button>'
        +'<div class="msub" hidden><a href="'+u+'">Все товары раздела</a>'+s[3].map(function(k){return '<a href="'+u+'#k='+encodeURIComponent(k)+'">'+esc(k)+'</a>'}).join("")+'</div></div>'}).join("")
    
-   +'<div class="mlinks">'+LINKS.map(function(l){return '<a href="'+L+l[1]+'">'+l[0]+'</a>'}).join("")+'</div></div>';
+   +'<div class="mlinks">'+LINKS.map(function(l){return '<a href="'+(/^https?:/.test(l[1])?l[1]+'" target="_blank" rel="noopener':L+l[1])+'">'+l[0]+'</a>'}).join("")+'</div></div>';
   var ov=document.createElement("div");ov.className="mov";ov.id="mov";
   var pn=document.createElement("aside");pn.className="mpanel";pn.id="mpanel";pn.setAttribute("aria-label","Меню");pn.innerHTML=h;
   document.body.appendChild(ov);document.body.appendChild(pn);
@@ -62,6 +62,9 @@
       r.innerHTML=ok?"<b>Заявка отправлена.</b> Мы перезвоним вам.":'<b>Не удалось отправить на почту.</b> Отправьте заявку в WhatsApp: <a class="btn" style="display:inline-block;width:auto;padding:8px 18px" target="_blank" rel="noopener" href="https://wa.me/77717210090?text='+encodeURIComponent(wa)+'">Открыть WhatsApp</a>';
       if(ok)e.target.reset()});
   });
+  var tg=document.createElement("a");tg.className="tgfab";tg.href="https://t.me/stroyprice_kz_bot";tg.target="_blank";tg.rel="noopener";tg.setAttribute("aria-label","Написать в Telegram");tg.innerHTML='<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M9.8 15.6l-.4 4.1c.6 0 .9-.3 1.200-.6l2.900-2.800 6 4.400c1.100.6 1.900.3 2.200-1l3.900-18.300c.4-1.600-.6-2.300-1.700-1.900L1.100 9.300c-1.500.6-1.500 1.500-.3 1.900l5.900 1.800L20.400 4.400c.6-.4 1.200-.2.700.2z"/></svg>';document.body.appendChild(tg);
+  var st=document.querySelector(".sticky");if(st)st.insertAdjacentHTML("beforeend",'<a href="https://t.me/stroyprice_kz_bot" target="_blank" rel="noopener">Telegram</a>');
+  var fl=document.querySelector("footer .foot div:last-child");if(fl)fl.insertAdjacentHTML("beforeend",'<a href="https://t.me/stroyprice_kz_bot" target="_blank" rel="noopener">Telegram</a>');
   var fab=document.createElement("a");fab.className="wafab";fab.href="https://wa.me/77717210090";fab.target="_blank";fab.rel="noopener";fab.setAttribute("aria-label","Написать в WhatsApp");fab.innerHTML='<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.800 1.500 5.600 1.500 6.900 0 12.600-5.600 12.600-12.500S22.900 3 16 3zm6.500 17.800c-.3.800-1.600 1.500-2.200 1.600-.6.100-1.300.100-2.100-.1-.5-.2-1.100-.4-1.900-.8-3.300-1.400-5.400-4.700-5.600-4.900-.2-.2-1.300-1.700-1.300-3.200s.8-2.300 1.100-2.600c.3-.3.600-.4.800-.4h.6c.2 0 .5-.1.700.5.300.600.900 2.100 1 2.300.1.100.1.300 0 .5-.1.200-.2.300-.3.500l-.5.600c-.2.200-.3.300-.1.700.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.500 1.500.3.100.5.100.7-.1.200-.3.800-.9 1-1.200.2-.3.400-.2.700-.1.300.1 1.700.8 2 1 .3.100.5.200.6.300.1.200.1.800-.2 1.600z"/></svg>';document.body.appendChild(fab);
   document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
   if(document.documentElement.classList.contains("v2")){var f=document.querySelector("footer .wrap");if(f)f.insertAdjacentHTML("beforeend",'<small class="credit">Фон: фото Benh Lieu Song, лицензия <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Hong_Kong_Harbour_Night_2019-06-11.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small>')}
