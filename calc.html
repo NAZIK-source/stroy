@@ -32,23 +32,44 @@
 <label>Вес или объём упаковки<input id="cp" type="number" min="0.1" step="0.1" value="25" inputmode="decimal"></label>
 </form>
 <div class="cres" id="cr"></div>
+<div id="cs"></div>
+<p id="cartgo" hidden><a class="btn" style="display:inline-block;width:auto;padding:10px 22px" href="index.html#cart">Перейти в корзину</a></p>
 <p class="meta">Это расчёт-подсказка, а не проектная документация. Для сложных поверхностей посоветуйтесь с менеджером.</p>
 <p><a class="btn" style="display:inline-block;width:auto;padding:10px 22px" href="index.html">Перейти в каталог</a></p>
 </div></main>
 <footer><div class="wrap foot"><div><b>StroyPrice</b><p>Строительные материалы с доставкой по Алматы и области.</p></div><div><a href="index.html">Каталог</a><a href="info.html#delivery">Оплата и доставка</a><a href="calc.html">Калькулятор расхода</a><a href="katalog/">Каталог списком</a><a href="wholesale.html">Оптовикам</a><a href="privacy.html">Политика конфиденциальности</a></div><div><a href="tel:+77717210090">+7 771 721 00 90</a><a href="mailto:bekalgroup@mail.ru">bekalgroup@mail.ru</a><a href="https://wa.me/77717210090" target="_blank" rel="noopener">WhatsApp</a><span>Ежедневно 9:00–18:00</span></div></div></footer>
 <div class="sticky"><a href="tel:+77717210090">Позвонить</a><a href="https://wa.me/77717210090" target="_blank" rel="noopener">WhatsApp</a></div>
 <script>
-// [название, расход на 1 м² на 1 мм слоя, нужна толщина, единица, типовая упаковка]
-var M=[["Клей для плитки",1.6,1,"кг",25],["Шпатлёвка",1,1,"кг",25],["Гипсовая штукатурка",0.9,1,"кг",30],["Цементная штукатурка",1.6,1,"кг",25],["Наливной пол",1.7,1,"кг",25],["Затирка для швов",0.4,0,"кг",2],["Водоэмульсионная краска (2 слоя)",0.25,0,"кг",14],["Грунтовка глубокого проникновения",0.15,0,"л",10]];
-var $=function(i){return document.getElementById(i)};
+// [название, расход на 1 м² на 1 мм слоя, нужна толщина, единица, типовая упаковка, шаблон поиска товара, исключить, толщина по умолчанию]
+var M=[
+["Клей для плитки",1.6,1,"кг",25,"клей.*плит|плит.*клей","жидк|гвозд|обо",3],
+["Шпатлёвка",1,1,"кг",25,"шпатл","",2],
+["Гипсовая штукатурка",0.9,1,"кг",30,"штукатур.*гипс|гипс.*штукатур","",10],
+["Цементная штукатурка",1.6,1,"кг",25,"штукатур","гипс",15],
+["Наливной пол",1.7,1,"кг",25,"наливн.*пол|нивелир|ровнител","",5],
+["Затирка для швов",0.4,0,"кг",2,"затирк","",1],
+["Водоэмульсионная краска (2 слоя)",0.25,0,"кг",14,"водоэмульс|краск.*(стен|потолк)","эмаль|фасад|радиатор",1],
+["Грунтовка глубокого проникновения",0.15,0,"л",10,"грунт","",1]
+];
+var $=function(i){return document.getElementById(i)},fmt=function(n){return n.toLocaleString("ru-RU")};
+var P=null,loading=false;
 $("cm").innerHTML=M.map(function(m,i){return '<option value="'+i+'">'+m[0]+'</option>'}).join("");
+function size(name,unit){var m=/(\d+(?:[.,]\d+)?)\s*(кг|литр[а-я]*|л(?![а-яёa-z]))/i.exec(name);if(!m)return null;var v=parseFloat(m[1].replace(",","."));var u=/^кг/i.test(m[2])?"кг":"л";if(u===unit)return v;if(unit==="кг"&&u==="л")return v*1.4;return null}
 function calc(){var m=M[+$("cm").value],a=+$("ca").value||0,t=m[2]?(+$("cl").value||0):1,pk=+$("cp").value||0;
 $("clt").style.display=m[2]?"":"none";
 var need=a*t*m[1],wr=need*1.1,packs=pk?Math.ceil(wr/pk):0;
-$("cr").innerHTML='<div><b>'+need.toFixed(1)+' '+m[3]+'</b><span>нужно по расчёту</span></div><div><b>'+wr.toFixed(1)+' '+m[3]+'</b><span>с запасом 10%</span></div><div><b>'+packs+' шт.</b><span>упаковок по '+pk+' '+m[3]+'</span></div>'}
-$("cm").addEventListener("change",function(){$("cp").value=M[+this.value][4];calc()});
+$("cr").innerHTML='<div><b>'+need.toFixed(1)+' '+m[3]+'</b><span>нужно по расчёту</span></div><div><b>'+wr.toFixed(1)+' '+m[3]+'</b><span>с запасом 10%</span></div><div><b>'+packs+' шт.</b><span>упаковок по '+pk+' '+m[3]+'</span></div>';
+suggest(m,wr)}
+function suggest(m,wr){if(!P){if(!loading){loading=true;fetch("data/products.json").then(function(r){return r.json()}).then(function(d){P=d.items.map(function(x,i){return x.slice(0,4).concat(i)});calc()})}$("cs").innerHTML='<p class="meta">Подбираем товары…</p>';return}
+var re=new RegExp(m[5],"i"),ex=m[6]?new RegExp(m[6],"i"):null,r=[];
+P.forEach(function(p){if((p[0]!==0&&p[0]!==2)||!p[2]||!re.test(p[1])||(ex&&ex.test(p[1])))return;var sz=size(p[1],m[3]);if(!sz)return;r.push({p:p,sz:sz,per:p[2]/sz})});
+r.sort(function(a,b){return a.per-b.per});r=r.slice(0,8);
+if(!r.length){$("cs").innerHTML="";return}
+$("cs").innerHTML='<h2>Подходящие товары</h2><p class="meta">Количество упаковок посчитано под ваш расчёт с запасом 10%. Если в названии объём указан в литрах, а расчёт в килограммах, пересчёт приблизительный.</p><div class="grid">'+r.map(function(x){var n=Math.max(1,Math.ceil(wr/x.sz));return '<article class="card"><a class="ph" href="p/'+x.p[4]+'/"><img loading="lazy" src="img/p/'+x.p[3]+'" alt=""></a><div class="body"><a class="name" href="p/'+x.p[4]+'/">'+x.p[1].replace(/</g,"&lt;")+'</a><div class="price"><b>'+fmt(x.p[2])+' ₸</b><small>за шт.</small></div><div class="meta">Нужно: '+n+' шт. ≈ '+fmt(n*x.p[2])+' ₸</div><button class="btn addc" data-i="'+x.p[4]+'" data-n="'+n+'">В корзину ('+n+' шт.)</button></div></article>'}).join("")+'</div>'}
+$("cm").addEventListener("change",function(){var m=M[+this.value];$("cp").value=m[4];$("cl").value=m[7];calc()});
 ["ca","cl","cp"].forEach(function(i){$(i).addEventListener("input",calc)});
-$("cp").value=M[0][4];calc();
+document.addEventListener("click",function(e){var b=e.target.closest(".addc");if(!b)return;var c={};try{c=JSON.parse(localStorage.getItem("sp_cart")||"{}")}catch(x){}c[b.dataset.i]=(c[b.dataset.i]||0)+(+b.dataset.n||1);try{localStorage.setItem("sp_cart",JSON.stringify(c))}catch(x){}b.textContent="Добавлено ✓";b.classList.add("ok");var t=$("cartgo");if(t)t.hidden=false});
+$("cp").value=M[0][4];$("cl").value=M[0][7];calc();
 </script>
 <script src="menu.js"></script>
 </body>
