@@ -112,7 +112,7 @@ for VAR in (1,):
   <h1>{e(name)}</h1>
   <div class="price big">{f'<b>{fmt(price)} ₸</b><small>за шт.</small>' if price else '<b>Уточнить цену</b>'}</div>
   <dl class="mini">{f'<dt>Бренд</dt><dd>{e(brand)}</dd>' if brand else ''}{f'<dt>Артикул</dt><dd>{e(d["a"])}</dd>' if d.get("a") else ''}<dt>Раздел</dt><dd>{e(cats[cat])}</dd></dl>
-  <div class="mact"><button class="btn add" id="add" data-i="{i}" data-n="{e(name)}">В корзину</button><a class="btn ghost" target="_blank" rel="noopener" href="{wa}">Спросить в WhatsApp</a><a class="btn ghost" target="_blank" rel="noopener" href="https://t.me/stroyprice_kz_bot">Написать в Telegram</a></div>
+  <div class="mact"><button class="btn add" id="add" data-i="{i}" data-n="{e(name)}">В корзину</button><button class="btn ghost" data-fav="{i}">♡ В избранное</button><button class="btn ghost" data-cmp="{i}">⇄ Сравнить</button><a class="btn ghost" target="_blank" rel="noopener" href="{wa}">Спросить в WhatsApp</a><a class="btn ghost" target="_blank" rel="noopener" href="https://t.me/stroyprice_kz_bot">Написать в Telegram</a></div>
   <p class="meta">Цена и наличие уточняются при подтверждении заказа.</p>
   </div>
   </article>
@@ -188,7 +188,7 @@ def card_html(i, A):
     it = items[i]
     img = f'<img src="{A}img/p/{it[3]}" alt="{e(it[1])}" loading="lazy" width="220" height="165">' if it[3] else ''
     price = f'<b>{fmt(it[2])} ₸</b><small>за шт.</small>' if it[2] else '<b>уточнить цену</b>'
-    return (f'<article class="card"><a class="ph" href="{A}p/{i}/" aria-label="{e(it[1])}">{img}</a><div class="body">'
+    return (f'<article class="card"><button class="heart" data-fav="{i}" aria-label="В избранное" title="В избранное">\u2661</button><button class="cmpb" data-cmp="{i}" aria-label="Сравнить" title="Сравнить">\u21c4</button><a class="ph" href="{A}p/{i}/" aria-label="{e(it[1])}">{img}</a><div class="body">'
             f'<a class="name" href="{A}p/{i}/">{e(it[1])}</a><div class="price">{price}</div>'
             f'<a class="btn" href="{A}p/{i}/">Подробнее</a></div></article>')
 
@@ -306,6 +306,50 @@ body = ('<nav class="crumbs"><a href="../index.html">Главная</a> / <span>
 os.makedirs("stati", exist_ok=True)
 open("stati/index.html", "w", encoding="utf-8").write(page_shell("Полезные статьи — StroyPrice, Алматы", "Статьи о выборе строительных материалов и расчёте расхода.", f"{SITE}/stati/", "../", body))
 EXTRA_URLS = ["podbor/"] + [f"podbor/{t[0]}/" for t in _c.TOPICS] + ["stati/"] + [f"stati/{a[0]}/" for a in _c.ARTICLES]
+
+
+# ---------- Избранное и сравнение ----------
+COMMON_JS = """
+var $=function(i){return document.getElementById(i)},fmt=function(n){return n.toLocaleString("ru-RU")};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function get(k){try{var a=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function addCart(id){var c={};try{c=JSON.parse(localStorage.getItem("sp_cart")||"{}")}catch(e){}c[id]=(c[id]||0)+1;try{localStorage.setItem("sp_cart",JSON.stringify(c))}catch(e){}}
+"""
+fav_body = ('<nav class="crumbs"><a href="index.html">Главная</a> / <span>Избранное</span></nav><h1>Избранное</h1>'
+            '<p class="meta">Товары, которые вы отметили сердечком. Список хранится в вашем браузере.</p>'
+            '<div id="favgrid" class="grid"></div><p id="favempty" hidden>Пока пусто. Нажмите сердечко на карточке товара в <a href="catalog.html">каталоге</a>.</p>')
+fav_js = COMMON_JS + """
+fetch("data/products.json").then(function(r){return r.json()}).then(function(d){var P=d.items,cats=d.cats;
+function draw(){var ids=get("sp_fav").filter(function(i){return P[i]});$("favempty").hidden=ids.length>0;
+$("favgrid").innerHTML=ids.map(function(i){var p=P[i],u="p/"+i+"/";return '<article class="card"><button class="heart on" data-fav="'+i+'" aria-label="Убрать из избранного">\u2665</button><button class="cmpb" data-cmp="'+i+'" aria-label="Сравнить">\u21c4</button><a class="ph" href="'+u+'">'+(p[3]?'<img loading="lazy" src="img/p/'+p[3]+'" alt="'+esc(p[1])+'">':'')+'</a><div class="body"><span class="cat">'+esc(cats[p[0]])+'</span><a class="name" href="'+u+'">'+esc(p[1])+'</a><div class="price">'+(p[2]?'<b>'+fmt(p[2])+' \u20b8</b><small>за шт.</small>':'<b>уточнить цену</b>')+'</div><button class="btn addf" data-i="'+i+'">В корзину</button></div></article>'}).join("")}
+draw();document.addEventListener("spchange",draw);
+document.addEventListener("click",function(e){var b=e.target.closest(".addf");if(!b)return;addCart(+b.dataset.i);b.textContent="Добавлено \u2713";b.classList.add("ok")})})
+"""
+cmp_body = ('<nav class="crumbs"><a href="index.html">Главная</a> / <span>Сравнение</span></nav><h1>Сравнение товаров</h1>'
+            '<p class="meta">До четырёх товаров. Нажмите «⇄» на карточке товара, чтобы добавить его сюда.</p>'
+            '<div class="cmpwrap" id="cmpbox"></div><p id="cmpempty" hidden>Пока нечего сравнивать. Выберите товары в <a href="catalog.html">каталоге</a>.</p>')
+cmp_js = COMMON_JS + """
+var DC={};function getDesc(i){var k=Math.floor(i/200);if(!DC[k])DC[k]=fetch("data/d/"+k+".json").then(function(r){return r.json()}).catch(function(){return{}});return DC[k].then(function(d){return d[i]||{}})}
+fetch("data/products.json").then(function(r){return r.json()}).then(function(d){var P=d.items,cats=d.cats,br=d.brands||[];
+function draw(){var ids=get("sp_cmp").filter(function(i){return P[i]});$("cmpempty").hidden=ids.length>0;if(!ids.length){$("cmpbox").innerHTML="";return}
+Promise.all(ids.map(getDesc)).then(function(ds){var keys=[];ds.forEach(function(x){(x.p||[]).forEach(function(kv){if(kv[0]!=="Марка"&&keys.indexOf(kv[0])<0)keys.push(kv[0])})});
+var h='<table class="cmpt"><tr><th></th>'+ids.map(function(i){return '<td><button class="btn ghost" data-cmp="'+i+'">Убрать</button></td>'}).join("")+'</tr>';
+h+='<tr><th>Фото</th>'+ids.map(function(i){return '<td>'+(P[i][3]?'<img src="img/p/'+P[i][3]+'" alt="">':'')+'</td>'}).join("")+'</tr>';
+h+='<tr><th>Название</th>'+ids.map(function(i){return '<td><a href="p/'+i+'/">'+esc(P[i][1])+'</a></td>'}).join("")+'</tr>';
+h+='<tr><th>Цена</th>'+ids.map(function(i){return '<td><b>'+(P[i][2]?fmt(P[i][2])+' \u20b8':'уточнить')+'</b></td>'}).join("")+'</tr>';
+h+='<tr><th>Раздел</th>'+ids.map(function(i){return '<td>'+esc(cats[P[i][0]])+'</td>'}).join("")+'</tr>';
+h+='<tr><th>Бренд</th>'+ids.map(function(i){var b=P[i][4];return '<td>'+(b?esc(br[b-1]||""):"\u2014")+'</td>'}).join("")+'</tr>';
+h+='<tr><th>Артикул</th>'+ds.map(function(x){return '<td>'+(x.a?esc(x.a):"\u2014")+'</td>'}).join("")+'</tr>';
+keys.forEach(function(k){h+='<tr><th>'+esc(k)+'</th>'+ds.map(function(x){var v=(x.p||[]).filter(function(kv){return kv[0]===k})[0];return '<td>'+(v?esc(v[1]):"\u2014")+'</td>'}).join("")+'</tr>'});
+h+='<tr><th></th>'+ids.map(function(i){return '<td><button class="btn addf" data-i="'+i+'">В корзину</button></td>'}).join("")+'</tr></table>';
+$("cmpbox").innerHTML=h})}
+draw();document.addEventListener("spchange",draw);
+document.addEventListener("click",function(e){var b=e.target.closest(".addf");if(!b)return;addCart(+b.dataset.i);b.textContent="Добавлено \u2713";b.classList.add("ok")})})
+"""
+for fn, ttl, body_, js_ in (("favorites.html", "Избранное — StroyPrice", fav_body, fav_js), ("compare.html", "Сравнение товаров — StroyPrice", cmp_body, cmp_js)):
+    html_ = page_shell(ttl, ttl, f"{SITE}/{fn}", "", body_, '<meta name="robots" content="noindex">\n')
+    html_ = html_.replace("</body>", f"<script>{js_}</script>\n</body>")
+    open(fn, "w", encoding="utf-8").write(html_)
 
 # sitemap и robots
 today = datetime.date.today().isoformat()

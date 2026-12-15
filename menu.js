@@ -10,7 +10,7 @@
     ["Всё для дома и сада",4,93,[]],
     ["Инженерные системы",5,68,[]]
   ];
-  var LINKS=[["Весь каталог","catalog.html"],["Подборки товаров","podbor/"],["Полезные статьи","stati/"],["Написать в Telegram","https://t.me/stroyprice_kz_bot"],["Оставить заявку","index.html#request"],["Калькулятор расхода","calc.html"],["Оплата и доставка","info.html#delivery"],["О компании","info.html#about"],["Контакты","info.html#contacts"],["Политика конфиденциальности","privacy.html"]];
+  var LINKS=[["Весь каталог","catalog.html"],["Избранное","favorites.html"],["Сравнение товаров","compare.html"],["Подборки товаров","podbor/"],["Полезные статьи","stati/"],["Написать в Telegram","https://t.me/stroyprice_kz_bot"],["Оставить заявку","index.html#request"],["Калькулятор расхода","calc.html"],["Оплата и доставка","info.html#delivery"],["О компании","info.html#about"],["Контакты","info.html#contacts"],["Политика конфиденциальности","privacy.html"]];
   function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
   var h='<div class="mhead"><b>Разделы</b><button class="x" data-m="close" aria-label="Закрыть меню">×</button></div><div class="mbody">'
    +'<a class="mtop" href="'+L+'wholesale.html">Оптовикам</a>'
@@ -40,6 +40,21 @@
     if(t){var a=t.dataset.m;if(a==="close")close();else if(a==="tog"){var sub=t.parentNode.querySelector(".msub"),on=sub.hidden;sub.hidden=!on;t.setAttribute("aria-expanded",on?"true":"false");t.classList.toggle("on",on)}return}
     if(e.target.closest("a"))close();
   });
+  // Избранное и сравнение (хранятся в браузере)
+  var FAV="sp_fav",CMP="sp_cmp",MAXC=4;
+  function lsGet(k){try{var a=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+  function lsSet(k,a){try{localStorage.setItem(k,JSON.stringify(a))}catch(e){}}
+  var tmsg=document.createElement("div");tmsg.className="toast";tmsg.id="toast2";document.body.appendChild(tmsg);
+  function say(t){tmsg.textContent=t;tmsg.className="toast on";clearTimeout(say.t);say.t=setTimeout(function(){tmsg.className="toast"},1800)}
+  function refreshFav(){var f=lsGet(FAV),c=lsGet(CMP);
+    [].forEach.call(document.querySelectorAll("[data-fav]"),function(b){var on=f.indexOf(+b.dataset.fav)>-1;b.classList.toggle("on",on);if(b.classList.contains("heart"))b.textContent=on?"\u2665":"\u2661"});
+    [].forEach.call(document.querySelectorAll("[data-cmp]"),function(b){b.classList.toggle("on",c.indexOf(+b.dataset.cmp)>-1)});
+    var fc=document.getElementById("favc"),cc=document.getElementById("cmpc");if(fc)fc.textContent=f.length;if(cc)cc.textContent=c.length}
+  function toggleList(key,id,max){var a=lsGet(key),i=a.indexOf(id);if(i>-1){a.splice(i,1)}else{if(max&&a.length>=max){say("Сравнить можно не больше "+max+" товаров");return}a.push(id);say(key===FAV?"Добавлено в избранное":"Добавлено к сравнению")}lsSet(key,a);refreshFav();document.dispatchEvent(new Event("spchange"))}
+  document.addEventListener("click",function(e){var f=e.target.closest("[data-fav]"),c=e.target.closest("[data-cmp]");if(f){e.preventDefault();toggleList(FAV,+f.dataset.fav)}else if(c){e.preventDefault();toggleList(CMP,+c.dataset.cmp,MAXC)}});
+  if(bar){var cart2=bar.querySelector(".cartb");var ib=document.createElement("span");ib.className="iconbs";ib.innerHTML='<a class="iconb" href="'+L+'favorites.html" title="Избранное" aria-label="Избранное">\u2661<i id="favc">0</i></a><a class="iconb" href="'+L+'compare.html" title="Сравнение" aria-label="Сравнение">\u21C4<i id="cmpc">0</i></a>';bar.insertBefore(ib,cart2)}
+  refreshFav();
+  var mo=new MutationObserver(function(){clearTimeout(mo.t);mo.t=setTimeout(refreshFav,60)});mo.observe(document.body,{childList:true,subtree:true});
   // «Заказать звонок»
   var cb=document.createElement("div");cb.className="cbov";cb.id="cbov";cb.hidden=true;
   cb.innerHTML='<div class="cbox" role="dialog" aria-modal="true" aria-labelledby="cbt"><button class="x" id="cbx" aria-label="Закрыть">×</button><h3 id="cbt">Заказать звонок</h3><p class="meta">Оставьте номер, и менеджер перезвонит вам.</p><form id="cbf"><input id="cbn" required maxlength="80" placeholder="Ваше имя" autocomplete="name"><input id="cbp" required type="tel" maxlength="30" placeholder="Телефон" autocomplete="tel"><input id="cbw" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><label class="agree"><input id="cba" type="checkbox" required> Согласен на обработку персональных данных (<a href="'+L+'privacy.html" target="_blank">политика</a>)</label><button class="btn" type="submit">Жду звонка</button></form><div id="cbr" class="meta"></div></div>';

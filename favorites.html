@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Избранное — StroyPrice</title>
+<meta name="description" content="Избранное — StroyPrice">
+<link rel="canonical" href="https://stroyprice.kz/favorites.html">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#c4472f">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bgfix" aria-hidden="true"><i></i><i></i></div>
+<header class="top"><div class="wrap bar">
+<a class="logo" href="index.html"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#c4472f"/><g stroke="#fff" stroke-width="2" fill="none"><path d="M0 16h64M0 32h64M0 48h64M21 0v16M43 16v16M21 32v16M43 48v16"/></g><text x="32" y="42" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" stroke="#c4472f" stroke-width="5" paint-order="stroke" font-family="Inter,system-ui,sans-serif">SP</text></svg><span class="lt">Stroy<em>Price</em><small>сухие смеси, краски, лаки</small></span></a>
+<span style="flex:1"></span>
+<span class="tcol"><a class="tel" href="tel:+77717210090">+7 771 721 00 90</a><a class="mail" href="mailto:bekalgroup@mail.ru">bekalgroup@mail.ru</a></span>
+<a class="cartb" href="catalog.html">Каталог с фильтрами</a>
+</div></header>
+<main class="wrap"><div class="page">
+<nav class="crumbs"><a href="index.html">Главная</a> / <span>Избранное</span></nav><h1>Избранное</h1><p class="meta">Товары, которые вы отметили сердечком. Список хранится в вашем браузере.</p><div id="favgrid" class="grid"></div><p id="favempty" hidden>Пока пусто. Нажмите сердечко на карточке товара в <a href="catalog.html">каталоге</a>.</p>
+</div></main>
+<footer><div class="wrap foot"><div><b>StroyPrice</b><p>Строительные материалы с доставкой по Алматы и области.</p></div><div><a href="index.html">Главная</a><a href="catalog.html">Каталог с фильтрами</a><a href="katalog/">Каталог списком</a><a href="podbor/">Подборки</a><a href="stati/">Статьи</a><a href="wholesale.html">Оптовикам</a><a href="privacy.html">Политика конфиденциальности</a></div><div><a href="tel:+77717210090">+7 771 721 00 90</a><a href="mailto:bekalgroup@mail.ru">bekalgroup@mail.ru</a><a href="https://wa.me/77717210090" target="_blank" rel="noopener">WhatsApp</a></div></div></footer>
+<script src="menu.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)},fmt=function(n){return n.toLocaleString("ru-RU")};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function get(k){try{var a=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function addCart(id){var c={};try{c=JSON.parse(localStorage.getItem("sp_cart")||"{}")}catch(e){}c[id]=(c[id]||0)+1;try{localStorage.setItem("sp_cart",JSON.stringify(c))}catch(e){}}
+
+fetch("data/products.json").then(function(r){return r.json()}).then(function(d){var P=d.items,cats=d.cats;
+function draw(){var ids=get("sp_fav").filter(function(i){return P[i]});$("favempty").hidden=ids.length>0;
+$("favgrid").innerHTML=ids.map(function(i){var p=P[i],u="p/"+i+"/";return '<article class="card"><button class="heart on" data-fav="'+i+'" aria-label="Убрать из избранного">♥</button><button class="cmpb" data-cmp="'+i+'" aria-label="Сравнить">⇄</button><a class="ph" href="'+u+'">'+(p[3]?'<img loading="lazy" src="img/p/'+p[3]+'" alt="'+esc(p[1])+'">':'')+'</a><div class="body"><span class="cat">'+esc(cats[p[0]])+'</span><a class="name" href="'+u+'">'+esc(p[1])+'</a><div class="price">'+(p[2]?'<b>'+fmt(p[2])+' ₸</b><small>за шт.</small>':'<b>уточнить цену</b>')+'</div><button class="btn addf" data-i="'+i+'">В корзину</button></div></article>'}).join("")}
+draw();document.addEventListener("spchange",draw);
+document.addEventListener("click",function(e){var b=e.target.closest(".addf");if(!b)return;addCart(+b.dataset.i);b.textContent="Добавлено ✓";b.classList.add("ok")})})
+</script>
+</body>
+</html>

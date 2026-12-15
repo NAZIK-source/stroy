@@ -232,3 +232,10 @@ article h2{margin-top:22px}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}.facts div{background:var(--panel);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;border:2px solid var(--line)}.facts b{font-size:1rem}.facts span{color:var(--mut);font-size:.85rem}
 @media(max-width:700px){.facts{grid-template-columns:1fr 1fr}.go2{margin:8px 0 0}}
 .topics .chips{display:flex;gap:8px;flex-wrap:wrap}.topics .chips a{border:2px solid var(--acc);border-radius:99px;padding:5px 14px;font-weight:600;color:var(--fg);background:var(--bg)}.topics .chips a:hover{background:var(--acc);color:#fff}
+
+.card{position:relative}.heart,.cmpb{position:absolute;top:8px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.92);color:#44505f;font-size:1.05rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}.heart{right:8px}.cmpb{right:48px}
+.heart:hover,.cmpb:hover{border-color:var(--acc);color:var(--acc)}.heart.on,.cmpb.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn.ghost.on{border-color:var(--acc);color:var(--acc);font-weight:700}
+.iconbs{display:flex;gap:6px}.iconb{position:relative;display:flex;align-items:center;justify-content:center;min-width:40px;height:40px;border:1px solid var(--line);background:var(--soft);border-radius:10px;font-size:1.15rem;color:var(--fg)}.iconb i{position:absolute;top:-6px;right:-6px;font-style:normal;font-size:.7rem;background:var(--acc);color:#fff;border-radius:99px;padding:0 5px;min-width:16px;text-align:center}.iconb:hover{border-color:var(--acc)}
+@media(max-width:700px){.iconbs{order:5}}
+.cmpt{border-collapse:collapse;min-width:100%}.cmpt th,.cmpt td{border:1px solid var(--line);padding:10px;vertical-align:top;text-align:left;min-width:170px}.cmpt th{color:var(--mut);font-weight:500;background:var(--soft);min-width:130px}.cmpt img{max-width:150px;max-height:150px;display:block;margin:auto;background:#fff}.cmpwrap{overflow-x:auto}
