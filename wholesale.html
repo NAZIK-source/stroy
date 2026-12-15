@@ -31,12 +31,16 @@
 <div><b>Подбор и комплектация</b><span>Поможем собрать материалы на объект и подобрать аналоги.</span></div>
 <div><b>Доставка</b><span>По Алматы и области, время согласуем заранее.</span></div>
 </div>
-<h2 style="margin-top:24px">Запросить оптовое предложение</h2>
+<h2 style="margin-top:24px">Запросить коммерческое предложение</h2>
+<p class="meta">Вставьте список материалов или смету (название и количество). Менеджер рассчитает цену, наличие и срок поставки.</p>
 <form id="wf" class="wform">
 <label>Ваше имя<input id="wn" required maxlength="80" autocomplete="name"></label>
 <label>Организация<input id="wc" maxlength="120" autocomplete="organization"></label>
+<label>Вы<select id="wk"><option>Строительная организация</option><option>Подрядчик, бригада</option><option>Дизайнер, прораб</option><option>Магазин, перепродажа</option><option>Частное лицо</option></select></label>
 <label>Телефон<input id="wp" required type="tel" maxlength="30" autocomplete="tel"></label>
-<label class="wide">Что нужно и в каком объёме<textarea id="wt" rows="4" maxlength="600" placeholder="Например: клей для плитки 25 кг, 200 мешков, шпатлёвка финишная 100 мешков"></textarea></label>
+<label>Почта (необязательно)<input id="we" type="email" maxlength="120" autocomplete="email"></label>
+<label class="wide">Адрес доставки (необязательно)<input id="wd" maxlength="200" autocomplete="street-address"></label>
+<label class="wide">Список материалов и объём<textarea id="wt" rows="8" maxlength="3000" placeholder="Например:&#10;клей для плитки 25 кг — 200 мешков&#10;шпатлёвка финишная 25 кг — 100 мешков&#10;грунтовка 10 л — 30 канистр"></textarea></label>
 <input id="ww" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 <label class="agree wide"><input id="wa" type="checkbox" required> Согласен на обработку персональных данных (<a href="privacy.html" target="_blank">политика</a>)</label>
 <button class="btn wide" type="submit">Отправить запрос</button>
@@ -50,10 +54,10 @@
 var $=function(i){return document.getElementById(i)};
 var PB=document.documentElement.getAttribute("data-pb")||"";
 $("wf").addEventListener("submit",function(e){e.preventDefault();
-var n=$("wn").value.trim(),c=$("wc").value.trim(),p=$("wp").value.trim(),t=$("wt").value.trim();
-var wa="Запрос оптового предложения (StroyPrice)\nИмя: "+n+"\nОрганизация: "+c+"\nТелефон: "+p+"\nЧто нужно: "+t;
+var n=$("wn").value.trim(),c=$("wc").value.trim(),p=$("wp").value.trim(),t=$("wt").value.trim(),k=$("wk").value,em=$("we").value.trim(),ad=$("wd").value.trim();
+var wa="Запрос коммерческого предложения (StroyPrice)\nИмя: "+n+"\nОрганизация: "+c+" ("+k+")\nТелефон: "+p+(em?"\nПочта: "+em:"")+(ad?"\nАдрес доставки: "+ad:"")+"\nСписок:\n"+t;
 var b=e.target.querySelector("button[type=submit]");b.disabled=true;b.textContent="Отправляем…";
-fetch(PB+"send.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"wholesale",name:n,company:c,phone:p,comment:t,website:$("ww").value})}).then(function(r){return r.json()}).then(function(j){return!!(j&&j.ok)}).catch(function(){return false}).then(function(ok){
+fetch(PB+"send.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"wholesale",name:n,company:c,kind:k,email:em,address:ad,phone:p,comment:t,website:$("ww").value})}).then(function(r){return r.json()}).then(function(j){return!!(j&&j.ok)}).catch(function(){return false}).then(function(ok){
 b.disabled=false;b.textContent="Отправить запрос";
 $("wr").innerHTML=ok?"<b>Запрос отправлен.</b> Менеджер свяжется с вами.":'<b>Не удалось отправить на почту.</b> Отправьте запрос в WhatsApp, текст уже готов: <a class="btn" style="display:inline-block;width:auto;padding:8px 18px" target="_blank" rel="noopener" href="https://wa.me/77717210090?text='+encodeURIComponent(wa)+'">Открыть WhatsApp</a>';
 if(ok)e.target.reset()})});

@@ -30,6 +30,7 @@ $clean = function ($s, $n) {
 $name = $clean($d['name'] ?? '', 80);
 $phone = $clean($d['phone'] ?? '', 30);
 $comment = $clean($d['comment'] ?? '', 600);
+if (($d['type'] ?? '') === 'wholesale') { $raw = (string)($d['comment'] ?? ''); $comment = trim(function_exists('mb_substr') ? mb_substr($raw, 0, 3000) : substr($raw, 0, 3000)); }
 if ($name === '' || !preg_match('/^[0-9+()\s-]{6,30}$/', $phone)) out(false, 400);
 $type = $d['type'] ?? '';
 $wholesale = ($type === 'wholesale');
@@ -52,8 +53,13 @@ if ($request) {
     $body = "Заявка с сайта StroyPrice (вопрос или обратный звонок)\n\nИмя: $name\nТелефон: $phone\n"
           . ($comment !== '' ? "Вопрос: $comment\n" : '');
 } elseif ($wholesale) {
-    $body = "Запрос оптового предложения (StroyPrice)\n\nИмя: $name\nОрганизация: $company\nТелефон: $phone\n"
-          . ($comment !== '' ? "Что нужно: $comment\n" : '');
+    $kind = $clean($d['kind'] ?? '', 60);
+    $email = $clean($d['email'] ?? '', 120);
+    $address = $clean($d['address'] ?? '', 200);
+    $body = "Запрос коммерческого предложения (StroyPrice)\n\nИмя: $name\nОрганизация: $company" . ($kind !== '' ? " ($kind)" : '') . "\nТелефон: $phone\n"
+          . ($email !== '' ? "Почта: $email\n" : '')
+          . ($address !== '' ? "Адрес доставки: $address\n" : '')
+          . ($comment !== '' ? "\nСписок материалов:\n$comment\n" : '');
 } else {
     $body = "Новая заявка с сайта StroyPrice\n\nИмя: $name\nТелефон: $phone\n"
           . ($comment !== '' ? "Комментарий: $comment\n" : '')
@@ -62,7 +68,7 @@ if ($request) {
 }
 
 $headers = "From: StroyPrice <$FROM>\r\nContent-Type: text/plain; charset=UTF-8\r\n";
-$ok = mail($TO, '=?UTF-8?B?' . base64_encode(($wholesale ? "Оптовый запрос: " : ($request ? "Обратный звонок: " : "Заявка с сайта: ")) . "$name, $phone") . '?=', $body, $headers);
+$ok = mail($TO, '=?UTF-8?B?' . base64_encode(($wholesale ? "Запрос КП: " : ($request ? "Обратный звонок: " : "Заявка с сайта: ")) . "$name, $phone") . '?=', $body, $headers);
 // по желанию: дублируем заявку в Telegram (бот создаётся в @BotFather)
 $tg = false;
 if (!empty($TG_TOKEN) && !empty($TG_CHAT)) {
