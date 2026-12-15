@@ -86,7 +86,11 @@ for VAR in (1,):
   <meta property="og:description" content="{e(meta)}">
   <meta property="og:url" content="{url}">
   {f'<meta property="og:image" content="{imgabs}">' if img else ''}
+  <link rel="icon" href="{A}favicon.ico" sizes="48x48">
   <link rel="icon" href="{A}favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{A}apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#c4472f">
   <link rel="stylesheet" href="{A}style.css">
   <script src="{A}theme.js"></script>
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
