@@ -8,8 +8,8 @@
 import json, os, re, html, shutil, datetime
 
 SITE = "https://stroyprice.kz"
-PHONE_TEL = "+77751810595"
-PHONE_TXT = "+7 775 181 05 95"
+PHONE_TEL = "+77717210090"
+PHONE_TXT = "+7 771 721 00 90"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
@@ -97,7 +97,7 @@ for VAR in (1, 2):
   <header class="top"><div class="wrap bar">
   <a class="logo" href="../../index.html">{LOGO}<span class="lt">Stroy<em>Price</em><small>сухие смеси, краски, лаки</small></span></a>
   <span style="flex:1"></span>
-  <span class="tcol"><a class="tel" href="tel:+77751810595">+7 775 181 05 95</a><a class="mail" href="mailto:alcitystroy@mail.ru">alcitystroy@mail.ru</a></span>
+  <span class="tcol"><a class="tel" href="tel:+77717210090">+7 771 721 00 90</a><a class="mail" href="mailto:bekalgroup@mail.ru">bekalgroup@mail.ru</a></span>
   <a class="cartb" href="../../index.html#cart">Корзина<i id="cc">0</i></a>
   </div></header>
   <main class="wrap"><div class="page">
@@ -116,7 +116,7 @@ for VAR in (1, 2):
   {f'<section><h2>Характеристики</h2><table class="props">{rows}</table></section>' if rows else ''}
   {('<section><h2>Похожие товары</h2><ul class="sim2">' + ''.join(f'<li><a href="../{k}/">{e(items[k][1])}</a></li>' for k in sim) + '</ul></section>') if sim else ''}
   </div></main>
-  <footer><div class="wrap foot"><div><b>StroyPrice</b><p>Строительные материалы с доставкой по Алматы и области.</p></div><div><a href="../../index.html">Каталог</a><a href="../../info.html#delivery">Оплата и доставка</a><a href="../../calc.html">Калькулятор расхода</a><a href="../../wholesale.html">Оптовикам</a><a href="../../privacy.html">Политика конфиденциальности</a></div><div><a href="tel:{PHONE_TEL}">{PHONE_TXT}</a><a href="mailto:alcitystroy@mail.ru">alcitystroy@mail.ru</a><a href="https://wa.me/{PHONE_TEL[1:]}" target="_blank" rel="noopener">WhatsApp</a><span>Ежедневно 9:00–18:00</span></div></div></footer>
+  <footer><div class="wrap foot"><div><b>StroyPrice</b><p>Строительные материалы с доставкой по Алматы и области.</p></div><div><a href="../../index.html">Каталог</a><a href="../../info.html#delivery">Оплата и доставка</a><a href="../../calc.html">Калькулятор расхода</a><a href="../../wholesale.html">Оптовикам</a><a href="../../privacy.html">Политика конфиденциальности</a></div><div><a href="tel:{PHONE_TEL}">{PHONE_TXT}</a><a href="mailto:bekalgroup@mail.ru">bekalgroup@mail.ru</a><a href="https://wa.me/{PHONE_TEL[1:]}" target="_blank" rel="noopener">WhatsApp</a><span>Ежедневно 9:00–18:00</span></div></div></footer>
   <div class="sticky"><a href="tel:{PHONE_TEL}">Позвонить</a><a href="https://wa.me/{PHONE_TEL[1:]}" target="_blank" rel="noopener">WhatsApp</a></div>
   <div class="toast" id="toast"></div>
   <script src="{A}cart.js"></script>
