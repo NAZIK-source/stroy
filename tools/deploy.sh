@@ -12,8 +12,11 @@ PHPVER="$(ls /etc/php 2>/dev/null | head -1 || true)"
 
 [ "$(id -u)" = "0" ] || { echo "Запустите от root"; exit 1; }
 export DEBIAN_FRONTEND=noninteractive
+export NEEDRESTART_SUSPEND=1   # не перезапускать службы (в том числе SSH) во время установки
+exec > >(tee -a /var/log/stroyprice-deploy.log) 2>&1
 
 echo "== 1/7 Обновление системы и установка программ"
+systemctl enable --now ssh >/dev/null 2>&1 || true
 apt-get update -y
 apt-get install -y nginx php-fpm git certbot python3-certbot-nginx msmtp msmtp-mta ufw fail2ban unattended-upgrades ca-certificates
 PHPVER="$(ls /etc/php | sort -V | tail -1)"
@@ -106,8 +109,9 @@ systemctl restart "php${PHPVER}-fpm"
 systemctl reload nginx
 
 echo "== 6/7 Защита сервера"
-ufw allow OpenSSH >/dev/null
-ufw allow 'Nginx Full' >/dev/null
+ufw allow 22/tcp >/dev/null
+ufw allow 80/tcp >/dev/null
+ufw allow 443/tcp >/dev/null
 ufw --force enable >/dev/null
 systemctl enable --now fail2ban >/dev/null 2>&1 || true
 
