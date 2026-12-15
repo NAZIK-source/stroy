@@ -120,7 +120,7 @@ for VAR in (1,):
   {f'<section><h2>Характеристики</h2><table class="props">{rows}</table></section>' if rows else ''}
   {('<section><h2>Похожие товары</h2><ul class="sim2">' + ''.join(f'<li><a href="../{k}/">{e(items[k][1])}</a></li>' for k in sim) + '</ul></section>') if sim else ''}
   </div></main>
-  <footer><div class="wrap foot"><div><b>StroyPrice</b><p>Строительные материалы с доставкой по Алматы и области.</p></div><div><a href="../../index.html">Каталог</a><a href="../../info.html#delivery">Оплата и доставка</a><a href="../../calc.html">Калькулятор расхода</a><a href="../../wholesale.html">Оптовикам</a><a href="../../privacy.html">Политика конфиденциальности</a></div><div><a href="tel:{PHONE_TEL}">{PHONE_TXT}</a><a href="mailto:bekalgroup@mail.ru">bekalgroup@mail.ru</a><a href="https://wa.me/{PHONE_TEL[1:]}" target="_blank" rel="noopener">WhatsApp</a><span>Ежедневно 9:00–18:00</span></div></div></footer>
+  <footer><div class="wrap foot"><div><b>StroyPrice</b><p>Строительные материалы с доставкой по Алматы и области.</p></div><div><a href="../../index.html">Каталог</a><a href="../../info.html#delivery">Оплата и доставка</a><a href="../../calc.html">Калькулятор расхода</a><a href="../../katalog/">Каталог списком</a><a href="../../wholesale.html">Оптовикам</a><a href="../../privacy.html">Политика конфиденциальности</a></div><div><a href="tel:{PHONE_TEL}">{PHONE_TXT}</a><a href="mailto:bekalgroup@mail.ru">bekalgroup@mail.ru</a><a href="https://wa.me/{PHONE_TEL[1:]}" target="_blank" rel="noopener">WhatsApp</a><span>Ежедневно 9:00–18:00</span></div></div></footer>
   <div class="sticky"><a href="tel:{PHONE_TEL}">Позвонить</a><a href="https://wa.me/{PHONE_TEL[1:]}" target="_blank" rel="noopener">WhatsApp</a></div>
   <div class="toast" id="toast"></div>
   <script src="{A}cart.js"></script>
@@ -132,9 +132,109 @@ for VAR in (1,):
       os.makedirs(f"{PDIR}/{i}", exist_ok=True)
       open(f"{PDIR}/{i}/index.html", "w", encoding="utf-8").write(page)
 
+# ---------- Статические страницы каталога списком (для поисковых роботов) ----------
+CAT_SLUGS = ["interer", "instrumenty", "stroymaterialy", "krepezh", "dom-i-sad", "inzhenernye"]
+PER = 40
+shutil.rmtree("katalog", ignore_errors=True)
+
+def page_shell(title, desc, canonical, A, body, extra_head=""):
+    return f"""<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canonical}">
+{extra_head}<link rel="icon" href="{A}favicon.ico" sizes="48x48">
+<link rel="icon" href="{A}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{A}apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#c4472f">
+<link rel="stylesheet" href="{A}style.css">
+</head>
+<body>
+<div class="bgfix" aria-hidden="true"><i></i><i></i></div>
+<header class="top"><div class="wrap bar">
+<a class="logo" href="{A}index.html">{LOGO}<span class="lt">Stroy<em>Price</em><small>сухие смеси, краски, лаки</small></span></a>
+<span style="flex:1"></span>
+<span class="tcol"><a class="tel" href="tel:{PHONE_TEL}">{PHONE_TXT}</a><a class="mail" href="mailto:bekalgroup@mail.ru">bekalgroup@mail.ru</a></span>
+<a class="cartb" href="{A}catalog.html">Каталог с фильтрами</a>
+</div></header>
+<main class="wrap"><div class="page">
+{body}
+</div></main>
+<footer><div class="wrap foot"><div><b>StroyPrice</b><p>Строительные материалы с доставкой по Алматы и области.</p></div><div><a href="{A}index.html">Главная</a><a href="{A}catalog.html">Каталог с фильтрами</a><a href="{A}katalog/">Каталог списком</a><a href="{A}wholesale.html">Оптовикам</a><a href="{A}privacy.html">Политика конфиденциальности</a></div><div><a href="tel:{PHONE_TEL}">{PHONE_TXT}</a><a href="mailto:bekalgroup@mail.ru">bekalgroup@mail.ru</a><a href="https://wa.me/{PHONE_TEL[1:]}" target="_blank" rel="noopener">WhatsApp</a></div></div></footer>
+<script src="{A}menu.js"></script>
+</body>
+</html>
+"""
+
+def pager(slug, n, total, depth_up):
+    # ссылки между страницами раздела; depth_up: путь от текущей страницы до папки раздела
+    def href(k): return depth_up + ("" if k == 1 else f"{k}/")
+    nums = sorted({1, total, n - 2, n - 1, n, n + 1, n + 2})
+    nums = [k for k in nums if 1 <= k <= total]
+    out, prev = [], 0
+    for k in nums:
+        if prev and k - prev > 1: out.append('<span>…</span>')
+        out.append(f'<span class="cur">{k}</span>' if k == n else f'<a href="{href(k)}">{k}</a>')
+        prev = k
+    pv = f'<a rel="prev" href="{href(n-1)}">← Назад</a>' if n > 1 else ''
+    nx = f'<a rel="next" href="{href(n+1)}">Вперёд →</a>' if n < total else ''
+    return f'<nav class="pager" aria-label="Страницы">{pv}{"".join(out)}{nx}</nav>'
+
+def card_html(i, A):
+    it = items[i]
+    img = f'<img src="{A}img/p/{it[3]}" alt="{e(it[1])}" loading="lazy" width="220" height="165">' if it[3] else ''
+    price = f'<b>{fmt(it[2])} ₸</b><small>за шт.</small>' if it[2] else '<b>уточнить цену</b>'
+    return (f'<article class="card"><a class="ph" href="{A}p/{i}/" aria-label="{e(it[1])}">{img}</a><div class="body">'
+            f'<a class="name" href="{A}p/{i}/">{e(it[1])}</a><div class="price">{price}</div>'
+            f'<a class="btn" href="{A}p/{i}/">Подробнее</a></div></article>')
+
+sections = []
+for ci, slug in enumerate(CAT_SLUGS):
+    ids = by_cat.get(ci, [])
+    total = max(1, -(-len(ids) // PER))
+    sections.append((ci, slug, len(ids), total))
+    for n in range(1, total + 1):
+        chunk = ids[(n - 1) * PER: n * PER]
+        depth = 2 if n == 1 else 3
+        A2 = "../" * depth
+        up = "" if n == 1 else "../"
+        name = cats[ci]
+        a, bnd = (n - 1) * PER + 1, min(n * PER, len(ids))
+        canonical = f"{SITE}/katalog/{slug}/" + ("" if n == 1 else f"{n}/")
+        ldl = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": (n - 1) * PER + k + 1, "url": f"{SITE}/p/{i}/"} for k, i in enumerate(chunk)]}
+        body = (f'<nav class="crumbs"><a href="{A2}index.html">Главная</a> / <a href="{A2}katalog/">Каталог списком</a> / <span>{e(name)}</span></nav>'
+                f'<h1>{e(name)}: товары{" — страница " + str(n) if n > 1 else ""}</h1>'
+                f'<p class="meta">Позиции {a}–{bnd} из {len(ids)}. Цены в тенге, доставка по Алматы и области. <a href="{A2}catalog-{slug}.html">Открыть раздел с фильтрами и корзиной</a></p>'
+                f'<div class="grid">{"".join(card_html(i, A2) for i in chunk)}</div>'
+                + pager(slug, n, total, up if n == 1 else "../") .replace('href="', 'href="') )
+        # ссылки на страницы раздела считаем от текущей папки
+        title = f"{name}: каталог товаров" + (f", страница {n}" if n > 1 else "") + " — StroyPrice, Алматы"
+        desc = f"{name} в Алматы: позиции {a}–{bnd} из {len(ids)}. Цены в тенге, доставка по Алматы и области."
+        head = ""
+        if n > 1: head += f'<link rel="prev" href="{SITE}/katalog/{slug}/' + ("" if n == 2 else f"{n-1}/") + '">\n'
+        if n < total: head += f'<link rel="next" href="{SITE}/katalog/{slug}/{n+1}/">\n'
+        head += f'<script type="application/ld+json">{json.dumps(ldl, ensure_ascii=False)}</script>\n'
+        outdir = f"katalog/{slug}" + ("" if n == 1 else f"/{n}")
+        os.makedirs(outdir, exist_ok=True)
+        open(f"{outdir}/index.html", "w", encoding="utf-8").write(page_shell(title, desc, canonical, A2, body, head))
+
+# оглавление katalog/
+rows = "".join(f'<li><a href="{slug}/">{e(cats[ci])}</a> <span class="meta">({cnt} товаров, {tp} стр.)</span></li>' for ci, slug, cnt, tp in sections)
+body = ('<nav class="crumbs"><a href="../index.html">Главная</a> / <span>Каталог списком</span></nav><h1>Каталог по разделам</h1>'
+        '<p>Все товары магазина по разделам. Для выбора по бренду и цене и для заказа откройте <a href="../catalog.html">каталог с фильтрами</a>.</p>'
+        f'<ul class="sim2">{rows}</ul>')
+os.makedirs("katalog", exist_ok=True)
+open("katalog/index.html", "w", encoding="utf-8").write(page_shell("Каталог по разделам — StroyPrice, Алматы", "Все разделы каталога StroyPrice: смеси, краски, лаки, инструмент, крепёж.", f"{SITE}/katalog/", "../", body))
+LIST_URLS = ["katalog/"] + [f"katalog/{slug}/" + ("" if n == 1 else f"{n}/") for ci, slug, cnt, tp in sections for n in range(1, tp + 1)]
+
 # sitemap и robots
 today = datetime.date.today().isoformat()
-urls = ["", "info.html", "calc.html", "wholesale.html", "privacy.html", "catalog.html", "catalog-interer.html", "catalog-instrumenty.html", "catalog-stroymaterialy.html", "catalog-krepezh.html", "catalog-dom-i-sad.html", "catalog-inzhenernye.html"] + [f"p/{i}/" for i in range(len(items))]
+urls = LIST_URLS + ["", "info.html", "calc.html", "wholesale.html", "privacy.html", "catalog.html", "catalog-interer.html", "catalog-instrumenty.html", "catalog-stroymaterialy.html", "catalog-krepezh.html", "catalog-dom-i-sad.html", "catalog-inzhenernye.html"] + [f"p/{i}/" for i in range(len(items))]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 sm += "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
 sm += "</urlset>\n"
