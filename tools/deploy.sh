@@ -94,6 +94,10 @@ server {
         include snippets/fastcgi-php.conf;
         fastcgi_pass unix:${PHPSOCK};
     }
+    location = /bot.php {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:${PHPSOCK};
+    }
     location ~ \.php\$ { return 404; }
 
     # кэш картинок и файлов оформления
