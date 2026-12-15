@@ -18,7 +18,7 @@ exec > >(tee -a /var/log/stroyprice-deploy.log) 2>&1
 echo "== 1/7 Обновление системы и установка программ"
 systemctl enable --now ssh >/dev/null 2>&1 || true
 apt-get update -y
-apt-get install -y nginx php-fpm git certbot python3-certbot-nginx msmtp msmtp-mta ufw fail2ban unattended-upgrades ca-certificates
+apt-get install -y nginx php-fpm php-mbstring git certbot python3-certbot-nginx msmtp msmtp-mta ufw fail2ban unattended-upgrades ca-certificates
 PHPVER="$(ls /etc/php | sort -V | tail -1)"
 PHPSOCK="/run/php/php${PHPVER}-fpm.sock"
 

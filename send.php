@@ -25,7 +25,7 @@ if (is_file($lock) && time() - filemtime($lock) < 20) out(false, 429);
 $clean = function ($s, $n) {
     $s = is_string($s) ? $s : '';
     $s = preg_replace('/[\r\n\t]+/u', ' ', $s);
-    return mb_substr(trim($s), 0, $n);
+    return function_exists('mb_substr') ? mb_substr(trim($s), 0, $n) : substr(trim($s), 0, $n);
 };
 $name = $clean($d['name'] ?? '', 80);
 $phone = $clean($d['phone'] ?? '', 30);
