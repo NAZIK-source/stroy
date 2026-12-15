@@ -22,6 +22,7 @@ apt-get install -y nginx php-fpm php-mbstring git certbot python3-certbot-nginx 
 PHPVER="$(ls /etc/php | sort -V | tail -1)"
 PHPSOCK="/run/php/php${PHPVER}-fpm.sock"
 
+git config --global --add safe.directory "$ROOT" 2>/dev/null || true
 echo "== 2/7 Сайт с GitHub в ${ROOT}"
 if [ -d "$ROOT/.git" ]; then
   git -C "$ROOT" fetch --depth 1 origin main
@@ -133,6 +134,7 @@ fi
 cat > /usr/local/bin/stroyprice-update <<EOF
 #!/usr/bin/env bash
 set -e
+git config --global --add safe.directory ${ROOT} 2>/dev/null || true
 git -C ${ROOT} fetch --depth 1 origin main
 git -C ${ROOT} reset --hard origin/main
 chown -R www-data:www-data ${ROOT}
